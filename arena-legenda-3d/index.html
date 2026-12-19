@@ -1530,12 +1530,17 @@ document.addEventListener("keydown",unlockMusicOnce,true);
 /* ================= KEMBALI KE MENU KEVIN GAMES =================
    Tombol berupa tautan <a> sederhana: klik langsung navigasi.
    Di situs Kevin Games tujuannya ../ (halaman utama), di tempat lain
-   (mis. dibuka dari Muse) langsung ke https://kevingames.sinteniki.com/. */
+   (mis. dibuka dari Muse) langsung ke https://kevingames.sinteniki.com/.
+   Selalu ditambah penanda anti-cache ?t=<timestamp> yang baru setiap
+   klik, supaya browser memuat halaman utama versi terbaru (kartu
+   Arena Legenda 3D ada, Survives Ideas sudah dihapus) dan tidak
+   menampilkan salinan lama dari cache. */
 function kevinGamesUrl(){
+  var stamp=Date.now();
   try{
-    if(window.location.hostname==="kevingames.sinteniki.com")return "../";
+    if(window.location.hostname==="kevingames.sinteniki.com")return "../?t="+stamp;
   }catch(e){}
-  return "https://kevingames.sinteniki.com/";
+  return "https://kevingames.sinteniki.com/?t="+stamp;
 }
 function prepareLeaveToKevinGames(){
   /* hentikan loop, timer, dan audio dengan bersih TANPA membatalkan
@@ -1559,7 +1564,13 @@ function prepareLeaveToKevinGames(){
 function bindKevinGamesLinks(){
   document.querySelectorAll(".kg-link").forEach(function(a){
     a.setAttribute("href",kevinGamesUrl());
-    a.addEventListener("click",function(){prepareLeaveToKevinGames();});
+    /* perbarui penanda anti-cache tepat saat tombol disentuh/diklik,
+       jadi alamatnya selalu baru dan tidak kena cache lama */
+    a.addEventListener("pointerdown",function(){a.setAttribute("href",kevinGamesUrl());});
+    a.addEventListener("click",function(){
+      a.setAttribute("href",kevinGamesUrl());
+      prepareLeaveToKevinGames();
+    });
   });
 }
 bindKevinGamesLinks();
