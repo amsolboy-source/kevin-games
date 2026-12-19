@@ -64,6 +64,17 @@
     content: ""; position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(14,17,34,.05), rgba(14,17,34,.42));
   }
+  .sampul-arena {
+    background:
+      radial-gradient(340px 180px at 50% 115%, rgba(255,201,77,.5), transparent 65%),
+      radial-gradient(300px 170px at 15% 0%, rgba(34,193,238,.45), transparent 65%),
+      linear-gradient(135deg, #1b0f3e 0%, #4c1d95 55%, #0e7490 100%);
+  }
+  .sampul-arena .ikon-arena {
+    position: relative; z-index: 1; font-size: 80px;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,.5));
+    animation: floatIcon 3s ease-in-out infinite alternate;
+  }
   .sampul-survives {
     background: linear-gradient(135deg, #091a3e 0%, #1e40af 50%, #0284c7 100%);
   }
@@ -125,6 +136,15 @@
   </section>
 
   <main class="grid">
+    <a class="kartu" href="arena-legenda-3d/index.html">
+      <div class="sampul sampul-arena"><div class="ikon-arena">&#9876;&#65039;</div></div>
+      <div class="isi">
+        <h2>Arena Legenda 3D <span class="status status-main">BARU &bull; 3D</span></h2>
+        <p>Game MOBA 3D karya Kevin! Pilih hero, bertarung 3 lawan 3 bersama minion dan cannon kecil, lalu hancurkan kristal musuh.</p>
+        <div class="tombol">Main Sekarang &#9654;</div>
+      </div>
+    </a>
+
     <a class="kartu" href="survives-ideas/index.html">
       <div class="sampul sampul-survives"><div class="ikon-survives">&#127965;&#65039;</div></div>
       <div class="isi">

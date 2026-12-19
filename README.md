@@ -14,6 +14,8 @@ VPS sintenai (`/opt/sintenai/kevingames-www/`).
 - `index.html` — halaman utama (daftar game).
 - `404.html` — halaman tidak ditemukan.
 - Satu folder per game, nama folder = alamat game:
+  - `arena-legenda-3d/` → kevingames.sinteniki.com/arena-legenda-3d/
+    (game MOBA 3D Kevin; akun tersimpan di browser pemain)
   - `catur/` → kevingames.sinteniki.com/catur/ (game catur Kevin;
     sementara berisi halaman penampung, diganti berkas game aslinya)
   - game berikutnya: buat folder baru, mis. `balapan/`, lalu tambahkan
