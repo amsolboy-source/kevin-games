@@ -326,10 +326,10 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari lawan &amp; teman</b> → <b>ban hero</b> → pilih hero → bertarung</div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung</div>
       <button class="mp-lobby-btn" id="btn-multiplayer">
         <b>MULTIPLAYER</b>
-        <span id="mp-lobby-sub">Main bareng teman beda HP/browser — pakai kode room atau cari lawan otomatis. Bot tetap mengisi slot kosong.</span>
+        <span id="mp-lobby-sub">Main sama teman pakai kode room. PLAY sudah otomatis cari pemain online; bot tetap mengisi slot kosong.</span>
       </button>
     </div>
     <aside class="lobby-side">
@@ -380,8 +380,8 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
     <button class="mp-start-btn" id="btn-mp-start">MULAI PERTANDINGAN</button>
     <button class="mp-cancel-btn" id="btn-mp-cancel">Batalkan Multiplayer</button>
     <p class="mp-note">Di mode multiplayer tidak ada fase ban — masing-masing langsung pilih hero, lalu host menekan
-      MULAI PERTANDINGAN. Mode lawan bot biasa (tombol PLAY) tetap lengkap dengan ban seperti sekarang.
-      Jeda &amp; toko tidak menghentikan pertandingan multiplayer.</p>
+      MULAI PERTANDINGAN. Tombol PLAY langsung cari pemain online otomatis: kalau dalam 10 detik nggak ada yang
+      online, pertandingan lanjut lawan bot lengkap dengan ban. Jeda &amp; toko tidak menghentikan pertandingan multiplayer.</p>
   </div>
 </div>
 
@@ -859,6 +859,27 @@ a.kg-return{text-decoration:none;cursor:pointer}
 .mm-found-banner.show{display:inline-block;animation:mmFound .35s ease}
 .btn-cancel-mm{margin-top:12px;padding:13px 26px;border-radius:14px;font-size:17px;font-weight:900;background:rgba(255,255,255,.08);border:1.5px solid rgba(251,113,133,.65);color:#fda4af}
 .btn-cancel-mm:disabled{opacity:.45}
+#screen-online-search{align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top,0px)) 14px calc(16px + var(--bottom-pad));background:linear-gradient(180deg,#160b38,#060c1e)}
+.mm-notice{display:none;margin:10px auto 2px;padding:10px 16px;border-radius:14px;background:rgba(245,197,66,.16);border:1.5px solid rgba(245,197,66,.65);color:#ffe9a8;font-weight:900;font-size:15.5px;line-height:1.3}
+.mm-notice.show{display:block;animation:mmFound .35s ease}
+.online-count{font-family:"Chakra Petch",sans-serif;font-weight:800;color:var(--gold2);font-size:52px;line-height:1;margin-top:6px}
+.online-count small{display:block;font-family:inherit;font-size:14px;font-weight:800;color:var(--muted);letter-spacing:.3px;margin-top:5px;line-height:1.3}
+.online-bar{width:min(420px,100%);height:9px;border-radius:5px;background:rgba(255,255,255,.14);margin:12px auto 4px;overflow:hidden}
+.online-bar i{display:block;height:100%;width:100%;border-radius:5px;background:linear-gradient(90deg,#7c3aed,var(--blue),var(--gold));transition:width .2s linear}
+.online-desc{color:var(--muted);font-weight:700;font-size:15px;line-height:1.45;margin:10px auto 2px;max-width:520px}
+.online-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.online-actions .btn-cancel-mm{margin-top:0}
+.btn-bot-now{padding:13px 24px;border-radius:14px;font-size:17px;font-weight:900;background:linear-gradient(180deg,#ffe9a8,#f5c542 58%,#d99a16);border:1.5px solid #ffe9a8;color:#4a2f02;box-shadow:0 8px 24px rgba(245,197,66,.4)}
+.btn-bot-now:active{transform:translateY(2px)}
+@media (max-height:560px){
+  #screen-online-search{padding-top:calc(42px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + var(--bottom-pad))}
+  .online-desc{display:none}
+  .online-count{font-size:34px;margin-top:2px}
+  .online-count small{font-size:12.5px;margin-top:2px}
+  .online-bar{margin-top:7px}
+  .online-actions{margin-top:10px}
+  .online-actions .btn-bot-now,.online-actions .btn-cancel-mm{padding:10px 18px;font-size:15px}
+}
 .draft-status{color:var(--muted);font-weight:800;font-size:14.5px;min-height:20px;margin-top:1px}
 .draft-status b{color:var(--gold2)}
 .draft-hero.banned{opacity:.42;pointer-events:none}
@@ -1708,6 +1729,26 @@ html,body{height:100dvh}
 </style>
 
 
+<!-- ============ MENCARI PEMAIN ONLINE (PLAY) ============ -->
+<section class="screen" id="screen-online-search">
+  <div class="arena-bg"></div>
+  <a class="kg-btn kg-link" href="https://kevingames.sinteniki.com/"><span class="inline-ic" data-icon="gamepad"></span> Kembali ke Menu Kevin Games</a>
+  <div class="mm-card">
+    <div class="mm-radar"><div class="mm-sweep"></div><span class="mm-core"><span class="inline-ic" data-icon="swords"></span></span></div>
+    <h2>Mencari Pemain Online…</h2>
+    <div class="mm-mode" id="online-mode">Casual</div>
+    <div class="mm-status" id="online-status">Masuk antrean multiplayer otomatis…</div>
+    <div class="online-count"><span id="online-count">10</span><small>detik lagi — kalau nggak ada pemain online, digantikan bot</small></div>
+    <div class="online-bar"><i id="online-bar-fill"></i></div>
+    <p class="online-desc">Kamu dipertemukan otomatis dengan pemain lain yang juga menekan PLAY.
+      Kalau ketemu, slot kosong tetap diisi bot. Kalau waktunya habis, pertandingan langsung lanjut lawan bot.</p>
+    <div class="online-actions">
+      <button class="btn-bot-now" id="btn-online-bot">Main Lawan Bot Sekarang</button>
+      <button class="btn-cancel-mm" id="btn-online-cancel">Batal</button>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MENCARI LAWAN / TEMAN ============ -->
 <section class="screen" id="screen-matchmaking">
   <div class="arena-bg"></div>
@@ -1717,6 +1758,7 @@ html,body{height:100dvh}
     <h2 id="mm-title">Mencari Lawan &amp; Teman…</h2>
     <div class="mm-mode" id="mm-mode">Casual</div>
     <div class="mm-rank" id="mm-rank"></div>
+    <div class="mm-notice" id="mm-notice"></div>
     <div class="mm-status" id="mm-status">Menghubungkan ke arena…</div>
     <div class="mm-time" id="mm-time">00:00</div>
     <div class="mm-teams">
@@ -2430,9 +2472,11 @@ function armBackTrap(){
   try{history.pushState({arenaLegenda:playSession.id||1,play:playSession.active},"");backTrapArmed=true;}catch(e){}
 }
 window.addEventListener("popstate",function(){
-  if(playSession.active||currentScreen==="screen-game"||currentScreen==="screen-draft"||currentScreen==="screen-matchmaking"){
+  if(playSession.active||currentScreen==="screen-game"||currentScreen==="screen-draft"||currentScreen==="screen-matchmaking"||currentScreen==="screen-online-search"){
     armBackTrap();
-    if(currentScreen==="screen-matchmaking"){
+    if(currentScreen==="screen-online-search"){
+      if(typeof cancelPlaySearch==="function")cancelPlaySearch();
+    }else if(currentScreen==="screen-matchmaking"){
       cancelMatchmaking();
     }else if(currentScreen==="screen-game"){
       if(match&&match.running&&!match.over)openPause();
@@ -2468,6 +2512,8 @@ window.addEventListener("pageshow",function(e){
     armBackTrap();
   }else if(matchmaking&&currentScreen==="screen-matchmaking"){
     if(!playSession.active)beginPlaySession("matchmaking");
+    armBackTrap();
+  }else if(currentScreen==="screen-online-search"&&typeof playSearch!=="undefined"&&playSearch){
     armBackTrap();
   }
   if(currentScreen==="screen-lobby"||currentScreen==="screen-account")setMusicMode("lobby");
@@ -2769,6 +2815,7 @@ function prepareLeaveToKevinGames(){
     if(typeof match!=="undefined"&&match){match.running=false;match.paused=true;}
   }catch(e){}
   try{clearPlayResume();endPlaySession();}catch(e){}
+  try{if(typeof playSearch!=="undefined"&&playSearch){if(playSearch.timer)clearInterval(playSearch.timer);playSearch=null;}}catch(e){}
   try{if(typeof mp!=="undefined"&&mp&&mp.active)mpCancel(null,true);}catch(e){}
   try{saveAccount();saveSettings();}catch(e){}
 }
@@ -2926,12 +2973,12 @@ $("btn-mode").addEventListener("click",function(){
   $("mode-overlay").classList.add("open");
 });
 $("btn-play").addEventListener("click",function(){
-  if(typeof mp!=="undefined"&&mp&&mp.active){
-    toast("Multiplayer masih aktif — batalkan dulu di tombol MULTIPLAYER kalau mau main lawan bot.");
-    return;
-  }
   unlockAudio();sfx(880,.12,"triangle",.07,1320);
-  startMatchmaking();
+  /* PLAY langsung cari pemain online otomatis; kalau nggak ada yang
+     online, digantikan bot (lihat startPlayFlow di bagian multiplayer).
+     Latihan/Duel tetap langsung lawan bot. */
+  if(typeof startPlayFlow==="function")startPlayFlow();
+  else startMatchmaking();
 });
 /* ================= PANEL LOBBY ================= */
 var heroPreview={renderer:null,scene:null,camera:null,model:null,raf:0};
@@ -4160,7 +4207,7 @@ function renderMatchmaking(){
   $("mm-status").textContent=matchmaking.statusText+
     "  ("+found+"/"+total+" pemain)";
 }
-function startMatchmaking(){
+function startMatchmaking(notice){
   if(playSession.active||draft||match||matchmaking||!account)return false;
   dismissConfirm();closeAllOverlays();leavingPlay=false;
   clearPlayResume();
@@ -4191,6 +4238,8 @@ function startMatchmaking(){
     mr.cur.name+'</b> · '+account.rankPoints+' poin'+
     (currentMode.id==="ranked"?' · Menang +25 / Kalah −15':"")+'</span>';
   $("mm-found-banner").classList.remove("show");
+  var mmNotice=$("mm-notice");
+  if(mmNotice){mmNotice.textContent=notice||"";mmNotice.classList.toggle("show",!!notice);}
   $("btn-cancel-mm").disabled=false;
   $("mm-time").textContent="00:00";
   renderMatchmaking();
@@ -9219,7 +9268,7 @@ function mpRefreshLobbyBtn(){
   else if(mp.searching)sub.textContent="Mencari lawan multiplayer otomatis… ketuk untuk melihat status / batal.";
   else if(mp.active&&mp.role==="host"&&mp.code)sub.textContent="Room "+mp.code+" menunggu teman masuk — ketuk untuk melihat kode.";
   else if(mp.active)sub.textContent="Multiplayer aktif — ketuk untuk melihat status koneksi.";
-  else sub.textContent="Main bareng teman beda HP/browser — pakai kode room atau cari lawan otomatis. Bot tetap mengisi slot kosong.";
+  else sub.textContent="Main sama teman pakai kode room. PLAY sudah otomatis cari pemain online; bot tetap mengisi slot kosong.";
 }
 function mpRenderPicks(){
   var grid=$("mp-pick-grid");
@@ -9282,7 +9331,7 @@ function mpOpen(){
   if(!mp.active&&account.lastHero)mp.myPick=account.lastHero;
   if(typeof Peer==="undefined"){
     mpSetStatus("Multiplayer belum bisa dimuat.",
-      "Butuh internet untuk memuat koneksi multiplayer. Mode lawan bot (PLAY) tetap bisa dimainkan.","err");
+      "Butuh internet untuk memuat koneksi multiplayer. Tekan PLAY: kalau online nggak bisa dimuat, pertandingan digantikan bot.","err");
   }
   $("mp-overlay").classList.add("open");
   mpRender();
@@ -9513,6 +9562,108 @@ function mpQueueJoin(i,token){
   mp.joinTimer=setTimeout(next,6000);
   mpConnectAsGuest(MP_PREFIX+"antre-"+i,token,function(){next();});
 }
+/* ================= PLAY = CARI PEMAIN ONLINE, DIGANTIKAN BOT =================
+   Tekan PLAY langsung masuk antrean multiplayer otomatis (Cari Lawan).
+   Layar mencari menunjukkan hitung mundur 10 detik + tombol Batal dan
+   Main Lawan Bot Sekarang. Kalau sampai waktunya habis nggak ada pemain
+   online yang ketemu, antrean ditutup dan pertandingan otomatis lanjut
+   lawan bot seperti biasa (mencari lawan bot -> ban -> draft) dengan
+   pesan jelas. Kalau ketemu pemain, lanjut multiplayer seperti sekarang
+   (pilih hero di popup MULTIPLAYER, slot kosong diisi bot).
+   Mode Latihan/Duel tetap langsung lawan bot. Tombol MULTIPLAYER kode
+   room tetap ada untuk main sama teman. */
+var PLAY_ONLINE_WAIT_MS=10000;
+var playSearch=null;
+function playSearchStopTimer(){
+  if(playSearch&&playSearch.timer){clearInterval(playSearch.timer);playSearch.timer=null;}
+}
+function startPlayFlow(){
+  if(!account){toast("Login / buat akun dulu ya.");return false;}
+  if(playSearch||playSession.active||draft||match||matchmaking)return false;
+  if(mp.active){
+    /* multiplayer sudah aktif (room/antrean/terhubung): buka popupnya */
+    mpOpen();return true;
+  }
+  if(currentMode.id==="latihan"||currentMode.id==="duel"){
+    return startMatchmaking();
+  }
+  if(typeof Peer==="undefined"){
+    return startMatchmaking("Multiplayer online belum bisa dimuat (butuh internet) — slot pemain digantikan bot.");
+  }
+  dismissConfirm();closeAllOverlays();leavingPlay=false;
+  clearPlayResume();
+  renderPortraits();
+  if(account.lastHero)mp.myPick=account.lastHero;
+  playSearch={startedAt:Date.now(),deadline:Date.now()+PLAY_ONLINE_WAIT_MS,timer:null};
+  showScreen("screen-online-search");
+  armBackTrap();
+  setMusicMode("lobby");
+  $("online-mode").textContent=currentMode.name+" · "+currentMode.tag;
+  $("online-status").textContent="Masuk antrean multiplayer otomatis…";
+  $("online-count").textContent=Math.ceil(PLAY_ONLINE_WAIT_MS/1000);
+  $("online-bar-fill").style.width="100%";
+  mpQueueSearch();
+  if(!mp.active){
+    /* antrean gagal mulai sama sekali: langsung digantikan bot */
+    playSearch=null;
+    return startMatchmaking("Koneksi multiplayer belum bisa dimulai — slot pemain digantikan bot.");
+  }
+  playSearch.timer=setInterval(playSearchTick,200);
+  playSearchTick();
+  return true;
+}
+function playSearchTick(){
+  if(!playSearch)return;
+  if(mp.connected){playSearchFound();return;}
+  if(!mp.active){
+    playSearchFallbackBot("Koneksi multiplayer terputus — slot pemain digantikan bot.");
+    return;
+  }
+  var now=Date.now();
+  /* ada pemain yang sedang menghubungi / dihubungi: beri waktu ekstra
+     sebentar (maks 5 detik) supaya koneksi yang hampir jadi tidak
+     diputus tepat di detik terakhir */
+  if(mp.conn&&now>=playSearch.deadline&&now<playSearch.startedAt+PLAY_ONLINE_WAIT_MS+5000)
+    playSearch.deadline=now+1000;
+  var remain=playSearch.deadline-now;
+  if(remain<=0){
+    playSearchFallbackBot("Tidak ada pemain online yang ditemukan — slot pemain digantikan bot. Pertandingan lawan bot dimulai!");
+    return;
+  }
+  $("online-count").textContent=Math.max(1,Math.ceil(remain/1000));
+  $("online-bar-fill").style.width=Math.max(0,Math.min(100,remain/PLAY_ONLINE_WAIT_MS*100))+"%";
+  $("online-status").textContent=mp.conn?
+    "Pemain online ditemukan — menghubungkan…":
+    (mp.role==="guest"?"Menghubungi pemain online…":
+      "Mencari pemain online yang juga menekan PLAY…");
+}
+function playSearchFound(){
+  if(!playSearch)return;
+  playSearchStopTimer();playSearch=null;
+  sfx(880,.16,"triangle",.08,1318);
+  showScreen("screen-lobby");
+  refreshLobby();
+  $("mp-overlay").classList.add("open");
+  mpRender();
+  toast("Pemain online ditemukan: "+(mp.peerName||"lawan")+"! Pilih hero — slot kosong tetap diisi bot.");
+}
+function playSearchFallbackBot(notice){
+  if(!playSearch)return;
+  playSearchStopTimer();playSearch=null;
+  /* keluar dari antrean supaya pemain berikutnya tidak masuk ke room kosong */
+  mpCancel(null,true);
+  sfx(660,.14,"triangle",.07,880);
+  var ok=startMatchmaking(notice);
+  if(!ok){enterLobby();toast(notice);}
+}
+function cancelPlaySearch(){
+  if(!playSearch)return false;
+  playSearchStopTimer();playSearch=null;
+  mpCancel(null,true);
+  var ok=enterLobby();
+  if(ok)toast("Pencarian pemain online dibatalkan. Kamu kembali ke lobby.");
+  return ok;
+}
 function mpAutoChangePick(){
   for(var i=0;i<HEROES.length;i++){
     if(HEROES[i].id!==mp.peerPick){mp.myPick=HEROES[i].id;break;}
@@ -9533,6 +9684,7 @@ function mpOnData(data){
       "Masing-masing pilih hero (tidak boleh sama), lalu kamu sebagai host menekan MULAI PERTANDINGAN. Slot kosong diisi bot.","ok");
     sfx(880,.16,"triangle",.08,1318);
     toast(mp.peerName+" masuk! Pilih hero lalu mulai pertandingan.");
+    if(playSearch)playSearchFound();
     mpRender();
   }else if(data.t==="welcome"&&mp.role==="guest"){
     mp.peerName=String(data.name||"Host").slice(0,16);
@@ -9546,6 +9698,7 @@ function mpOnData(data){
     toast("Terhubung dengan "+mp.peerName+"!");
     if(mp.peerPick&&mp.myPick===mp.peerPick)mpAutoChangePick();
     else mpSend({t:"pick",hero:mp.myPick});
+    if(playSearch)playSearchFound();
     mpRender();
   }else if(data.t==="pick"){
     if(!HEROES.some(function(h){return h.id===data.hero;}))return;
@@ -9637,7 +9790,7 @@ function mpOnConnClose(conn){
   if(!mp.active)return;
   mpResetSession();
   mpSetStatus("Koneksi multiplayer terputus.",
-    "Periksa internet kedua perangkat, lalu buat room / cari lawan lagi. Mode lawan bot tetap bisa dimainkan.","err");
+    "Periksa internet kedua perangkat, lalu buat room / cari lawan lagi. Tekan PLAY juga bisa: kalau nggak ada pemain online, digantikan bot.","err");
   toast("Koneksi multiplayer terputus.");
   mpRender();
 }
@@ -10144,13 +10297,21 @@ function mpShowKill(data){
   showKillBanner(source,target,label,sub);
 }
 $("btn-multiplayer").addEventListener("click",mpOpen);
+$("btn-online-cancel").addEventListener("click",function(){
+  sfx(440,.09,"sine",.05);
+  cancelPlaySearch();
+});
+$("btn-online-bot").addEventListener("click",function(){
+  unlockAudio();sfx(660,.12,"triangle",.07,880);
+  playSearchFallbackBot("Kamu memilih main lawan bot sekarang — slot pemain digantikan bot.");
+});
 $("btn-mp-create").addEventListener("click",function(){unlockAudio();mpCreateRoom();});
 $("btn-mp-queue").addEventListener("click",function(){unlockAudio();mpQueueSearch();});
 $("btn-mp-join").addEventListener("click",function(){unlockAudio();mpJoinRoom();});
 $("mp-join-code").addEventListener("keydown",function(e){if(e.key==="Enter")mpJoinRoom();});
 $("btn-mp-start").addEventListener("click",function(){unlockAudio();mpStartMatch();});
 $("btn-mp-cancel").addEventListener("click",function(){
-  mpCancel("Multiplayer dibatalkan. Mode lawan bot (PLAY) tetap bisa dimainkan.");
+  mpCancel("Multiplayer dibatalkan. Tekan PLAY untuk cari pemain online otomatis — kalau nggak ada, digantikan bot.");
 });
 $("btn-mp-copy").addEventListener("click",function(){
   var input=$("mp-code");
