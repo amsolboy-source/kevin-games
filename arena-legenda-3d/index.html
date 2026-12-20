@@ -114,7 +114,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
 .lobby-tag{color:var(--muted);font-weight:700;letter-spacing:3px;font-size:clamp(11px,2.4vw,14px);text-transform:uppercase;margin-top:4px}
 .rank-panel{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;
   padding:12px 22px;display:flex;align-items:center;gap:16px;backdrop-filter:blur(8px)}
-.rank-panel .ric{width:46px;height:46px;color:var(--gold)}
+.rank-panel .ric{width:60px;height:60px;color:var(--gold);flex:none}
 .rank-panel .ric svg{width:100%;height:100%}
 .rank-panel .rname{font-family:"Chakra Petch",sans-serif;font-size:22px;font-weight:700;text-align:left;line-height:1.05}
 .rank-panel .rpts{color:var(--muted);font-weight:700;font-size:13.5px;text-align:left}
@@ -279,13 +279,14 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         <span class="lobby-chip"><span class="inline-ic" data-icon="crown"></span> Boss <b>River King</b></span>
         <span class="lobby-chip"><span class="inline-ic" data-icon="trophy"></span> Papan <b>MVP</b></span>
       </div>
-      <div class="rank-panel">
+      <div class="rank-panel" id="rank-panel" role="button" tabindex="0" title="Lihat semua rank" aria-label="Rank kamu — ketuk untuk melihat semua rank">
         <span class="ric" id="rank-icon"></span>
         <span>
-          <div class="rname" id="rank-name">Perunggu</div>
+          <div class="rname" id="rank-name">Bronze</div>
           <div class="rpts" id="rank-pts">0 poin rank</div>
           <div class="rank-bar"><i id="rank-bar-fill" style="width:0%"></i></div>
         </span>
+        <span class="rchev" aria-hidden="true">›</span>
       </div>
       <div class="play-row">
         <button class="mode-btn" id="btn-mode">
@@ -937,7 +938,7 @@ body.mm-right .controls-help{top:calc(212px + env(safe-area-inset-top,0px))}
   .lobby-chips{margin-top:9px;gap:5px}
   .lobby-chip{font-size:11.5px;padding:4px 9px}
   .rank-panel{margin-top:11px;padding:8px 14px;gap:11px;max-width:94vw}
-  .rank-panel .ric{width:36px;height:36px}
+  .rank-panel .ric{width:46px;height:46px}
   .rank-panel .rname{font-size:19px}
   .rank-bar{width:118px}
   .play-row{margin-top:13px;width:min(480px,96vw);gap:9px}
@@ -1063,7 +1064,7 @@ body.mm-right .controls-help{top:calc(212px + env(safe-area-inset-top,0px))}
   .lobby-tag{font-size:10px;letter-spacing:2px;margin-top:2px}
   .lobby-chips{display:none}
   .rank-panel{margin-top:9px;padding:6px 15px;gap:11px;border-radius:14px}
-  .rank-panel .ric{width:32px;height:32px}
+  .rank-panel .ric{width:40px;height:40px}
   .rank-panel .rname{font-size:17px}
   .rank-panel .rpts{font-size:11.5px}
   .rank-bar{width:128px;height:6px;margin-top:3px}
@@ -1269,7 +1270,7 @@ html,body{height:100dvh}
   .lobby-tag{font-size:9.5px;letter-spacing:1.8px;margin-top:1px}
   .lobby-chips{display:none}
   .rank-panel{margin-top:7px;padding:5px 13px;gap:9px;border-radius:13px}
-  .rank-panel .ric{width:28px;height:28px}
+  .rank-panel .ric{width:34px;height:34px}
   .rank-panel .rname{font-size:15.5px}.rank-panel .rpts{font-size:10.5px}
   .rank-bar{width:110px;height:6px;margin-top:2px}
   .play-row{margin-top:8px;width:min(440px,100%);gap:9px}
@@ -1441,6 +1442,47 @@ html,body{height:100dvh}
   .ult-card .ult-title{font-size:21px;white-space:normal}
   .ult-card .ult-sub{font-size:13px}
 }
+/* ---------- rank & logo emblem ---------- */
+.rank-emblem{display:inline-flex;flex:none;line-height:0}
+.rank-emblem svg{width:100%;height:100%;filter:drop-shadow(0 3px 8px rgba(0,0,0,.45))}
+.rank-panel{cursor:pointer}
+.rank-panel .rchev{font-size:30px;font-weight:800;color:var(--muted);line-height:1;margin-left:2px}
+.rank-panel:active{transform:scale(.985)}
+.profile-rank{display:flex;align-items:center;justify-content:center;gap:12px;margin:8px 0 10px;text-align:left}
+.profile-rank b{font-family:"Chakra Petch",sans-serif;font-size:23px;display:block;line-height:1.05}
+.profile-rank small{color:var(--muted);font-weight:700;font-size:13.5px}
+.rank-hero{text-align:center;padding:4px 0 14px}
+.rank-hero h3{font-size:31px;line-height:1.1;margin-top:2px}
+.rank-hero p{color:var(--muted);font-weight:700;margin:3px 0 0}
+.rank-hero-bar{width:min(330px,84%);height:10px;border-radius:5px;background:rgba(255,255,255,.13);overflow:hidden;margin:10px auto 4px}
+.rank-hero-bar i{display:block;height:100%;border-radius:5px}
+.rank-hero .rank-note{font-size:14px;max-width:440px;margin:8px auto 0;line-height:1.35}
+.rank-row{display:flex;align-items:center;gap:13px;padding:9px 13px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);margin-bottom:9px}
+.rank-row.cur{border-color:var(--rc);background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:0 0 0 1px var(--rc),0 8px 22px rgba(0,0,0,.35)}
+.rank-row.locked .rank-emblem{filter:grayscale(.3);opacity:.85}
+.rank-row .rinfo{flex:1;min-width:0}
+.rank-row h3{font-size:19px;line-height:1.1}
+.rank-row p{margin:1px 0 0;color:var(--muted);font-size:13.5px;font-weight:600}
+.rank-pill{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 11px;border-radius:999px;border:1.5px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:900;letter-spacing:.4px}
+.rank-pill.cur{border-color:var(--rc);color:var(--rc);background:rgba(255,255,255,.07)}
+.rank-pill.done{color:#4ade80;border-color:rgba(74,222,128,.55)}
+.rank-pill .inline-ic svg{width:14px;height:14px}
+.mm-rank{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:6px;font-weight:800;font-size:15px}
+.team-slot .tname .rank-emblem{vertical-align:-4px;margin-right:4px}
+.res-rank-strip{display:flex;align-items:center;gap:13px;text-align:left;background:rgba(255,255,255,.05);border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;margin:2px 0 12px}
+.res-rank-strip .grow{flex:1;min-width:0}
+.res-rank-strip b{font-family:"Chakra Petch",sans-serif;font-size:20px}
+.res-rank-strip p{margin:1px 0 0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.3}
+.res-rank-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.13);overflow:hidden;margin-top:6px}
+.res-rank-bar i{display:block;height:100%;border-radius:4px}
+#rankup-banner{display:none}
+#rankup-banner.show{display:block;text-align:center;margin:6px 0 12px;padding:14px 12px 12px;border-radius:18px;border:2px solid var(--rc,#f5c542);background:radial-gradient(420px 200px at 50% 0%,rgba(245,197,66,.28),rgba(255,255,255,.04) 70%);animation:rankUpPop .55s cubic-bezier(.2,1.6,.4,1)}
+.rankup-title{font-family:"Chakra Petch",sans-serif;font-size:27px;font-weight:800;letter-spacing:3px;color:var(--gold2);text-shadow:0 3px 16px rgba(245,197,66,.55)}
+.rankup-name{font-family:"Chakra Petch",sans-serif;font-size:30px;font-weight:800;line-height:1.1}
+#rankup-banner p{color:var(--muted);font-weight:700;margin:3px 0 0}
+@keyframes rankUpPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){#rankup-banner.show{animation:none}}
+@media (max-width:520px){.rank-row{gap:10px;padding:8px 10px}.rank-row h3{font-size:17px}.rank-pill{font-size:11.5px;padding:4px 8px}.mm-rank{font-size:13.5px}}
 </style>
 
 
@@ -1452,6 +1494,7 @@ html,body{height:100dvh}
     <div class="mm-radar"><div class="mm-sweep"></div><span class="mm-core"><span class="inline-ic" data-icon="swords"></span></span></div>
     <h2 id="mm-title">Mencari Lawan &amp; Teman…</h2>
     <div class="mm-mode" id="mm-mode">Casual</div>
+    <div class="mm-rank" id="mm-rank"></div>
     <div class="mm-status" id="mm-status">Menghubungkan ke arena…</div>
     <div class="mm-time" id="mm-time">00:00</div>
     <div class="mm-teams">
@@ -1578,6 +1621,8 @@ html,body{height:100dvh}
       <div><b id="res-xp">+0</b><span>XP Akun</span></div>
       <div><b id="res-rank">—</b><span>Rank</span></div>
     </div>
+    <div id="rankup-banner"></div>
+    <div class="res-rank-strip" id="res-rank-strip"></div>
     <button class="btn-gold" id="btn-result-lobby" style="margin-top:4px">KEMBALI KE LOBBY</button>
   </div>
   <canvas id="mvp-confetti" aria-hidden="true"></canvas>
@@ -1699,11 +1744,125 @@ var ITEMS=[
  {id:"regen",name:"Jantung Rimba",desc:"+6 Regen HP/detik",icon:"heal",color:"#2dd4bf",price:300}
 ];
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
-var RANKS=[{name:"Perunggu",min:0,color:"#d97706",icon:"shield"},{name:"Perak",min:100,color:"#cbd5e1",icon:"shield"},
- {name:"Emas",min:250,color:"#f5c542",icon:"trophy"},{name:"Platinum",min:450,color:"#67e8f9",icon:"star"},
- {name:"Berlian",min:700,color:"#7dd3fc",icon:"ice"},{name:"Legenda",min:1000,color:"#e879f9",icon:"crown"},
- {name:"Mitos Abadi",min:1500,color:"#f87171",icon:"crown"}];
-function rankOf(points){var cur=RANKS[0],next=null;for(var i=0;i<RANKS.length;i++){if(points>=RANKS[i].min){cur=RANKS[i];next=RANKS[i+1]||null;}}return{cur:cur,next:next};}
+/* tangga rank 10 tingkat; ambang lama dipertahankan di tingkat awal supaya
+   poin tersimpan pemain tidak hilang/reset, tingkat atas diperbanyak */
+var RANKS=[
+ {name:"Bronze",min:0,color:"#eda04e",c1:"#f6c177",c2:"#c46a1b",c3:"#7c3f0e",accent:"#ffe1b3"},
+ {name:"Silver",min:100,color:"#dbe4f0",c1:"#ffffff",c2:"#a9bcd4",c3:"#5b6b82",accent:"#eef4ff"},
+ {name:"Gold",min:250,color:"#f5c542",c1:"#ffe9a8",c2:"#e8a812",c3:"#92600a",accent:"#fff6d8"},
+ {name:"Platinum",min:450,color:"#2dd4bf",c1:"#99f6e4",c2:"#14b8a6",c3:"#0b5e54",accent:"#ccfbf1"},
+ {name:"Diamond",min:700,color:"#7dd3fc",c1:"#e0f2fe",c2:"#38bdf8",c3:"#0369a1",accent:"#ffffff"},
+ {name:"Master",min:1000,color:"#c084fc",c1:"#e9d5ff",c2:"#9333ea",c3:"#581c87",accent:"#f5c542"},
+ {name:"Grandmaster",min:1350,color:"#f472b6",c1:"#fbcfe8",c2:"#db2777",c3:"#831843",accent:"#f5c542"},
+ {name:"Mythic",min:1750,color:"#e879f9",c1:"#f5d0fe",c2:"#a21caf",c3:"#4a044e",accent:"#fda4af"},
+ {name:"Legend",min:2250,color:"#f87171",c1:"#fecaca",c2:"#dc2626",c3:"#7f1d1d",accent:"#f5c542"},
+ {name:"Immortal",min:3000,color:"#fde68a",c1:"#ffffff",c2:"#f59e0b",c3:"#92400e",accent:"#67e8f9"}
+];
+function rankOf(points){var idx=0;for(var i=0;i<RANKS.length;i++)if(points>=RANKS[i].min)idx=i;
+  return{cur:RANKS[idx],next:RANKS[idx+1]||null,idx:idx};}
+function rankProgress(points){var r=rankOf(points),from=r.cur.min,to=r.next?r.next.min:r.cur.min+1;
+  return{rank:r,pct:r.next?Math.min(100,Math.max(0,(points-from)/(to-from)*100)):100,
+    text:r.next?(r.next.min-points)+" poin lagi ke "+r.next.name:"Rank tertinggi!"};}
+/* logo/emblem rank buatan sendiri (SVG, bukan emoji): perisai dengan motif
+   khas tiap tingkat, makin tinggi makin megah — sayap, mahkota, pedang, sinar */
+var embSeq=0;
+function embStar(cx,cy,r){var p="";for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.46:r;
+  p+=(i?"L":"M")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1);}return p+"Z";}
+function embSpark(cx,cy,r){return "M"+cx+" "+(cy-r)+" Q"+(cx+r*.18)+" "+(cy-r*.18)+" "+(cx+r)+" "+cy+
+  " Q"+(cx+r*.18)+" "+(cy+r*.18)+" "+cx+" "+(cy+r)+" Q"+(cx-r*.18)+" "+(cy+r*.18)+" "+(cx-r)+" "+cy+
+  " Q"+(cx-r*.18)+" "+(cy-r*.18)+" "+cx+" "+(cy-r)+" Z";}
+function rankEmblem(rank,size){
+  var t=RANKS.indexOf(rank);if(t<0)t=0;
+  var id="emb"+(++embSeq),A=rank.accent,C1=rank.c1,C3=rank.c3;
+  var s='<svg viewBox="0 0 120 120" aria-hidden="true"><defs>'+
+   '<linearGradient id="'+id+'a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+C1+'"/><stop offset=".55" stop-color="'+rank.c2+'"/><stop offset="1" stop-color="'+C3+'"/></linearGradient>'+
+   '<linearGradient id="'+id+'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+A+'"/><stop offset="1" stop-color="'+rank.c2+'"/></linearGradient>'+
+   '<radialGradient id="'+id+'g"><stop offset="0" stop-color="'+A+'" stop-opacity=".5"/><stop offset="1" stop-color="'+A+'" stop-opacity="0"/></radialGradient></defs>';
+  if(t>=6)s+='<circle cx="60" cy="58" r="57" fill="url(#'+id+'g)"/>';
+  if(t===9){ /* sinar matahari Immortal */
+    s+='<g fill="'+rank.c2+'" opacity=".28">';
+    for(var i=0;i<12;i++){var a=i*Math.PI/6;
+      s+='<path d="M60 58 L'+(60+58*Math.cos(a-.09)).toFixed(1)+' '+(58+58*Math.sin(a-.09)).toFixed(1)+
+         ' L'+(60+58*Math.cos(a+.09)).toFixed(1)+' '+(58+58*Math.sin(a+.09)).toFixed(1)+' Z"/>';}
+    s+='</g>';
+  }
+  if(t>=7){ /* pedang bersilang di belakang perisai */
+    [-34,34].forEach(function(rot){
+      s+='<g transform="rotate('+rot+' 60 62)"><path d="M60 4 L64.5 16 V74 H55.5 V16 Z" fill="url(#'+id+'b)" stroke="'+C3+'" stroke-width="1.4"/>'+
+      '<rect x="48" y="74" width="24" height="5.5" rx="2.4" fill="'+A+'" stroke="'+C3+'" stroke-width="1.2"/>'+
+      '<rect x="57.4" y="79.5" width="5.2" height="13" rx="2.4" fill="'+C3+'"/>'+
+      '<circle cx="60" cy="96" r="4.4" fill="'+A+'" stroke="'+C3+'" stroke-width="1.2"/></g>';
+    });
+  }
+  if(t>=3){ /* sayap berlapis di sisi perisai */
+    var layers=t>=6?3:2,spread=t>=8?1.12:t>=5?1:.88,wing="";
+    for(var w=0;w<layers;w++){
+      var y0=44+w*13,tipX=60+54*spread,tipY=26+w*15;
+      wing+='<path d="M76 '+(y0+8)+' Q'+(tipX-6)+' '+(tipY+2)+' '+tipX+' '+tipY+
+        ' Q'+(tipX-14)+' '+(tipY+13+w*3)+' 78 '+(y0+17)+' Q74 '+(y0+12)+' 76 '+(y0+8)+
+        ' Z" fill="url(#'+id+'a)" stroke="'+C3+'" stroke-width="1.3" opacity="'+(1-w*.16)+'"/>';
+    }
+    s+='<g>'+wing+'</g><g transform="translate(120 0) scale(-1 1)">'+wing+'</g>';
+  }
+  /* perisai utama */
+  s+='<path d="M60 20 L90 29 V57 C90 80 77 94 60 102 C43 94 30 80 30 57 V29 Z" fill="url(#'+id+'a)" stroke="'+C1+'" stroke-width="2.2" stroke-linejoin="round"/>'+
+     '<path d="M60 27.5 L83 34.5 V57 C83 75 73 87 60 94 C47 87 37 75 37 57 V34.5 Z" fill="rgba(6,12,30,.42)" stroke="'+A+'" stroke-opacity=".55" stroke-width="1.4"/>';
+  /* motif tengah khas tiap tingkat */
+  if(t===0){
+    s+='<path d="M43 68 L60 50 L77 68" fill="none" stroke="'+A+'" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }else if(t===1){
+    s+='<path d="M45 58 L60 44 L75 58 M45 74 L60 60 L75 74" fill="none" stroke="'+A+'" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>';
+  }else if(t===2){
+    s+='<path d="'+embStar(60,59,18)+'" fill="url(#'+id+'b)" stroke="'+C3+'" stroke-width="1.6" stroke-linejoin="round"/>';
+  }else if(t===3){
+    s+='<path d="M60 40 L75 55 L60 79 L45 55 Z" fill="url(#'+id+'b)" stroke="#ffffff" stroke-opacity=".8" stroke-width="1.6" stroke-linejoin="round"/>'+
+       '<path d="M45 55 H75 M60 40 L52 55 L60 79 L68 55 L60 40" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.3"/>';
+  }else if(t===4){
+    s+='<path d="M60 37 L77 52 L60 81 L43 52 Z" fill="url(#'+id+'b)" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>'+
+       '<path d="M43 52 H77 M60 37 L51 52 L60 81 L69 52 L60 37 M51 52 H69" fill="none" stroke="#ffffff" stroke-opacity=".65" stroke-width="1.4"/>';
+  }else if(t===5){
+    s+='<circle cx="60" cy="59" r="17" fill="none" stroke="'+A+'" stroke-width="4"/>'+
+       '<path d="'+embStar(60,59,11.5)+'" fill="'+A+'" stroke="'+C3+'" stroke-width="1.2" stroke-linejoin="round"/>';
+  }else if(t===6){
+    s+='<circle cx="60" cy="59" r="17.5" fill="none" stroke="'+A+'" stroke-width="4"/>'+
+       '<path d="M60 46 L69 57 L60 73 L51 57 Z" fill="url(#'+id+'b)" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.4" stroke-linejoin="round"/>'+
+       '<path d="'+embStar(38,44,5.5)+'" fill="'+A+'"/><path d="'+embStar(82,44,5.5)+'" fill="'+A+'"/>';
+  }else if(t===7){
+    s+='<ellipse cx="60" cy="59" rx="24" ry="9" fill="none" stroke="'+A+'" stroke-width="3" transform="rotate(-18 60 59)"/>'+
+       '<path d="M60 38 C66 47 72 52 72 62 a12 12 0 1 1 -24 0 C48 52 54 47 60 38 Z" fill="url(#'+id+'b)" stroke="'+C3+'" stroke-width="1.4"/>'+
+       '<path d="M60 52 C63.5 56.5 66 59 66 64 a6 6 0 1 1 -12 0 C54 59 56.5 56.5 60 52 Z" fill="#fff7ed"/>';
+  }else if(t===8){
+    s+='<path d="'+embStar(60,58,19)+'" fill="url(#'+id+'b)" stroke="'+C3+'" stroke-width="1.6" stroke-linejoin="round"/>'+
+       '<circle cx="60" cy="58" r="6" fill="'+rank.c2+'" stroke="'+A+'" stroke-width="2"/>';
+  }else{
+    s+='<g stroke="'+A+'" stroke-width="3.4" stroke-linecap="round">';
+    for(var r2=0;r2<8;r2++){var aa=r2*Math.PI/4;
+      s+='<path d="M'+(60+19*Math.cos(aa)).toFixed(1)+' '+(58+19*Math.sin(aa)).toFixed(1)+
+         ' L'+(60+26*Math.cos(aa)).toFixed(1)+' '+(58+26*Math.sin(aa)).toFixed(1)+'"/>';}
+    s+='</g><circle cx="60" cy="58" r="15" fill="url(#'+id+'b)" stroke="#ffffff" stroke-width="2"/>'+
+       '<path d="'+embStar(60,58,9)+'" fill="#ffffff"/>';
+  }
+  if(t<=1) /* paku keling perisai tingkat awal */
+    s+='<circle cx="41" cy="38" r="2.7" fill="'+A+'" opacity=".85"/><circle cx="79" cy="38" r="2.7" fill="'+A+'" opacity=".85"/><circle cx="60" cy="88" r="2.7" fill="'+A+'" opacity=".85"/>';
+  if(t>=4) /* kilau permata */
+    s+='<path d="'+embSpark(35,33,6)+'" fill="#ffffff" opacity=".9"/><path d="'+embSpark(87,40,4.6)+'" fill="#ffffff" opacity=".8"/>';
+  if(t>=5){ /* mahkota di atas perisai */
+    var cw=t>=8?21:17,cy2=25;
+    s+='<path d="M'+(60-cw)+' '+cy2+' L'+(60-cw+3)+' '+(cy2-13)+' L'+(60-cw/2.4)+' '+(cy2-5)+' L60 '+(cy2-17)+
+       ' L'+(60+cw/2.4)+' '+(cy2-5)+' L'+(60+cw-3)+' '+(cy2-13)+' L'+(60+cw)+' '+cy2+
+       ' Z" fill="url(#'+id+'b)" stroke="'+C3+'" stroke-width="1.5" stroke-linejoin="round"/>'+
+       '<circle cx="'+(60-cw+3)+'" cy="'+(cy2-15)+'" r="3" fill="'+A+'" stroke="'+C3+'" stroke-width="1"/>'+
+       '<circle cx="60" cy="'+(cy2-19)+'" r="3.4" fill="'+A+'" stroke="'+C3+'" stroke-width="1"/>'+
+       '<circle cx="'+(60+cw-3)+'" cy="'+(cy2-15)+'" r="3" fill="'+A+'" stroke="'+C3+'" stroke-width="1"/>'+
+       '<path d="M60 '+(cy2-11)+' L63.4 '+(cy2-6.4)+' L60 '+(cy2-1.8)+' L56.6 '+(cy2-6.4)+' Z" fill="'+rank.c2+'" stroke="#ffffff" stroke-opacity=".7"/>';
+  }
+  if(t>=6) /* pita kehormatan di bawah perisai */
+    s+='<path d="M33 95 Q60 106 87 95 L87 105 Q60 116 33 105 Z" fill="url(#'+id+'a)" stroke="'+A+'" stroke-width="1.4" stroke-linejoin="round"/>'+
+       '<circle cx="48" cy="102.5" r="2.4" fill="'+A+'"/><circle cx="60" cy="104.5" r="2.8" fill="'+A+'"/><circle cx="72" cy="102.5" r="2.4" fill="'+A+'"/>';
+  s+='</svg>';
+  return '<span class="rank-emblem" role="img" aria-label="Logo rank '+rank.name+'" style="width:'+
+    (size?size+"px":"100%")+';height:'+(size?size+"px":"100%")+'">'+s+'</span>';
+}
 var MISSIONS=[
  {key:"main1",name:"Main 1 pertandingan",target:1,gold:80,kind:"matches"},
  {key:"main3",name:"Main 3 pertandingan",target:3,gold:200,kind:"matches"},
@@ -2312,13 +2471,15 @@ function refreshLobby(){
   $("lobby-xp").style.width=Math.min(100,account.xp/xpForLevel(account.level)*100)+"%";
   $("lobby-gold").textContent=account.gold;
   $("lobby-diamond").textContent=account.diamond||0;
-  var r=rankOf(account.rankPoints);
-  $("rank-icon").innerHTML=icon(r.cur.icon,r.cur.color);
+  var r=rankOf(account.rankPoints),pr=rankProgress(account.rankPoints);
+  $("rank-icon").innerHTML=rankEmblem(r.cur);
   $("rank-name").textContent=r.cur.name;
   $("rank-name").style.color=r.cur.color;
-  $("rank-pts").textContent=account.rankPoints+" poin rank"+(r.next?" · "+(r.next.min-account.rankPoints)+" lagi ke "+r.next.name:" · Rank tertinggi!");
-  var from=r.cur.min,to=r.next?r.next.min:r.cur.min+1;
-  $("rank-bar-fill").style.width=Math.min(100,(account.rankPoints-from)/(to-from)*100)+"%";
+  $("rank-pts").textContent=account.rankPoints+" poin rank · "+pr.text;
+  var rfill=$("rank-bar-fill");rfill.style.width=pr.pct+"%";
+  rfill.style.background="linear-gradient(90deg,"+r.cur.c2+","+r.cur.c1+")";
+  $("rank-panel").style.borderColor=r.cur.color+"99";
+  $("rank-panel").style.boxShadow="0 10px 30px rgba(0,0,0,.35),0 0 22px "+r.cur.color+"33";
   $("mode-name").textContent=currentMode.name;
   $("mode-tag").textContent=currentMode.tag;
   $("stat-matches").textContent=account.matches;
@@ -2347,6 +2508,10 @@ function enterLobby(){
   return true;
 }
 $("btn-profile-chip").addEventListener("click",function(){openPanel("profil");});
+$("rank-panel").addEventListener("click",function(){openPanel("rank");});
+$("rank-panel").addEventListener("keydown",function(e){
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();openPanel("rank");}
+});
 /* pilih mode (tombol MODE di samping PLAY) */
 $("btn-mode").addEventListener("click",function(){
   var list=$("mode-list");list.innerHTML="";
@@ -2380,6 +2545,7 @@ function openPanel(id){
   else if(id==="toko"){title.innerHTML=ic("shop","#f5c542")+" Toko Avatar";body.innerHTML=shopHTML();bindShop(body);}
   else if(id==="riwayat"){title.textContent="Riwayat Pertandingan";body.innerHTML=historyHTML();}
   else if(id==="profil"){title.textContent="Profil";body.innerHTML=profileHTML();bindProfile(body);}
+  else if(id==="rank"){title.innerHTML=ic("trophy","#f5c542")+" Tangga Rank";body.innerHTML=ranksPanelHTML();}
   else if(id==="cara"){title.textContent="Cara Main";body.innerHTML=howtoHTML();}
   else if(id==="pengaturan"){title.textContent="Pengaturan";body.innerHTML=settingsHTML();bindSettings(body);}
   $("panel-overlay").classList.add("open");
@@ -2497,6 +2663,24 @@ function historyHTML(){
   });
   return h;
 }
+function ranksPanelHTML(){
+  var pts=account.rankPoints,pr=rankProgress(pts),r=pr.rank;
+  var h='<div class="rank-hero">'+rankEmblem(r.cur,108)+
+    '<h3 style="color:'+r.cur.color+'">'+r.cur.name+'</h3>'+
+    '<p>'+pts+' poin rank · '+pr.text+'</p>'+
+    '<div class="rank-hero-bar"><i style="width:'+pr.pct+'%;background:linear-gradient(90deg,'+r.cur.c2+','+r.cur.c1+')"></i></div>'+
+    '<p class="rank-note">Mode <b>Ranked</b>: menang <b style="color:var(--green)">+25 poin</b>, kalah <b style="color:#fb7185">−15 poin</b>. Kumpulkan poin untuk naik rank sampai Immortal!</p></div>';
+  RANKS.forEach(function(rk,i){
+    var cur=i===r.idx,done=pts>=rk.min;
+    h+='<div class="rank-row'+(cur?" cur":done?" done":" locked")+'" style="--rc:'+rk.color+'">'+rankEmblem(rk,56)+
+      '<div class="rinfo"><h3 style="color:'+rk.color+'">'+(i+1)+'. '+rk.name+'</h3><p>'+
+      (rk.min===0?"Rank awal semua pemain":"Syarat: "+rk.min+" poin rank")+'</p></div>'+
+      (cur?'<span class="rank-pill cur">RANK KAMU</span>':
+       done?'<span class="rank-pill done">'+ic("check","#4ade80")+' Tercapai</span>':
+       '<span class="rank-pill">Kurang '+(rk.min-pts)+' poin</span>')+'</div>';
+  });
+  return h;
+}
 function profileHTML(){
   var av=avatarById(account.avatar),r=rankOf(account.rankPoints);
   var wr=account.matches?Math.round(account.wins/account.matches*100):0;
@@ -2505,7 +2689,9 @@ function profileHTML(){
     (account.name.toLowerCase()==="admin"?' <span class="admin-badge">ADMIN</span>':"")+"</h3>"+
     '<div style="color:var(--muted);font-weight:700">Level '+account.level+" · "+esc(av.name)+
     " · "+ic("coin","#f5c542")+" "+account.gold+" · "+ic("gem","#7dd3fc")+" "+(account.diamond||0)+"</div>"+
-    '<div style="font-weight:800;color:'+r.cur.color+';font-size:18px;margin-top:4px">'+r.cur.name+" · "+account.rankPoints+" poin</div></div>";
+    '<div class="profile-rank">'+rankEmblem(r.cur,62)+'<span><b style="color:'+r.cur.color+'">'+r.cur.name+'</b>'+
+    '<small>'+account.rankPoints+' poin · '+rankProgress(account.rankPoints).text+'</small></span></div>'+
+    '<button class="small-btn ghost" id="profile-ranks" style="margin-bottom:12px">'+ic("trophy","#f5c542")+' Lihat Semua Rank</button></div>';
   h+='<div class="result-stats"><div><b>'+account.matches+'</b><span>Main</span></div><div><b>'+account.wins+
     '</b><span>Menang</span></div><div><b>'+wr+'%</b><span>Win Rate</span></div><div><b>'+account.kills+"</b><span>Kill</span></div></div>";
   h+='<div class="field-label">Ganti Avatar</div><div class="avatar-grid" id="profile-avatars">';
@@ -2518,6 +2704,8 @@ function profileHTML(){
   return h;
 }
 function bindProfile(body){
+  var rb=body.querySelector("#profile-ranks");
+  if(rb)rb.addEventListener("click",function(){openPanel("rank");});
   body.querySelectorAll("[data-profile-avatar]").forEach(function(b){
     b.addEventListener("click",function(){
       var id=b.getAttribute("data-profile-avatar");
@@ -2539,7 +2727,7 @@ function howtoHTML(){
   "<li><b>Pengaturan</b> lengkap di menu Pengaturan: kualitas grafik, volume musik/suara/announcer, getaran, ukuran tombol, sensitivitas joystick, nama &amp; healthbar, posisi minimap, jarak kamera, dan lain-lain. Semua tersimpan otomatis.</li>"+
   "<li><b>Toko item</b> (ikon keranjang saat bermain) membuat heromu makin kuat. Tombol rumah / <b>B</b> adalah <b>recall</b> pulang ke markas untuk sembuh.</li>"+
   "<li>HP rendah? Mundur ke markas — area kristalmu menyembuhkan dengan cepat.</li>"+
-  "<li>Mode <b>Ranked</b> memberi poin rank: menang +25, kalah −15.</li>"+
+  "<li>Mode <b>Ranked</b> memberi poin rank: menang +25, kalah −15. Ada <b>10 rank</b> dari <b>Bronze</b> sampai <b>Immortal</b>, masing-masing dengan logo emblemnya sendiri — ketuk panel rank di lobby untuk melihat semua rank dan progresmu.</li>"+
   "<li>Akun, gold, diamond, XP, level, rank, hero terakhir, mode, pengaturan, dan riwayat <b>tersimpan permanen</b> di browser ini — hanya hilang kalau akun dihapus di Pengaturan.</li></ul></div>";
 }
 function setToggleRow(key,iconName,color,label,desc){
@@ -3381,7 +3569,9 @@ function mmSlotHTML(entry,enemy){
   var av=avatarById(AVATARS[entry.ava%AVATARS.length].id);
   return '<div class="mm-slot found">'+avatarHTML(av,38)+
     '<span><div class="mm-name">'+esc(entry.name)+(entry.isPlayer?' <span class="admin-badge">KAMU</span>':"")+'</div>'+
-    '<div class="mm-sub">Siap bertarung</div></span></div>';
+    '<div class="mm-sub">'+(entry.isPlayer&&account?
+      '<span style="color:'+rankOf(account.rankPoints).cur.color+'">'+rankOf(account.rankPoints).cur.name+'</span> · '+account.rankPoints+' poin':
+      "Siap bertarung")+'</div></span></div>';
 }
 function renderMatchmaking(){
   if(!matchmaking)return;
@@ -3418,6 +3608,10 @@ function startMatchmaking(){
   setMusicMode("lobby");
   $("mm-title").textContent=size===1?"Mencari Lawan Duel…":"Mencari Lawan & Teman…";
   $("mm-mode").textContent=currentMode.name+" · "+currentMode.tag;
+  var mr=rankOf(account.rankPoints);
+  $("mm-rank").innerHTML=rankEmblem(mr.cur,34)+'<span>Rank kamu: <b style="color:'+mr.cur.color+'">'+
+    mr.cur.name+'</b> · '+account.rankPoints+' poin'+
+    (currentMode.id==="ranked"?' · Menang +25 / Kalah −15':"")+'</span>';
   $("mm-found-banner").classList.remove("show");
   $("btn-cancel-mm").disabled=false;
   $("mm-time").textContent="00:00";
@@ -3815,7 +4009,8 @@ function slotHTML(slot,enemy){
   else if(slot.isPlayer)sub=draft.phase==="ban"?"Giliranmu memban":"Memilih…";
   else sub="Menunggu giliran";
   return '<div class="team-slot'+(isActive?" picking":"")+'">'+visual+
-    '<div class="tname">'+esc(slot.name)+(slot.isPlayer&&account.name.toLowerCase()==="admin"?' <span class="admin-badge">ADMIN</span>':"")+"</div>"+
+    '<div class="tname">'+(slot.isPlayer&&account?rankEmblem(rankOf(account.rankPoints).cur,19):"")+
+    esc(slot.name)+(slot.isPlayer&&account.name.toLowerCase()==="admin"?' <span class="admin-badge">ADMIN</span>':"")+"</div>"+
     '<div class="thero'+(hero?"":" wait")+'">'+sub+"</div></div>";
 }
 function renderDraftTeams(){
@@ -7474,6 +7669,7 @@ function endMatch(win){
     stopAnnouncer();
     sfx(196,.8,"sawtooth",.08,98);
   }
+  var oldRankPts=account?account.rankPoints:0;
   if(account&&!match.rewarded){
     match.rewarded=true;
     account.matches++;
@@ -7504,11 +7700,33 @@ function endMatch(win){
   $("res-gold").innerHTML="+"+goldReward+" "+ic("coin","#f5c542")+" · +"+diamondReward+" "+ic("gem","#7dd3fc");
   $("res-xp").textContent="+"+xpReward;
   $("res-rank").textContent=rankChange?(rankChange>0?"+"+rankChange:rankChange):"—";
+  /* strip rank + pemberitahuan naik/turun rank */
+  var newRank=rankOf(account?account.rankPoints:0),oldRank=rankOf(oldRankPts);
+  var rankUp=!!(account&&rankChange>0&&newRank.idx>oldRank.idx);
+  var rankDown=!!(account&&rankChange<0&&newRank.idx<oldRank.idx);
+  var pr2=rankProgress(account?account.rankPoints:0);
+  var strip=$("res-rank-strip");
+  strip.style.borderColor=newRank.cur.color+"88";
+  strip.innerHTML=rankEmblem(newRank.cur,58)+'<div class="grow"><b style="color:'+newRank.cur.color+'">Rank '+newRank.cur.name+'</b>'+
+    '<p>'+(account?account.rankPoints:0)+' poin'+
+    (rankChange?' ('+(rankChange>0?"+":"")+rankChange+' dari pertandingan ini)':" · main mode Ranked untuk dapat poin")+
+    (rankDown?' · turun dari '+oldRank.cur.name:"")+'<br>'+pr2.text+'</p>'+
+    '<div class="res-rank-bar"><i style="width:'+pr2.pct+'%;background:linear-gradient(90deg,'+newRank.cur.c2+','+newRank.cur.c1+')"></i></div></div>';
+  var banner=$("rankup-banner");
+  if(rankUp){
+    banner.className="show";
+    banner.style.setProperty("--rc",newRank.cur.color);
+    banner.innerHTML='<div class="rankup-title">NAIK RANK!</div>'+rankEmblem(newRank.cur,96)+
+      '<div class="rankup-name" style="color:'+newRank.cur.color+'">'+newRank.cur.name+'</div>'+
+      '<p>Selamat, '+esc(account.name)+'! Kamu naik dari '+oldRank.cur.name+' ke '+newRank.cur.name+'.</p>';
+  }else{banner.className="";banner.innerHTML="";}
   var finishedMatch=match;
   setTimeout(function(){
     if(match===finishedMatch&&match.over&&currentScreen==="screen-game"){
       $("result-overlay").classList.add("open");
       if(win)startMvpConfetti();
+      if(rankUp){sfx(659,.18,"triangle",.09,880);
+        setTimeout(function(){sfx(880,.24,"triangle",.09,1318);},170);}
     }
   },win?1500:900);
 }
