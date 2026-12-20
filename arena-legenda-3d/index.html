@@ -1483,6 +1483,84 @@ html,body{height:100dvh}
 @keyframes rankUpPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){#rankup-banner.show{animation:none}}
 @media (max-width:520px){.rank-row{gap:10px;padding:8px 10px}.rank-row h3{font-size:17px}.rank-pill{font-size:11.5px;padding:4px 8px}.mm-rank{font-size:13.5px}}
+
+/* ---------- toko item pertandingan: filter, inventaris, statistik ---------- */
+.shop-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.shop-filter{border:1.5px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);
+  border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.shop-filter .inline-ic svg{width:17px;height:17px}
+.shop-filter.on{background:linear-gradient(180deg,#ffe9a8,#f5c542);color:#3a2602;border-color:#ffe9a8}
+.inv-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.inv-slot{width:74px;border:1.5px dashed rgba(255,255,255,.28);border-radius:15px;padding:7px 4px 6px;
+  text-align:center;background:rgba(7,13,31,.45)}
+.inv-slot.full{border-style:solid;border-color:var(--gold);background:linear-gradient(180deg,rgba(245,197,66,.16),rgba(245,197,66,.04))}
+.inv-slot .item-ic{width:42px;height:42px;margin:0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(255,255,255,.35);box-shadow:inset 0 -8px 13px rgba(0,0,0,.4)}
+.inv-slot .item-ic svg{width:25px;height:25px}
+.inv-slot .inv-empty{width:42px;height:42px;margin:0 auto;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.35);background:rgba(255,255,255,.05);font-weight:900;font-size:18px}
+.inv-slot b{display:block;font-size:10.5px;line-height:1.15;margin-top:5px;min-height:24px}
+.inv-slot .inv-sell{margin-top:3px;border:1px solid rgba(251,113,133,.6);background:rgba(251,113,133,.14);
+  color:#fda4af;border-radius:8px;padding:3px 7px;font-weight:900;font-size:11px;cursor:pointer}
+.inv-slot .inv-note{display:block;font-size:10px;color:var(--muted);font-weight:800;margin-top:3px}
+.stat-summary{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.stat-summary span{background:rgba(56,189,248,.13);border:1px solid rgba(56,189,248,.45);color:#bae6fd;
+  border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:900}
+.stat-summary span.none{background:rgba(255,255,255,.05);border-color:var(--line);color:var(--muted)}
+.item-grid{grid-template-columns:repeat(auto-fill,minmax(186px,1fr))}
+.shop-card .item-cat{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  color:var(--gold2);background:rgba(245,197,66,.13);border:1px solid rgba(245,197,66,.45);
+  border-radius:999px;padding:2px 9px;margin-top:7px}
+.shop-card .item-cat.act{color:#a5f3fc;background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.55)}
+.shop-card .item-stats{list-style:none;margin:8px 0 10px;padding:0;text-align:left}
+.shop-card .item-stats li{font-size:13px;font-weight:800;color:#dbe7ff;padding:2.5px 2px;
+  border-bottom:1px dashed rgba(255,255,255,.13);display:flex;gap:6px;align-items:baseline}
+.shop-card .item-stats li:last-child{border-bottom:none}
+.shop-card .item-stats li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;transform:translateY(-1px)}
+.shop-card .item-stats li.act-line{color:#a5f3fc}
+.shop-card .item-stats li.act-line::before{background:#38bdf8}
+.shop-card .sell-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:6px;
+  border:1.5px solid rgba(251,113,133,.65);background:rgba(251,113,133,.13);color:#fda4af;
+  border-radius:11px;padding:9px;font-weight:900;font-size:14px;cursor:pointer}
+.shop-card .buy-note{display:block;font-size:11.5px;color:var(--muted);font-weight:800;margin-top:6px;min-height:14px}
+@media (max-width:520px){
+  .item-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .shop-card{padding:10px 7px 9px}
+  .shop-card b{font-size:14.5px}
+  .shop-card .item-ic{width:48px;height:48px}
+  .shop-card .item-ic svg{width:28px;height:28px}
+  .shop-card .item-stats li{font-size:11.5px}
+  .inv-slot{width:calc(33.33% - 6px)}
+  .shop-filter{padding:7px 11px;font-size:13px}
+}
+/* tombol item aktif di HUD (maks 2) */
+#active-cluster{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));
+  bottom:calc(242px + var(--bottom-pad));display:flex;gap:8px;z-index:12;pointer-events:none}
+.active-item-btn{position:relative;width:56px;height:56px;border-radius:50%;pointer-events:auto;touch-action:none;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;cursor:pointer;
+  border:2.5px solid rgba(165,243,252,.85);box-shadow:0 8px 22px rgba(0,0,0,.5),inset 0 -9px 16px rgba(0,0,0,.42);overflow:hidden}
+.active-item-btn svg{width:46%;height:46%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
+.active-item-btn .ai-name{font-size:8.5px;font-weight:900;letter-spacing:.3px;text-shadow:0 1px 3px #000;line-height:1}
+.active-item-btn .ai-key{position:absolute;top:3px;right:7px;font-size:10px;font-weight:900;color:#ffe9a8;text-shadow:0 1px 3px #000}
+.active-item-btn .cd-veil{position:absolute;inset:0;display:none;align-items:center;justify-content:center;
+  background:rgba(3,6,16,.62);font-family:"Chakra Petch",sans-serif;font-size:20px;font-weight:800}
+.active-item-btn.on-cd .cd-veil{display:flex}
+.active-item-btn.ready{animation:ultPulse .8s ease-in-out 2}
+@media (max-width:640px){
+  #active-cluster{left:calc(16px + env(safe-area-inset-left,0px));right:auto;
+    bottom:calc(230px + var(--bottom-pad))}
+  .active-item-btn{width:50px;height:50px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #active-cluster{left:auto;right:calc(9px + env(safe-area-inset-right,0px));
+    bottom:calc(168px + var(--bottom-pad))}
+  .active-item-btn{width:44px;height:44px}
+  .active-item-btn .ai-name{display:none}
+}
+@media (orientation:landscape) and (max-height:420px){
+  #active-cluster{bottom:calc(158px + var(--bottom-pad))}
+  .active-item-btn{width:42px;height:42px}
+}
 </style>
 
 
@@ -1561,6 +1639,7 @@ html,body{height:100dvh}
       <div class="ch-row"><span class="keys"><kbd data-key="KeyW">W</kbd><kbd data-key="KeyA">A</kbd><kbd data-key="KeyS">S</kbd><kbd data-key="KeyD">D</kbd></span><span>Gerak</span></div>
       <div class="ch-row"><span class="keys"><kbd data-key="KeyJ">J</kbd></span><span>Serang</span><span class="keys"><kbd data-key="KeyK">K</kbd></span><span>Skill 1</span></div>
       <div class="ch-row"><span class="keys"><kbd data-key="KeyL">L</kbd></span><span>Skill 2</span><span class="keys"><kbd data-key="KeyU">U</kbd></span><span>Ultimate</span></div>
+      <div class="ch-row"><span class="keys"><kbd data-key="KeyB">B</kbd></span><span>Recall</span><span class="keys"><kbd data-key="KeyT">T</kbd></span><span>Toko</span><span class="keys"><kbd data-key="KeyF">F</kbd><kbd data-key="KeyG">G</kbd></span><span>Aktif</span></div>
       <a class="kg-return kg-link" id="btn-kg-hud" href="https://kevingames.sinteniki.com/"><span class="inline-ic" data-icon="gamepad"></span> Kembali ke Menu Kevin Games</a>
     </div>
     <div id="kill-feed"></div>
@@ -1583,6 +1662,7 @@ html,body{height:100dvh}
       <button class="skill-btn" id="btn-ult"></button>
       <button class="skill-btn" id="btn-attack"></button>
     </div>
+    <div id="active-cluster" aria-label="Item aktif"></div>
   </div>
   <div id="respawn-veil">
     <h2>KAMU TUMBANG</h2>
@@ -1686,6 +1766,21 @@ var ICONS={
  axe:'<path d="M13.5 3.5c3.8.6 6.6 3.4 7 7.2-2.6.5-5.2.1-7.4-1.2l-1.2 1.2-2-2 1.2-1.2c-1.3-2.2-1.7-4.8-1.2-7.4 1.2.3 2.4.7 3.6 1.4z" fill="currentColor"/><path d="M11 11L4 21.2a1.7 1.7 0 0 1-2.8-1.9L8.4 9.2" fill="currentColor"/>',
  trident:'<path d="M12 22V9M12 9V3M5.5 3v5a6.5 6.5 0 0 0 13 0V3M5.5 3L4 6.5M5.5 3L7 6.5M12 3L10.6 6.4M12 3l1.4 3.4M18.5 3L17 6.5M18.5 3l1.5 3.5" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
  wave:'<path d="M2.5 15c2.8-4.6 6-6.8 9.5-6.8 4.8 0 8.2 3.4 8.2 7.6 0 2.6-1.8 4.2-4 4.2-3 0-4.4-2.4-4.4-4.6 0-1.7 1.1-3 2.7-3" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M2.5 20.5c3-2.2 6-3.2 9.5-3.2" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/>',
+ boot:'<path d="M8.5 2.8h6.2v8.4c0 .8.4 1.5 1.1 1.9l4.4 2.6c1.5.9 2.3 2.2 2.3 4V21H6.2v-2.6c0-1.5.8-2.7 2-3.5.7-.5 1.1-1.2 1.1-2.1V2.8h-.8z" fill="currentColor"/><path d="M6.2 18.2h16.3M9.3 6.2h5.4M9.3 9.4h5.4" stroke="#0b1633" stroke-width="1.8" stroke-linecap="round"/>',
+ book:'<path d="M5 3.5A1.5 1.5 0 0 1 6.5 2H20v17.5H6.7A1.7 1.7 0 0 0 5 21.2V3.5z" fill="currentColor"/><path d="M5 19.5A1.7 1.7 0 0 1 6.7 17.8H20V22H6.5A1.5 1.5 0 0 1 5 20.5v-1z" fill="currentColor" opacity=".72"/><path d="M9 6.5h7M9 10h5" stroke="#0b1633" stroke-width="1.9" stroke-linecap="round"/><path d="M16.8 3.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z" fill="#fff7d6"/>',
+ hammer:'<path d="M13.2 3.2c2.9-.9 6 .2 7.8 2.7l-2.4 2.4c-1-1.3-2.6-1.9-4.2-1.5l-1.2-3.6zM11.6 6.6l4.9 4.9-2.1 2.1-4.9-4.9 2.1-2.1z" fill="currentColor"/><path d="M10.4 11.8l-6.9 6.9a2 2 0 1 0 2.8 2.8l6.9-6.9-2.8-2.8z" fill="currentColor" opacity=".8"/>',
+ spear:'<path d="M12 1.8l3.4 5.2c.5 1 .2 2.2-.7 2.9L12 12l-2.7-2.1c-.9-.7-1.2-1.9-.7-2.9L12 1.8z" fill="currentColor"/><path d="M12 12v9.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M8.6 15.5c2.2 1 4.6 1 6.8 0M8.6 18.6c2.2 1 4.6 1 6.8 0" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/>',
+ potion:'<path d="M10 2.5h4V6l2.6 3.2c1 1.2 1.5 2.7 1.5 4.3V18a3.5 3.5 0 0 1-3.5 3.5h-5.2A3.5 3.5 0 0 1 5.9 18v-4.5c0-1.6.5-3.1 1.5-4.3L10 6V2.5z" fill="currentColor"/><path d="M7.2 13.5c1.6-1.1 3.2-1.1 4.8 0s3.2 1.1 4.8 0v4.4a2.2 2.2 0 0 1-2.2 2.2H9.4a2.2 2.2 0 0 1-2.2-2.2v-4.4z" fill="#ffffff" opacity=".55"/><circle cx="10.6" cy="16.6" r="1.15" fill="#ffffff"/><circle cx="13.8" cy="18.3" r=".85" fill="#ffffff"/>',
+ helmet:'<path d="M12 2.8a8 8 0 0 1 8 8V14H4v-3.2a8 8 0 0 1 8-8z" fill="currentColor"/><path d="M12 2.8c1.8 2.2 2.7 5 2.7 8.2H9.3c0-3.2.9-6 2.7-8.2z" fill="#ffffff" opacity=".4"/><path d="M4 15.8h16v2.1a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 17.9v-2.1zM9.5 19.5h5V22h-5v-2.5z" fill="currentColor" opacity=".82"/>',
+ cloak:'<path d="M12 2.5c3.4 0 6 2.4 6.4 5.6l1.8 12.4c.1 1-.7 1.9-1.7 1.9H5.5c-1 0-1.8-.9-1.7-1.9L5.6 8.1C6 4.9 8.6 2.5 12 2.5z" fill="currentColor"/><path d="M12 5.2c-1.9 0-3.2 1.5-3.2 3.6 0 1.6 1.4 2.7 3.2 2.7s3.2-1.1 3.2-2.7c0-2.1-1.3-3.6-3.2-3.6z" fill="#0b1633"/><circle cx="12" cy="14.6" r="1.7" fill="#ffffff" opacity=".85"/>',
+ thorn:'<path d="M12 21.5C7 17.6 4.5 13.8 4.5 9.6A7.5 7.5 0 0 1 12 2.1a7.5 7.5 0 0 1 7.5 7.5c0 4.2-2.5 8-7.5 11.9z" fill="currentColor"/><path d="M12 2.1v19.4M6.2 6.4l4.2 2.6M17.8 6.4l-4.2 2.6M5.4 12.4l4.6.8M18.6 12.4l-4.6.8" stroke="#0b1633" stroke-width="1.7" stroke-linecap="round"/>',
+ hourglass:'<path d="M6 2.5h12M6 21.5h12M7.5 2.5c0 5 4.5 5.6 4.5 9.5s-4.5 4.5-4.5 9.5M16.5 2.5c0 5-4.5 5.6-4.5 9.5s4.5 4.5 4.5 9.5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M8.6 5.6h6.8c-.4 2.3-2 3.4-3.4 4.6-1.4-1.2-3-2.3-3.4-4.6zM12 14.2c1.3 1.1 2.8 2.1 3.2 4.2H8.8c.4-2.1 1.9-3.1 3.2-4.2z" fill="currentColor"/>',
+ bow:'<path d="M6.5 2.8C3.8 6 2.4 9.7 2.4 12s1.4 6 4.1 9.2" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6.5 2.8L21 12 6.5 21.2" stroke="currentColor" stroke-width="1.6" fill="none" opacity=".65"/><path d="M4.5 12h13M14.5 8.8L18.5 12l-4 3.2M7.5 9.8L5 12l2.5 2.2" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ scythe:'<path d="M20.5 3.5c-5.8-.6-11.3 2-14.2 6.8 3.9-2.9 8.6-4 13.2-3.2l1-3.6z" fill="currentColor"/><path d="M7.8 8.2L3.6 20.4a1.6 1.6 0 0 0 3 1.1L10.2 10 7.8 8.2z" fill="currentColor" opacity=".85"/>',
+ amulet:'<path d="M5 3.5c1.8 3.4 4.2 5.2 7 5.2s5.2-1.8 7-5.2" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="12" cy="15" r="6.2" fill="currentColor"/><path d="M12 10.6l2.7 3.2L12 19.4l-2.7-5.6L12 10.6z" fill="#ffffff" opacity=".65"/>',
+ ring:'<circle cx="12" cy="15.5" r="6.4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M8.8 6.2L12 2.4l3.2 3.8-3.2 3.4L8.8 6.2z" fill="currentColor"/><path d="M8.8 6.2h6.4" stroke="#ffffff" stroke-width="1.3" opacity=".7"/>',
+ gloves:'<path d="M8.5 11V5.2a1.7 1.7 0 0 1 3.4 0V4a1.7 1.7 0 0 1 3.4 0v1.2a1.7 1.7 0 0 1 3.4 0V12c0 5-2.6 9.5-7 9.5-3.4 0-5.2-2-7-5.2L3 13.2c-.6-1.4.9-2.8 2.2-2L8.5 13v-2z" fill="currentColor"/><path d="M8.5 18.5h10" stroke="#0b1633" stroke-width="1.8" stroke-linecap="round"/>',
+ wings:'<path d="M11.5 12.5C8 6.8 4.2 3.8 1.8 3.6c.4 4.6 2.6 8.6 6.2 11.2-2.2-.2-4-1-5.4-2.4.7 3.8 3.4 6.6 7.2 7.6l1.7-7.5zM12.5 12.5c3.5-5.7 7.3-8.7 9.7-8.9-.4 4.6-2.6 8.6-6.2 11.2 2.2-.2 4-1 5.4-2.4-.7 3.8-3.4 6.6-7.2 7.6l-1.7-7.5z" fill="currentColor"/>',
  music:'<path d="M9 18V5l11-2v13" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/>'
 };
 function icon(name,color){return '<svg viewBox="0 0 24 24" aria-hidden="true"'+(color?' style="color:'+color+'"':'')+'>'+(ICONS[name]||ICONS.star)+'</svg>';}
@@ -1735,15 +1830,156 @@ var AVATARS=[
  {id:"bintang",name:"Avatar Bintang",price:1500,c1:"#1e3a8a",c2:"#93c5fd",icon:"star"}
 ];
 function avatarById(id){for(var i=0;i<AVATARS.length;i++)if(AVATARS[i].id===id)return AVATARS[i];return AVATARS[0];}
+/* ================= ITEM PERTANDINGAN =================
+   32 item: serangan, magic, pertahanan, sepatu, dan item aktif.
+   Semua statistik benar-benar dipakai di combat (lihat refreshDerived,
+   basicAttack, castSkill, dealDamage). Maks 6 slot, 1 pasang sepatu,
+   maks 2 item aktif. Item bisa dijual kembali 70% harga. */
+var MAX_ITEMS=6,MAX_ACTIVE_ITEMS=2,SELL_RATE=.7;
+var ITEM_CATS=[
+ {id:"all",name:"Semua",icon:"cart"},
+ {id:"attack",name:"Serangan",icon:"swords"},
+ {id:"magic",name:"Magic",icon:"nova"},
+ {id:"defense",name:"Pertahanan",icon:"shield"},
+ {id:"boots",name:"Sepatu",icon:"boot"},
+ {id:"active",name:"Item Aktif",icon:"bolt"}
+];
+function itemCatName(id){for(var i=0;i<ITEM_CATS.length;i++)if(ITEM_CATS[i].id===id)return ITEM_CATS[i].name;return id;}
+/* stats: atk hp def(fraksi) speed skill(%) ls(lifesteal) regen mana
+   manaRegen cdr crit critDmg as(kecepatan serang) pen(tembus armor)
+   tenacity(anti-stun) reflect(pantul damage) range */
 var ITEMS=[
- {id:"blade",name:"Pedang Legenda",desc:"+22 Serangan",icon:"slash",color:"#f87171",price:350},
- {id:"armor",name:"Zirah Kristal",desc:"+450 HP Maks",icon:"shield",color:"#38bdf8",price:350},
- {id:"boots",name:"Sepatu Angin",desc:"+0,7 Kecepatan lari",icon:"wind",color:"#4ade80",price:300},
- {id:"orb",name:"Bola Sihir",desc:"+25% Damage skill",icon:"nova",color:"#e879f9",price:400},
- {id:"vamp",name:"Cakar Vampir",desc:"+10% Lifesteal",icon:"dagger",color:"#fb7185",price:400},
- {id:"regen",name:"Jantung Rimba",desc:"+6 Regen HP/detik",icon:"heal",color:"#2dd4bf",price:300}
+ /* ---- serangan ---- */
+ {id:"blade",name:"Pedang Legenda",cat:"attack",icon:"slash",color:"#f87171",price:350,stats:{atk:22}},
+ {id:"fang",name:"Belati Bayangan",cat:"attack",icon:"dagger",color:"#fb4d6d",price:380,stats:{atk:14,crit:.12}},
+ {id:"vamp",name:"Cakar Vampir",cat:"attack",icon:"gloves",color:"#fb7185",price:400,stats:{atk:10,ls:.10}},
+ {id:"longbow",name:"Busur Langit",cat:"attack",icon:"bow",color:"#4ade80",price:520,stats:{atk:18,as:.18,range:.7}},
+ {id:"hammer",name:"Palu Petir",cat:"attack",icon:"hammer",color:"#facc15",price:650,stats:{atk:34,as:.10}},
+ {id:"spear",name:"Tombak Naga",cat:"attack",icon:"spear",color:"#fb923c",price:780,stats:{atk:40,pen:.18}},
+ {id:"dawnblade",name:"Bilah Pembelah Fajar",cat:"attack",icon:"swords",color:"#fde68a",price:900,stats:{atk:30,crit:.20,critDmg:.35}},
+ {id:"reaper",name:"Sabit Maut",cat:"attack",icon:"scythe",color:"#c084fc",price:1050,stats:{atk:46,ls:.12,crit:.10}},
+ /* ---- magic ---- */
+ {id:"manaspring",name:"Mata Air Mana",cat:"magic",icon:"wave",color:"#38bdf8",price:320,stats:{mana:90,manaRegen:5}},
+ {id:"tome",name:"Kitab Bintang",cat:"magic",icon:"book",color:"#a5b4fc",price:380,stats:{skill:.15,mana:60,cdr:.08}},
+ {id:"orb",name:"Bola Sihir",cat:"magic",icon:"nova",color:"#e879f9",price:400,stats:{skill:.25}},
+ {id:"hourglass",name:"Jam Pasir Waktu",cat:"magic",icon:"hourglass",color:"#f5c542",price:560,stats:{cdr:.18,mana:50}},
+ {id:"moonstaff",name:"Tongkat Bulan",cat:"magic",icon:"moon",color:"#e0e7ff",price:620,stats:{skill:.32,manaRegen:4}},
+ {id:"novacrystal",name:"Kristal Nova",cat:"magic",icon:"crystal",color:"#67e8f9",price:850,stats:{skill:.45,cdr:.10}},
+ {id:"voidcore",name:"Inti Kehampaan",cat:"magic",icon:"amulet",color:"#a855f7",price:1100,stats:{skill:.55,pen:.15,mana:80}},
+ /* ---- pertahanan ---- */
+ {id:"regen",name:"Jantung Rimba",cat:"defense",icon:"leaf",color:"#2dd4bf",price:300,stats:{regen:6,hp:150}},
+ {id:"armor",name:"Zirah Kristal",cat:"defense",icon:"shield",color:"#38bdf8",price:350,stats:{hp:450}},
+ {id:"steelshield",name:"Perisai Baja",cat:"defense",icon:"shield",color:"#94a3b8",price:480,stats:{def:.07,hp:250}},
+ {id:"gianthelm",name:"Helm Raksasa",cat:"defense",icon:"helmet",color:"#fbbf24",price:520,stats:{hp:600,tenacity:.25}},
+ {id:"shadowcloak",name:"Jubah Bayangan",cat:"defense",icon:"cloak",color:"#818cf8",price:540,stats:{def:.05,speed:.35,tenacity:.15}},
+ {id:"heartstone",name:"Batu Jantung",cat:"defense",icon:"heal",color:"#4ade80",price:800,stats:{hp:950,regen:8}},
+ {id:"thornmail",name:"Zirah Duri",cat:"defense",icon:"thorn",color:"#a3e635",price:820,stats:{def:.10,hp:450,reflect:.18}},
+ {id:"aegis",name:"Aegis Legenda",cat:"defense",icon:"crown",color:"#f5c542",price:1150,stats:{hp:800,def:.12,tenacity:.30}},
+ /* ---- sepatu & kecepatan (maks 1 pasang) ---- */
+ {id:"boots",name:"Sepatu Angin",cat:"boots",icon:"boot",color:"#4ade80",price:300,stats:{speed:.7}},
+ {id:"swiftboots",name:"Sepatu Kilat",cat:"boots",icon:"bolt",color:"#fde047",price:480,stats:{speed:1.0,as:.12}},
+ {id:"ironboots",name:"Sepatu Besi",cat:"boots",icon:"boot",color:"#94a3b8",price:500,stats:{speed:.75,def:.05,hp:200}},
+ {id:"arcaneboots",name:"Sepatu Sihir",cat:"boots",icon:"boot",color:"#c084fc",price:500,stats:{speed:.8,cdr:.10,manaRegen:3}},
+ {id:"hunterboots",name:"Sepatu Pemburu",cat:"boots",icon:"boot",color:"#fb923c",price:620,stats:{speed:.9,atk:16,ls:.06}},
+ /* ---- item aktif (tombol F/G atau ketuk ikon di HUD) ---- */
+ {id:"healstone",name:"Batu Penyembuh",cat:"active",icon:"potion",color:"#4ade80",price:450,stats:{hp:250},
+  active:{kind:"heal",cd:45,text:"AKTIF: sembuh 30% HP maks"}},
+ {id:"windcloak",name:"Jubah Angin",cat:"active",icon:"wings",color:"#7dd3fc",price:550,stats:{speed:.5},
+  active:{kind:"dash",cd:30,text:"AKTIF: melesat ke depan sambil melukai musuh"}},
+ {id:"frostamulet",name:"Jimat Beku",cat:"active",icon:"ice",color:"#a5f3fc",price:650,stats:{skill:.18,hp:200},
+  active:{kind:"frost",cd:50,text:"AKTIF: bekukan musuh di sekeliling (stun + slow)"}},
+ {id:"rageblade",name:"Pedang Amarah",cat:"active",icon:"flame",color:"#f87171",price:700,stats:{atk:24},
+  active:{kind:"rage",cd:40,text:"AKTIF: +35% serangan & +30% kecepatan serang 6 detik"}}
 ];
 function itemById(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i].id===id)return ITEMS[i];return null;}
+function fmtNum(v){return (Math.round(v*100)/100).toString().replace(".",",");}
+var STAT_LABELS=[
+ ["atk",function(v){return "+"+v+" Serangan";}],
+ ["hp",function(v){return "+"+v+" HP Maks";}],
+ ["def",function(v){return "+"+Math.round(v*100)+"% Pertahanan";}],
+ ["speed",function(v){return "+"+fmtNum(v)+" Kecepatan lari";}],
+ ["skill",function(v){return "+"+Math.round(v*100)+"% Damage skill";}],
+ ["ls",function(v){return "+"+Math.round(v*100)+"% Lifesteal";}],
+ ["regen",function(v){return "+"+v+" Regen HP/detik";}],
+ ["mana",function(v){return "+"+v+" Mana Maks";}],
+ ["manaRegen",function(v){return "+"+v+" Regen Mana/detik";}],
+ ["cdr",function(v){return "+"+Math.round(v*100)+"% Cooldown skill lebih cepat";}],
+ ["crit",function(v){return "+"+Math.round(v*100)+"% Peluang kritikal";}],
+ ["critDmg",function(v){return "+"+Math.round(v*100)+"% Damage kritikal";}],
+ ["as",function(v){return "+"+Math.round(v*100)+"% Kecepatan serangan";}],
+ ["pen",function(v){return "+"+Math.round(v*100)+"% Tembus armor musuh";}],
+ ["tenacity",function(v){return "+"+Math.round(v*100)+"% Anti-stun";}],
+ ["reflect",function(v){return "Pantulkan "+Math.round(v*100)+"% damage ke penyerang";}],
+ ["range",function(v){return "+"+fmtNum(v)+" Jangkauan serangan";}]
+];
+function itemStatLines(item){
+  var lines=[];
+  STAT_LABELS.forEach(function(cfg){
+    var v=item.stats[cfg[0]];
+    if(v)lines.push(cfg[1](v));
+  });
+  if(item.active)lines.push(item.active.text+" (cooldown "+item.active.cd+" dtk)");
+  return lines;
+}
+ITEMS.forEach(function(item){item.desc=itemStatLines(item).join(" · ");});
+function emptyAgg(){
+  return{atk:0,hp:0,def:0,speed:0,skill:0,ls:0,regen:0,mana:0,manaRegen:0,
+    cdr:0,crit:0,critDmg:0,as:0,pen:0,tenacity:0,reflect:0,range:0};
+}
+function itemAgg(u){
+  var agg=emptyAgg();
+  (u.items||[]).forEach(function(id){
+    var item=itemById(id);if(!item)return;
+    Object.keys(item.stats).forEach(function(k){agg[k]=(agg[k]||0)+item.stats[k];});
+  });
+  return agg;
+}
+/* hitung ulang semua statistik turunan dari statistik dasar + item.
+   Dipakai saat beli/jual item, naik level, dan lanjut pertandingan,
+   supaya jual item selalu mengembalikan statistik dengan tepat. */
+function refreshDerived(u){
+  if(!u||u.kind!=="hero"||!u.hero)return;
+  var agg=itemAgg(u);u.itemAggCache=agg;
+  var oldMaxHp=u.maxHp,oldMaxMana=u.maxMana;
+  u.maxHp=Math.round((u.baseMaxHp||u.maxHp)+agg.hp);
+  u.maxMana=Math.round((u.baseMaxMana||u.maxMana)+agg.mana);
+  if(!u.dead){
+    u.hp=Math.max(1,Math.min(u.maxHp,u.hp+(u.maxHp-oldMaxHp)));
+    u.mana=Math.max(0,Math.min(u.maxMana,u.mana+(u.maxMana-oldMaxMana)));
+  }
+  u.atk=(u.baseAtk||u.atk)+agg.atk;
+  u.def=Math.min(.60,(u.baseDef!==undefined?u.baseDef:u.hero.def)+agg.def);
+  u.speed=u.hero.speed+Math.min(2.4,agg.speed);
+  u.atkSpeed=u.hero.atkSpeed*(1+Math.min(.9,agg.as));
+  u.range=u.hero.range+Math.min(1.2,agg.range);
+  u.skillPowerMult=1+agg.skill;
+  u.lifesteal=Math.min(.38,agg.ls);
+  u.regen=agg.regen;
+  u.manaRegen=agg.manaRegen;
+  u.cdr=Math.min(.40,agg.cdr);
+  u.critChance=Math.min(.70,.14+agg.crit);
+  u.critDmg=1.65+agg.critDmg;
+  u.pen=Math.min(.45,agg.pen);
+  u.tenacity=Math.min(.55,agg.tenacity);
+  u.reflect=Math.min(.30,agg.reflect);
+}
+function applyItemEffect(u,item){refreshDerived(u);}
+function activeItemsOf(u){
+  return (u.items||[]).map(itemById).filter(function(it){return it&&it.active;});
+}
+/* alasan tidak bisa beli, atau "" kalau bisa */
+function buyBlockReason(u,item){
+  if(!u||!item)return "Item tidak ada";
+  if(u.items.indexOf(item.id)>=0)return "Sudah dimiliki";
+  if(u.items.length>=MAX_ITEMS)return "Slot inventaris penuh ("+MAX_ITEMS+")";
+  if(item.cat==="boots"&&u.items.some(function(id){
+    var it=itemById(id);return it&&it.cat==="boots";
+  }))return "Sudah pakai sepatu — jual dulu untuk ganti";
+  if(item.active&&activeItemsOf(u).length>=MAX_ACTIVE_ITEMS)
+    return "Item aktif maks "+MAX_ACTIVE_ITEMS+" — jual dulu untuk ganti";
+  return "";
+}
+function sellPrice(item){return Math.floor(item.price*SELL_RATE);}
 /* tangga rank 10 tingkat; ambang lama dipertahankan di tingkat awal supaya
    poin tersimpan pemain tidak hilang/reset, tingkat atas diperbanyak */
 var RANKS=[
@@ -2725,7 +2961,7 @@ function howtoHTML(){
   "<li><b>Ultimate</b> terbuka di level 4. Bunuh minion, monster jungle, dan hero musuh untuk naik level dan dapat gold.</li>"+
   "<li><b>Hewan jungle</b> punya nama &amp; healthbar di atas kepalanya: <b>Jungle Wolf</b>, <b>Stone Golem</b>, <b>Ember Fox</b>, <b>Crystal Turtle</b>, dan boss <b>River King</b>. Di minimap mereka ditandai logo gambar buatan sendiri — kalahkan untuk gold, XP, dan sembuh.</li>"+
   "<li><b>Pengaturan</b> lengkap di menu Pengaturan: kualitas grafik, volume musik/suara/announcer, getaran, ukuran tombol, sensitivitas joystick, nama &amp; healthbar, posisi minimap, jarak kamera, dan lain-lain. Semua tersimpan otomatis.</li>"+
-  "<li><b>Toko item</b> (ikon keranjang saat bermain) membuat heromu makin kuat. Tombol rumah / <b>B</b> adalah <b>recall</b> pulang ke markas untuk sembuh.</li>"+
+  "<li><b>Toko item</b> (ikon keranjang / tombol <b>T</b>) punya <b>32 item</b>: serangan, magic, pertahanan, sepatu, dan item aktif. Maks 6 slot, item bisa dijual kembali. <b>Item aktif</b> dipakai dengan tombol di layar atau <b>F</b>/<b>G</b>. Tombol rumah / <b>B</b> adalah <b>recall</b> pulang ke markas untuk sembuh.</li>"+
   "<li>HP rendah? Mundur ke markas — area kristalmu menyembuhkan dengan cepat.</li>"+
   "<li>Mode <b>Ranked</b> memberi poin rank: menang +25, kalah −15. Ada <b>10 rank</b> dari <b>Bronze</b> sampai <b>Immortal</b>, masing-masing dengan logo emblemnya sendiri — ketuk panel rank di lobby untuk melihat semua rank dan progresmu.</li>"+
   "<li>Akun, gold, diamond, XP, level, rank, hero terakhir, mode, pengaturan, dan riwayat <b>tersimpan permanen</b> di browser ini — hanya hilang kalau akun dihapus di Pengaturan.</li></ul></div>";
@@ -3011,6 +3247,29 @@ function makeTexture(kind,base,accent,seed,rx,ry){
       }
     }
     speckle(160,[accent||light],.7,2,.5);
+  }else if(kind==="rune"){
+    /* batu gelap dengan ukiran rune bercahaya warna aksen */
+    for(var ry2=0;ry2<S;ry2+=64){
+      for(var rx3=0;rx3<S;rx3+=64){
+        x.fillStyle=[base,dark,light][Math.floor(rng()*3)];
+        x.fillRect(rx3+2,ry2+2,60,60);
+        x.fillStyle="rgba(255,255,255,.14)";x.fillRect(rx3+2,ry2+2,60,4);
+        x.fillStyle="rgba(0,0,0,.3)";x.fillRect(rx3+2,ry2+58,60,4);
+      }
+    }
+    speckle(260,[dark,light],.7,2,.3);crack(6,darker);
+    x.strokeStyle=accent||light;x.lineWidth=3.4;x.lineCap="round";
+    x.shadowColor=accent||light;x.shadowBlur=7;
+    for(var gi2=0;gi2<7;gi2++){
+      var gx3=26+rng()*(S-52),gy3=26+rng()*(S-52),gs=9+rng()*8,kind2=Math.floor(rng()*4);
+      x.globalAlpha=.75+rng()*.25;x.beginPath();
+      if(kind2===0){x.moveTo(gx3,gy3-gs);x.lineTo(gx3+gs*.7,gy3);x.lineTo(gx3,gy3+gs);x.lineTo(gx3-gs*.7,gy3);x.closePath();}
+      else if(kind2===1){x.moveTo(gx3,gy3-gs);x.lineTo(gx3,gy3+gs);x.moveTo(gx3-gs*.7,gy3-gs*.4);x.lineTo(gx3+gs*.7,gy3-gs*.4);x.moveTo(gx3-gs*.7,gy3+gs*.4);x.lineTo(gx3+gs*.7,gy3+gs*.4);}
+      else if(kind2===2){x.arc(gx3,gy3,gs*.72,0,6.29);x.moveTo(gx3,gy3-gs);x.lineTo(gx3,gy3+gs);}
+      else{x.moveTo(gx3-gs*.7,gy3+gs*.7);x.lineTo(gx3,gy3-gs);x.lineTo(gx3+gs*.7,gy3+gs*.7);x.moveTo(gx3-gs*.45,gy3+gs*.1);x.lineTo(gx3+gs*.45,gy3+gs*.1);}
+      x.stroke();
+    }
+    x.shadowBlur=0;x.globalAlpha=1;
   }else{ /* cloth / hero: motif khas per karakter */
     var cg=x.createLinearGradient(0,0,0,S);
     cg.addColorStop(0,light);cg.addColorStop(.5,base);cg.addColorStop(1,dark);
@@ -3362,6 +3621,47 @@ function buildHeroModel(hero,team){
     shard.castShadow=false;shards.add(shard);
   }
   g.add(shards);
+  /* ---- lapisan detail: pelindung kaki/siku, trim dada, panji tim, cincin senjata ---- */
+  [legL,legR].forEach(function(legG){
+    var shinGuard=part(new THREE.BoxGeometry(.17*bulk,.42,.06),steel,0,-.66,.105);
+    var shinTrim=part(new THREE.BoxGeometry(.05,.36,.07),accent,0,-.66,.11);
+    var thighPlate=part(new THREE.BoxGeometry(.19*bulk,.3,.06),main,0,-.24,.13);
+    shinGuard.castShadow=shinTrim.castShadow=thighPlate.castShadow=false;
+    legG.add(shinGuard,shinTrim,thighPlate);
+  });
+  [armL,armR].forEach(function(armG){
+    var elbow=part(new THREE.SphereGeometry(.09*bulk,8,7),steel,0,-.5,-.07);
+    elbow.scale.set(1,1,.7);elbow.castShadow=false;armG.add(elbow);
+    var cuff=part(new THREE.TorusGeometry(.1*bulk,.028,6,12),accent,0,-.8,0,Math.PI/2);
+    cuff.castShadow=false;armG.add(cuff);
+  });
+  [-1,1].forEach(function(sd){
+    var vTrim=part(new THREE.BoxGeometry(.07,.52,.045),accent,sd*.14,1.5*tall,.355,0,0,sd*.52);
+    vTrim.castShadow=false;body.add(vTrim);
+    var sidePouch=part(new THREE.BoxGeometry(.15,.18,.11),dark,sd*.32*bulk,.94*tall,-.05,0,-sd*.25);
+    sidePouch.castShadow=false;body.add(sidePouch);
+  });
+  var collar=part(new THREE.TorusGeometry(.21,.04,7,16),steel,0,1.85*tall,0,Math.PI/2.15);
+  collar.castShadow=false;body.add(collar);
+  for(var chi=0;chi<5;chi++){ /* rantai pengait jubah di dada */
+    var chainBead=part(new THREE.SphereGeometry(.032,7,6),accent,
+      (chi-2)*.11,1.78*tall-Math.abs(chi-2)*.035,.33);
+    chainBead.castShadow=false;body.add(chainBead);
+  }
+  var backDisc=part(new THREE.CylinderGeometry(.2,.2,.05,14),teamM,0,1.62*tall,-.37,Math.PI/2);
+  var backGem2=part(new THREE.OctahedronGeometry(.09),accent,0,1.62*tall,-.42);
+  backDisc.castShadow=backGem2.castShadow=false;body.add(backDisc,backGem2);
+  /* panji kecil warna tim di bahu kiri, berkibar saat bergerak */
+  var pennantPole=part(new THREE.CylinderGeometry(.018,.018,.78,6),wood,-.47*bulk,2.12*tall,-.08);
+  var pennant=part(new THREE.PlaneGeometry(.36,.2),teamM,-.66*bulk,2.42*tall,-.08);
+  pennant.material=teamM;pennant.castShadow=false;
+  body.add(pennantPole,pennant);g.userData.pennant=pennant;
+  /* cincin energi berputar mengelilingi senjata */
+  var weaponRing=part(new THREE.TorusGeometry(.3,.026,7,22),
+    mat(hero.accent,{tex:"crystal",accent:"#ffffff",seed:hero.id+"-cincin-senjata",
+      emissive:hero.accent,ei:1,transparent:true,opacity:.9}),0,.38,0,Math.PI/2.6);
+  weaponRing.castShadow=false;weapon.add(weaponRing);
+  g.userData.weaponRing=weaponRing;
   g.userData.parts={armR:armR,armL:armL,legL:legL,legR:legR,body:body,head:head,weapon:weapon,cape:cape,shards:shards,baseRing:baseRing};
   g.scale.setScalar(1.12);
   return g;
@@ -3410,7 +3710,40 @@ function buildMinionModel(team,ranged){
   var legL=mLeg(-1),legR=mLeg(1);
   var ring=part(new THREE.TorusGeometry(.4,.035,7,22),accent,0,.05,0,Math.PI/2);
   ring.castShadow=false;g.add(ring);
-  g.userData.parts={armR:armR,armL:armL,legL:legL,legR:legR,body:body,head:body,weapon:armR,shards:null,baseRing:ring};
+  /* detail minion: pelat dada, bahu, tanduk helm, syal, sepatu */
+  var chestPlateM=part(new THREE.SphereGeometry(.27,10,8),steel,0,.86,.13);
+  chestPlateM.scale.set(.95,1,.55);body.add(chestPlateM);
+  var scarfM=part(new THREE.TorusGeometry(.19,.055,7,14),accent,0,1.12,0,Math.PI/2.2);
+  body.add(scarfM);
+  var brim=part(new THREE.TorusGeometry(.26,.04,7,16),steel,0,1.42,0,Math.PI/2);
+  body.add(brim);
+  [-1,1].forEach(function(sd){
+    var hornM=part(new THREE.ConeGeometry(.055,.24,6),accent,sd*.27,1.52,0,0,0,-sd*.75);
+    body.add(hornM);
+    var padM=part(new THREE.SphereGeometry(.15,9,7),steel,sd*.36,1.06,0);
+    padM.scale.set(1,.72,1);body.add(padM);
+  });
+  [legL,legR].forEach(function(legG){
+    var toeM=part(new THREE.ConeGeometry(.07,.16,6),accent,0,-.5,.22,Math.PI/2);
+    legG.add(toeM);
+    var shinM=part(new THREE.BoxGeometry(.13,.3,.05),steel,0,-.26,.09);
+    legG.add(shinM);
+  });
+  if(ranged){
+    var quiverM=part(new THREE.CylinderGeometry(.1,.085,.5,8),woodM,.16,1.0,-.3,0,0,.3);
+    body.add(quiverM);
+    for(var qa=0;qa<2;qa++)
+      body.add(part(new THREE.ConeGeometry(.04,.14,5),accent,.24+qa*.07,1.32,-.3,0,0,.3));
+    armR.add(part(new THREE.CylinderGeometry(.012,.012,.62,5),mat("#e5e7eb"),-.2,-.5,0));
+    armR.add(part(new THREE.CylinderGeometry(.013,.013,.6,5),mat("#a16207"),0,-.5,.08,Math.PI/2));
+    armR.add(part(new THREE.ConeGeometry(.04,.12,5),accent,0,-.5,.42,Math.PI/2));
+  }else{
+    armR.add(part(new THREE.BoxGeometry(.16,.04,.06),accent,0,-.46,0));
+    armR.add(part(new THREE.SphereGeometry(.05,7,6),accent,0,-.4,0));
+    var shieldRim=part(new THREE.TorusGeometry(.3,.035,7,18),accent,0,-.5,.13);
+    armL.add(shieldRim);
+  }
+  g.userData.parts={armR:armR,armL:armL,legL:legL,legR:legR,body:body,head:body,weapon:armR,shards:null,baseRing:ring,flag:flag};
   g.traverse(function(o){if(o.isMesh)o.castShadow=false;});
   if(body.children[0])body.children[0].castShadow=true;
   g.scale.setScalar(ranged?.92:1);
@@ -3447,6 +3780,51 @@ function buildCannonModel(team){
   head.add(drum,barrel,muzzle,core,wheelL,wheelR,barrelRing1,barrelRing2);
   var ring=part(new THREE.TorusGeometry(1.95,.07,8,30),teamM,0,.08,0,Math.PI/2);
   ring.castShadow=false;g.add(ring);
+  /* detail cannon: roda gigi berputar, tumpukan peluru, panji, rune */
+  pillar.material=mat("#5b6b84",{tex:"rune",accent:team===0?"#38bdf8":"#fb4d6d",seed:"cannon-rune",rx:3,ry:2,rough:.85});
+  var trimRing=part(new THREE.TorusGeometry(2.02,.07,8,28),brass,0,.36,0,Math.PI/2);
+  g.add(trimRing);
+  for(var bs=0;bs<8;bs++){
+    var ba=bs/8*Math.PI*2;
+    var edgeStone=part(new THREE.BoxGeometry(.42,.3,.42),darkStone,
+      Math.cos(ba)*2.05,.15,Math.sin(ba)*2.05,0,-ba);
+    g.add(edgeStone);
+  }
+  var gears=[];
+  [-1,1].forEach(function(side){
+    var gear=new THREE.Group();gear.position.set(side*.92,0,0);
+    var rimG=part(new THREE.TorusGeometry(.34,.09,8,18),brass,0,0,0,0,Math.PI/2);
+    gear.add(rimG);
+    for(var sp=0;sp<4;sp++){
+      var spoke=part(new THREE.BoxGeometry(.07,.62,.1),steel,0,0,0,sp*Math.PI/4);
+      gear.add(spoke);
+    }
+    var hub=part(new THREE.CylinderGeometry(.11,.11,.16,9),darkStone,0,0,0,0,0,Math.PI/2);
+    gear.add(hub);
+    head.add(gear);gears.push(gear);
+    var poleC=part(new THREE.CylinderGeometry(.035,.045,2.7,7),darkStone,side*1.62,1.35,-1.05);
+    var flagC=part(new THREE.PlaneGeometry(.78,.5),teamM,side*1.62+ (side>0?.4:-.4),2.42,-1.05);
+    flagC.material=teamM;flagC.castShadow=false;
+    g.add(poleC,flagC);
+    (g.userData.flags=g.userData.flags||[]).push(flagC);
+  });
+  g.userData.gears=gears;
+  var crate=part(new THREE.BoxGeometry(.85,.55,.85),
+    mat("#7c4a21",{tex:"wood",seed:"peti-peluru",rough:.9}),1.85,.28,1.0,0,.4);
+  g.add(crate);
+  [[1.68,.72,.88],[2.02,.72,1.12],[1.85,1.02,1.0]].forEach(function(pt){
+    g.add(part(new THREE.SphereGeometry(.21,10,8),darkStone,pt[0],pt[1],pt[2]));
+  });
+  for(var rv=0;rv<8;rv++){
+    var ra=rv/8*Math.PI*2;
+    var rivet=part(new THREE.SphereGeometry(.05,7,6),steel,
+      Math.cos(ra)*.78,Math.sin(ra)*.78,.58);
+    rivet.castShadow=false;head.add(rivet);
+  }
+  var muzzleGlow=part(new THREE.SphereGeometry(.2,10,8),
+    mat("#fdba74",{emissive:"#ea580c",ei:1.5,transparent:true,opacity:.95}),0,.32,1.6);
+  muzzleGlow.scale.set(1,1,.45);muzzleGlow.castShadow=false;head.add(muzzleGlow);
+  g.userData.muzzleGlow=muzzleGlow;
   g.userData.head=head;g.userData.core=core;
   return g;
 }
@@ -3482,7 +3860,35 @@ function buildCrystalModel(team){
     var rune=part(new THREE.OctahedronGeometry(.16),teamM,Math.cos(pa2)*3.15,2.2,Math.sin(pa2)*3.15);
     g.add(pillar2,rune);
   }
+  /* detail kristal: inti bercahaya, halo ganda, sinar ke langit, batu rune */
+  var innerCore=part(new THREE.SphereGeometry(.62,14,11),
+    mat("#ffffff",{tex:"crystal",accent:team===0?"#7dd3fc":"#fda4af",seed:"inti-dalam",
+      emissive:team===0?"#38bdf8":"#fb4d6d",ei:1.25,transparent:true,opacity:.92}),0,0,0);
+  innerCore.castShadow=false;crystal.add(innerCore);
+  var halo2=part(new THREE.TorusGeometry(2.45,.05,8,36),gold,0,0,0,Math.PI/1.7,0,.6);
+  halo2.castShadow=false;crystal.add(halo2);
+  var beamMat=mat(team===0?"#7dd3fc":"#fda4af",
+    {emissive:team===0?"#0284c7":"#e11d48",ei:.8,transparent:true,opacity:.16});
+  beamMat.depthWrite=false;
+  var beam=new THREE.Mesh(new THREE.CylinderGeometry(.5,1.05,10,14,1,true),beamMat);
+  beam.position.y=5.6;beam.castShadow=false;beam.renderOrder=3;crystal.add(beam);
+  for(var rs=0;rs<4;rs++){
+    var rsa=rs/4*Math.PI*2+.8;
+    var runeStone=part(new THREE.BoxGeometry(.34,.5,.14),
+      mat("#46587a",{tex:"rune",accent:team===0?"#38bdf8":"#fb4d6d",seed:"batu-rune-kristal"}),
+      Math.cos(rsa)*3.15,.6,Math.sin(rsa)*3.15,0,-rsa+Math.PI/2);
+    runeStone.castShadow=false;orbit.add(runeStone);
+  }
+  var groundRune=part(new THREE.TorusGeometry(4.55,.09,8,40),teamM,0,.14,0,Math.PI/2);
+  groundRune.castShadow=false;g.add(groundRune);
+  for(var ec=0;ec<8;ec++){
+    var eca=ec/8*Math.PI*2+.2;
+    var edgeCrystal=part(new THREE.OctahedronGeometry(.3),teamM,
+      Math.cos(eca)*3.85,.62,Math.sin(eca)*3.85,0,0,Math.cos(eca)*.25);
+    edgeCrystal.scale.set(.7,1.5,.7);g.add(edgeCrystal);
+  }
   g.userData.crystal=crystal;g.userData.halo=halo;g.userData.orbit=orbit;
+  g.userData.innerCore=innerCore;g.userData.halo2=halo2;g.userData.beam=beam;
   return g;
 }
 /* potret hero dirender dari model 3D aslinya */
@@ -4208,6 +4614,8 @@ function savePlayResume(){
           xp:u.xp,mana:u.mana,maxMana:u.maxMana,dead:!!u.dead,respawnT:u.respawnT||0,
           lane:u.lane,laneOffset:u.laneOffset||0,atk:u.atk,speed:u.speed,
           regen:u.regen,lifesteal:u.lifesteal,skillPowerMult:u.skillPowerMult,
+          baseAtk:u.baseAtk,baseMaxHp:u.baseMaxHp,baseMaxMana:u.baseMaxMana,
+          activeCd:u.activeCd||{},
           stats:{kills:u.stats.kills,deaths:u.stats.deaths,assists:u.stats.assists},
           items:u.items.slice(),botGold:u.botGold||0,goalDist:u.goalDist};
       });
@@ -4301,7 +4709,8 @@ function applyMatchResume(data){
   match.kills=Math.max(0,num(data.kills,0));
   match.deaths=Math.max(0,num(data.deaths,0));
   match.gold=Math.max(0,num(data.gold,match.mode.startGold));
-  match.itemsOwned=Array.isArray(data.itemsOwned)?data.itemsOwned.slice():[];
+  match.itemsOwned=Array.isArray(data.itemsOwned)?
+    data.itemsOwned.filter(function(id){return !!itemById(id);}).slice(0,MAX_ITEMS):[];
   match.firstBlood=!!data.firstBlood;
   match.waveTimer=1.2; /* minion gelombang baru segera berangkat lagi */
   var heroes=match.units.filter(function(u){return u.kind==="hero";});
@@ -4312,31 +4721,37 @@ function applyMatchResume(data){
     unitPos(u).x=Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,num(saved.x,unitPos(u).x)));
     unitPos(u).z=Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,num(saved.z,unitPos(u).z)));
     u.facing=num(saved.facing,u.facing);u.group.rotation.y=u.facing;
-    u.maxHp=Math.max(1,num(saved.maxHp,u.maxHp));
     u.level=Math.max(1,Math.min(15,Math.floor(num(saved.level,u.level))));
     u.xp=Math.max(0,num(saved.xp,0));
-    u.maxMana=Math.max(1,num(saved.maxMana,u.maxMana));
-    u.mana=Math.max(0,Math.min(u.maxMana,num(saved.mana,u.maxMana)));
     u.lane=(saved.lane===0||saved.lane===2)?saved.lane:1;
     u.laneOffset=num(saved.laneOffset,u.laneOffset||0);
     u.atk=Math.max(1,num(saved.atk,u.atk));
-    u.speed=Math.max(1,num(saved.speed,u.speed));
-    u.regen=Math.max(0,num(saved.regen,0));
-    u.lifesteal=Math.max(0,num(saved.lifesteal,0));
-    u.skillPowerMult=Math.max(.1,num(saved.skillPowerMult,1));
     if(saved.stats){
       u.stats.kills=Math.max(0,Math.floor(num(saved.stats.kills,0)));
       u.stats.deaths=Math.max(0,Math.floor(num(saved.stats.deaths,0)));
       u.stats.assists=Math.max(0,Math.floor(num(saved.stats.assists,0)));
     }
     u.items=Array.isArray(saved.items)?
-      saved.items.filter(function(id){return !!itemById(id);}):[];
+      saved.items.filter(function(id){return !!itemById(id);}).slice(0,MAX_ITEMS):[];
     if(u.isPlayer&&!u.items.length)u.items=match.itemsOwned.slice();
+    /* statistik dasar dari snapshot; snapshot lama diturunkan dari total */
+    var agg0=itemAgg(u);
+    u.baseAtk=Math.max(1,num(saved.baseAtk,num(saved.atk,u.atk)-agg0.atk));
+    u.baseMaxHp=Math.max(1,num(saved.baseMaxHp,num(saved.maxHp,u.maxHp)-agg0.hp));
+    u.baseMaxMana=Math.max(1,num(saved.baseMaxMana,num(saved.maxMana,u.maxMana)-agg0.mana));
+    u.baseDef=u.hero.def;
+    u.activeCd={};
+    if(saved.activeCd&&typeof saved.activeCd==="object")
+      Object.keys(saved.activeCd).forEach(function(k){
+        if(itemById(k))u.activeCd[k]=Math.max(0,num(saved.activeCd[k],0));
+      });
+    refreshDerived(u);
     u.botGold=Math.max(0,num(saved.botGold,match.mode.startGold));
     u.goalDist=(typeof saved.goalDist==="number"&&isFinite(saved.goalDist))?
       saved.goalDist:laneProgressAt(LANES[u.lane],unitPos(u).x,unitPos(u).z).dist;
     u.target=null;u.recallT=0;u.stunT=0;u.buffT=0;u.skillCd=[0,0,0];
     u.aiLastX=unitPos(u).x;u.aiLastZ=unitPos(u).z;u.aiTimer=.2;
+    u.mana=Math.max(0,Math.min(u.maxMana,num(saved.mana,u.maxMana)));
     if(saved.dead&&num(saved.respawnT,0)>0){
       u.dead=true;u.hp=0;u.respawnT=num(saved.respawnT,5);
       u.group.visible=false;
@@ -4652,6 +5067,28 @@ function buildMap(scene){
   var emblem=new THREE.Mesh(new THREE.TorusGeometry(3.6,.16,8,36),
     mat("#f5c542",{tex:"metal",seed:"emas",emissive:"#f5c542",ei:.65,metal:.4,rough:.35}));
   emblem.rotation.x=Math.PI/2;emblem.position.y=.78;bridge.add(emblem);
+  /* lentera di 4 sudut jembatan + tiang batu penyangga di air */
+  var bridgeWood=mat("#6b4423",{tex:"wood",seed:"pagar-jembatan",rough:.9});
+  [-6.1,6.1].forEach(function(side){
+    var rope=new THREE.Mesh(new THREE.BoxGeometry(.16,.16,25),bridgeWood);
+    rope.position.set(side,1.18,0);bridge.add(rope);
+    [-11.2,11.2].forEach(function(endZ){
+      var post2=new THREE.Mesh(new THREE.CylinderGeometry(.17,.22,2.7,7),bridgeWood);
+      post2.position.set(side,1.9,endZ);post2.castShadow=true;bridge.add(post2);
+      var lampOrb=new THREE.Mesh(new THREE.OctahedronGeometry(.4),
+        mat("#ffd98a",{tex:"crystal",accent:"#ffffff",seed:"lentera-jembatan",
+          emissive:"#f5a623",ei:1.25}));
+      lampOrb.position.set(side,3.45,endZ);bridge.add(lampOrb);
+      var lampCap=new THREE.Mesh(new THREE.ConeGeometry(.55,.5,8),
+        mat("#3c4a63",{tex:"stone",seed:"atap-lentera",rough:.85}));
+      lampCap.position.set(side,3.95,endZ);lampCap.castShadow=true;bridge.add(lampCap);
+    });
+    [-7,7].forEach(function(pierZ){
+      var pier=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.35,2.6,9),
+        mat("#6a6257",{tex:"rune",accent:"#bae6fd",seed:"tiang-jembatan-rune",rough:.95}));
+      pier.position.set(side*.72,-.75,pierZ);pier.castShadow=true;bridge.add(pier);
+    });
+  });
   scene.add(bridge);
   /* lampu obor di tepi lane */
   var lampPts=[];
@@ -4694,6 +5131,27 @@ function buildMap(scene){
         mat(cfg[1],{tex:"crystal",accent:"#ffffff",seed:"bola-markas",emissive:cfg[1],ei:.9}));
       orb.position.set(base.x+Math.cos(a)*9.6,5.7,base.z+Math.sin(a)*9.6);
       scene.add(orb);
+    }
+  });
+  [[BASE_BLUE,"#38bdf8"],[BASE_RED,"#fb4d6d"]].forEach(function(cfg){
+    var base2=cfg[0];
+    var goldRing=new THREE.Mesh(new THREE.TorusGeometry(11.7,.11,8,44),
+      mat("#f5c542",{tex:"metal",seed:"emas",emissive:"#b97e10",ei:.4}));
+    goldRing.rotation.x=Math.PI/2;goldRing.position.set(base2.x,.16,base2.z);
+    scene.add(goldRing);
+    for(var ci3=0;ci3<8;ci3++){
+      var ca3=ci3/8*Math.PI*2+.39;
+      var baseShard=new THREE.Mesh(new THREE.OctahedronGeometry(.42),
+        mat(cfg[1],{tex:"crystal",accent:"#ffffff",seed:"kristal-markas",
+          emissive:cfg[1],ei:.85}));
+      baseShard.position.set(base2.x+Math.cos(ca3)*12.6,.78,base2.z+Math.sin(ca3)*12.6);
+      baseShard.scale.set(.7,1.6,.7);
+      baseShard.rotation.z=Math.cos(ca3)*.22;
+      baseShard.castShadow=true;scene.add(baseShard);
+      var shardBase=new THREE.Mesh(new THREE.CylinderGeometry(.4,.55,.35,7),
+        mat("#5b6b84",{tex:"stone",seed:"alas-kristal",rough:.9}));
+      shardBase.position.set(base2.x+Math.cos(ca3)*12.6,.17,base2.z+Math.sin(ca3)*12.6);
+      scene.add(shardBase);
     }
   });
   /* pohon & batu (instanced agar ringan) */
@@ -4790,6 +5248,31 @@ function buildMap(scene){
   branches.castShadow=roots.castShadow=false;
   scene.add(trunks,branches,roots,canopyLow,canopyMid,canopyTop,
     pineLow,pineMid,pineTop,blossom,fruits);
+  /* jamur di kaki pohon + lentera hangat menggantung di dahan (instanced) */
+  var mushPts=treePts.filter(function(p,i){return i%2===0;});
+  var mushStems=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.13,.42,7),
+    mat("#fef3c7",{tex:"skin",seed:"batang-jamur",rough:.9}),mushPts.length);
+  var mushCaps=new THREE.InstancedMesh(new THREE.ConeGeometry(.34,.34,9),
+    mat("#dc2645",{tex:"crystal",accent:"#ffffff",seed:"topi-jamur",rough:.7,emissive:"#7f1d2d",ei:.25}),mushPts.length);
+  var mushCaps2=new THREE.InstancedMesh(new THREE.ConeGeometry(.3,.3,9),
+    mat("#2dd4bf",{tex:"crystal",accent:"#ffffff",seed:"topi-jamur-2",rough:.7,emissive:"#0f766e",ei:.4}),mushPts.length);
+  mushPts.forEach(function(p,i){
+    var ma=p.hue*6.28+1.7,mx2=p.x+Math.cos(ma)*1.15*p.s,mz2=p.z+Math.sin(ma)*1.15*p.s;
+    setInst(mushStems,i,mx2,.21*p.s,mz2,p.s,ma);
+    if(i%3===0){setInst(mushCaps2,i,mx2,.55*p.s,mz2,p.s,ma);setInst(mushCaps,i,mx2,-10,mz2,0.0001);}
+    else{setInst(mushCaps,i,mx2,.55*p.s,mz2,p.s,ma);setInst(mushCaps2,i,mx2,-10,mz2,0.0001);}
+  });
+  scene.add(mushStems,mushCaps,mushCaps2);
+  var lanternPts=treePts.filter(function(p,i){return i%3===0&&p.hue<.86;});
+  var treeLanterns=new THREE.InstancedMesh(new THREE.OctahedronGeometry(.17),
+    mat("#ffd98a",{tex:"crystal",accent:"#ffffff",seed:"lentera-pohon",
+      emissive:"#f5a623",ei:1.2}),lanternPts.length);
+  lanternPts.forEach(function(p,i){
+    var la=p.hue*6.28+.8;
+    setInst(treeLanterns,i,p.x+Math.cos(la)*1.25*p.s,2.75*p.s,
+      p.z+Math.sin(la)*1.25*p.s,p.s,la);
+  });
+  scene.add(treeLanterns);
   var rockGeo=new THREE.DodecahedronGeometry(1,0);
   var rocks=new THREE.InstancedMesh(rockGeo,mat("#77879c",{tex:"rock",accent:"#cbd5e1",seed:"batu-jungle",rough:.95}),46);
   var placed=0;guard=0;
@@ -4878,6 +5361,55 @@ function buildMap(scene){
     var crest=new THREE.Mesh(new THREE.OctahedronGeometry(.95),
       mat("#f5c542",{tex:"crystal",accent:"#ffffff",seed:"gerbang-crest",emissive:"#b97e10",ei:.8}));
     crest.position.y=10;gate.add(crest);
+    /* lengkungan batu rune menghubungkan kedua pilar di bawah balok */
+    var arch=new THREE.Mesh(new THREE.TorusGeometry(7.5,.3,8,30,Math.PI),
+      mat("#7d8ea8",{tex:"rune",accent:cfg[1],seed:"lengkung-gerbang",rx:8,ry:1,rough:.8}));
+    arch.position.y=1.25;arch.castShadow=true;gate.add(arch);
+    var goldM2=mat("#f5c542",{tex:"metal",seed:"emas",emissive:"#b97e10",ei:.35});
+    [-7.5,7.5].forEach(function(off){
+      [1.7,6.9].forEach(function(ry3){
+        var pillarRing=new THREE.Mesh(new THREE.TorusGeometry(ry3<3?.99:.87,.07,7,18),goldM2);
+        pillarRing.rotation.x=Math.PI/2;pillarRing.position.set(off,ry3,0);gate.add(pillarRing);
+      });
+      /* obor menyala di plinth, menghadap lane */
+      [-1.75,1.75].forEach(function(tz){
+        var bowl=new THREE.Mesh(new THREE.CylinderGeometry(.42,.2,.34,9),
+          mat("#3c4a63",{tex:"metal",seed:"mangkuk-obor",rough:.6}));
+        bowl.position.set(off,1.42,tz);bowl.castShadow=true;gate.add(bowl);
+        var flame=new THREE.Mesh(new THREE.ConeGeometry(.3,.85,9),
+          mat("#fdba74",{tex:"crystal",accent:"#ffffff",seed:"api-obor",
+            emissive:"#ea580c",ei:1.5,transparent:true,opacity:.95}));
+        flame.position.set(off,2.0,tz);flame.castShadow=false;gate.add(flame);
+        var flameCore=new THREE.Mesh(new THREE.ConeGeometry(.16,.55,8),
+          mat("#fef9c3",{emissive:"#facc15",ei:1.6}));
+        flameCore.position.set(off,1.92,tz);flameCore.castShadow=false;gate.add(flameCore);
+      });
+    });
+    /* panji tim menggantung dari balok + lentera di tengah */
+    var bannerMat=mat(cfg[1],{tex:"cloth",accent:"#ffffff",seed:"panji-gerbang",rough:.9,
+      emissive:cfg[1],ei:.22});
+    bannerMat.side=THREE.DoubleSide;
+    [-3.9,3.9].forEach(function(off){
+      var banner2=new THREE.Mesh(new THREE.PlaneGeometry(1.7,2.7),bannerMat);
+      banner2.position.set(off,6.82,0);banner2.castShadow=false;gate.add(banner2);
+      var bannerTrim=new THREE.Mesh(new THREE.PlaneGeometry(1.7,.22),goldM2);
+      bannerTrim.material.side=THREE.DoubleSide;
+      bannerTrim.position.set(off,5.58,0);gate.add(bannerTrim);
+      var bannerGem=new THREE.Mesh(new THREE.OctahedronGeometry(.3),
+        mat("#ffffff",{tex:"crystal",accent:cfg[1],seed:"permata-panji",
+          emissive:cfg[1],ei:.9}));
+      bannerGem.position.set(off,7.0,.06);bannerGem.castShadow=false;gate.add(bannerGem);
+    });
+    var chain=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.95,6),goldM2);
+    chain.position.set(0,7.72,0);gate.add(chain);
+    var gateLantern=new THREE.Mesh(new THREE.OctahedronGeometry(.46),
+      mat(cfg[1],{tex:"crystal",accent:"#ffffff",seed:"lentera-gerbang",
+        emissive:cfg[1],ei:1.15}));
+    gateLantern.position.set(0,6.95,0);gateLantern.castShadow=false;gate.add(gateLantern);
+    [-8.95,8.95].forEach(function(off){
+      var beamCap=new THREE.Mesh(new THREE.BoxGeometry(.5,1.05,1.7),goldM2);
+      beamCap.position.set(off,8.65,0);beamCap.castShadow=true;gate.add(beamCap);
+    });
     gate.position.set(base.x+dir*13.5,0,base.z-dir*13.5);
     /* sumbu balok tegak lurus arah lane tengah, jadi hero lewat di bawah lengkungan */
     gate.rotation.y=Math.atan2(-dir,dir);
@@ -4926,6 +5458,12 @@ function buildMap(scene){
         mat(cfg[2],{tex:"crystal",accent:"#ffffff",seed:"rune-shard",emissive:cfg[2],ei:.9}));
       shard.position.set(cfg[0]+Math.cos(ca)*cr,.55,cfg[1]+Math.sin(ca)*cr);
       shard.castShadow=false;scene.add(shard);
+      var runeStone2=new THREE.Mesh(new THREE.BoxGeometry(.5,.95,.22),
+        mat("#46587a",{tex:"rune",accent:cfg[2],seed:"batu-rune-kamp",rough:.9}));
+      var ra2=ca+.42;
+      runeStone2.position.set(cfg[0]+Math.cos(ra2)*(cr+.75),.47,cfg[1]+Math.sin(ra2)*(cr+.75));
+      runeStone2.rotation.y=-ra2+Math.PI/2;
+      runeStone2.castShadow=true;scene.add(runeStone2);
     }
   });
   /* teratai + batu licin di sungai (menjauhi jembatan tengah) */
@@ -4943,6 +5481,42 @@ function buildMap(scene){
     lilies.setMatrixAt(i,dummy.matrix);
   });
   scene.add(lilies);
+  var lilyFlowers=new THREE.InstancedMesh(new THREE.SphereGeometry(.24,8,7),
+    mat("#f9a8d4",{tex:"crystal",accent:"#ffffff",seed:"bunga-teratai",
+      emissive:"#db2777",ei:.35}),lilyPts.length);
+  lilyPts.forEach(function(pt,i){
+    if(i%2===0)setInst(lilyFlowers,i,pt.x+.3,.24,pt.z+.2,pt.s);
+    else setInst(lilyFlowers,i,pt.x,-10,pt.z,0.0001);
+  });
+  scene.add(lilyFlowers);
+  /* alang-alang di kedua tepi sungai */
+  var reedPts=[];
+  for(var rd=-96;rd<=96;rd+=2.6){
+    if(Math.abs(rd)<15)continue;
+    [-8.6,8.6].forEach(function(off){
+      var jitter=Math.sin(rd*12.9898+off)*1.3;
+      reedPts.push({x:rd*.7071+(off+jitter)*.7071,z:-rd*.7071+(off+jitter)*.7071,
+        s:.75+Math.abs(Math.sin(rd*3.7+off))*.7,r:rd});
+    });
+  }
+  var reeds=new THREE.InstancedMesh(new THREE.ConeGeometry(.16,1.7,6),
+    mat("#2f8f4e",{tex:"leaf",accent:"#86efac",seed:"alang-alang",rough:.95}),reedPts.length);
+  reedPts.forEach(function(pt,i){
+    dummy.position.set(pt.x,.75*pt.s,pt.z);dummy.scale.set(pt.s,pt.s,pt.s);
+    dummy.rotation.set(Math.sin(pt.r)*.14,pt.r,Math.cos(pt.r)*.14);
+    dummy.updateMatrix();reeds.setMatrixAt(i,dummy.matrix);
+  });
+  scene.add(reeds);
+  /* batu loncatan menyeberangi sungai di dua titik */
+  [-44,48].forEach(function(ld2){
+    for(var so=-6;so<=6;so+=2.4){
+      var stepStone=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.25,.34,9),
+        mat("#77879c",{tex:"rock",accent:"#cbd5e1",seed:"batu-loncatan",rough:.95}));
+      stepStone.position.set(ld2*.7071+so*.7071,.1,-ld2*.7071+so*.7071);
+      stepStone.rotation.y=ld2+so;
+      stepStone.receiveShadow=true;stepStone.castShadow=false;scene.add(stepStone);
+    }
+  });
   /* kunang-kunang melayang di jungle */
   var fireflyCount=settings.quality==="low"?26:64;
   var fireflies=new THREE.Group();
@@ -4963,7 +5537,39 @@ function buildMap(scene){
     var wall=new THREE.Mesh(new THREE.BoxGeometry(w[2],3.4,w[3]),wallMat);
     wall.position.set(w[0],1.7,w[1]);wall.castShadow=true;scene.add(wall);
   });
+  /* benteng bergerigi di atas dinding + menara di 4 sudut map */
+  var merlonPts=[];
+  for(var mp=-MAP_HALF;mp<=MAP_HALF;mp+=4.2){
+    merlonPts.push({x:mp,z:-MAP_HALF-2,ry:0},{x:mp,z:MAP_HALF+2,ry:0},
+      {x:-MAP_HALF-2,z:mp,ry:Math.PI/2},{x:MAP_HALF+2,z:mp,ry:Math.PI/2});
+  }
+  var merlons=new THREE.InstancedMesh(new THREE.BoxGeometry(1.7,.95,.8),
+    mat("#3a5a8c",{tex:"stone",accent:"#7dd3fc",seed:"benteng",rough:.85}),merlonPts.length);
+  merlonPts.forEach(function(pt,i){
+    dummy.position.set(pt.x,3.85,pt.z);dummy.scale.set(1,1,1);
+    dummy.rotation.set(0,pt.ry,0);dummy.updateMatrix();
+    merlons.setMatrixAt(i,dummy.matrix);
+  });
+  merlons.castShadow=false;scene.add(merlons);
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(corner){
+    var tx2=corner[0]*(MAP_HALF+2),tz2=corner[1]*(MAP_HALF+2);
+    var tower=new THREE.Mesh(new THREE.CylinderGeometry(2.9,3.5,7.2,10),
+      mat("#2c4a73",{tex:"rune",accent:"#7dd3fc",seed:"menara-sudut",rx:4,ry:3,rough:.85}));
+    tower.position.set(tx2,3.6,tz2);tower.castShadow=true;scene.add(tower);
+    var towerRing=new THREE.Mesh(new THREE.TorusGeometry(3.05,.16,8,22),
+      mat("#f5c542",{tex:"metal",seed:"emas",emissive:"#b97e10",ei:.35}));
+    towerRing.rotation.x=Math.PI/2;towerRing.position.set(tx2,7.1,tz2);scene.add(towerRing);
+    var roof=new THREE.Mesh(new THREE.ConeGeometry(3.9,2.9,10),
+      mat(corner[0]*corner[1]>0?"#1d4ed8":"#be123c",
+        {tex:"cloth",accent:"#ffffff",seed:"atap-menara",rough:.85}));
+    roof.position.set(tx2,8.6,tz2);roof.castShadow=true;scene.add(roof);
+    var towerOrb=new THREE.Mesh(new THREE.OctahedronGeometry(.55),
+      mat("#ffd98a",{tex:"crystal",accent:"#ffffff",seed:"bola-menara",
+        emissive:"#f5a623",ei:1.1}));
+    towerOrb.position.set(tx2,10.45,tz2);scene.add(towerOrb);
+  });
   /* awan */
+  var cloudGroup=new THREE.Group();scene.add(cloudGroup);
   for(var c=0;c<8;c++){
     var cloud=new THREE.Group();
     var cm=mat("#ffffff",{tex:"cloth",accent:"#dbeafe",seed:"awan",rough:1,transparent:true,opacity:.88});
@@ -4972,8 +5578,9 @@ function buildMap(scene){
       puff.position.set(k*3.1-4.5,(k%2)*.8,0);puff.scale.y=.55;cloud.add(puff);
     }
     cloud.position.set((rng()*2-1)*130,34+rng()*14,(rng()*2-1)*130);
-    scene.add(cloud);
+    cloudGroup.add(cloud);
   }
+  if(match&&match.decor)match.decor.clouds=cloudGroup;
 }
 function mulberry(seed){
   return function(){
@@ -5043,6 +5650,8 @@ function baseUnit(kind,team,group){
     level:1,xp:0,goldValue:0,xpValue:0,flashT:0,recallT:0,skillCd:[0,0,0],mana:100,maxMana:100,
     target:null,lane:1,laneDist:0,respawnT:0,aiTimer:Math.random()*.3,retreating:false,
     shieldT:0,lifesteal:0,skillPowerMult:1,regen:0,name:"",hero:null,isPlayer:false,
+    critChance:.14,critDmg:1.65,cdr:0,pen:0,tenacity:0,reflect:0,manaRegen:0,
+    rageT:0,activeCd:{},baseAtk:0,baseMaxHp:0,baseMaxMana:0,baseDef:0,
     uid:match.nextUid++,stats:{kills:0,deaths:0,assists:0},items:[],
     recentAttackers:{},recentHelpers:{},botGold:0,itemTimer:28+Math.random()*20,
     /* dashT WAJIB mulai 0: kalau undefined, syarat update unit
@@ -5095,6 +5704,7 @@ function addHero(slot,team,index){
   u.def=hero.def;u.speed=hero.speed;u.range=hero.range;u.atkSpeed=hero.atkSpeed;
   u.radius=.85;u.level=match.mode.startLevel;
   u.maxMana=100+(u.level-1)*12;u.mana=u.maxMana;
+  u.baseAtk=u.atk;u.baseMaxHp=u.maxHp;u.baseMaxMana=u.maxMana;u.baseDef=hero.def;
   u.goldValue=300;u.xpValue=140;
   u.lane=match.mode.lanes===1?1:[1,0,2][index%3];
   u.laneOffset=[0,-3.4,3.4][index%3];
@@ -5135,9 +5745,11 @@ function addHero(slot,team,index){
 function applyLevelStats(u,levels){
   for(var i=0;i<levels;i++){
     var gain=Math.round(u.hero.hp*.11);
-    u.maxHp+=gain;u.hp+=gain;
-    u.atk*=1.07;u.maxMana+=12;u.mana+=12;
+    u.baseMaxHp=(u.baseMaxHp||u.maxHp)+gain;
+    u.baseAtk=(u.baseAtk||u.atk)*1.07;
+    u.baseMaxMana=(u.baseMaxMana||u.maxMana)+12;
   }
+  refreshDerived(u);
 }
 /* Model hewan/monster jungle: tiap jenis bentuknya beda sungguhan.
    Mengembalikan grup + userData.parts {body,head,tail,legs,arms} untuk animasi. */
@@ -5348,6 +5960,101 @@ function buildMonsterModel(type){
     var pearl=part(new THREE.SphereGeometry(.2,13,11),
       mat("#ecfeff",{tex:"crystal",accent:"#67e8f9",seed:"mutiara",emissive:"#22d3ee",ei:1.0}),0,2.9,.9);
     pearl.castShadow=false;body.add(pearl);g.userData.core=pearl;
+  }
+  /* ---- detail tambahan per jenis monster ---- */
+  var glowColor=type==="boss"?"#22d3ee":type==="fox"?"#f59e0b":type==="turtle"?"#2dd4bf":
+    type==="golem"?"#a3e635":"#f43f5e";
+  var gemM=mat(glowColor,{tex:"crystal",accent:"#ffffff",seed:"permata-"+type,
+    emissive:glowColor,ei:.95});
+  var darkM=mat("#292524",{tex:"fur",seed:"gelap-"+type});
+  if(type==="wolf"||type==="fox"){
+    for(var mane=0;mane<5;mane++){ /* surai dada berlapis */
+      var maneSpike=part(new THREE.ConeGeometry(.14,.46,6),
+        mat(type==="fox"?"#fff7e6":"#d6cfc2",{tex:"fur",seed:type+"-surai"}),
+        (mane-2)*.17,.98-Math.abs(mane-2)*.07,1.08,2.5,0,(mane-2)*.3);
+      maneSpike.castShadow=false;body.add(maneSpike);
+    }
+    legs.forEach(function(lg){
+      var tuft=part(new THREE.ConeGeometry(.11,.34,6),darkM,0,-.34,-.13,2.6);
+      tuft.castShadow=false;lg.add(tuft);
+      var band=part(new THREE.TorusGeometry(.13,.03,6,12),gemM,0,-.62,0,Math.PI/2);
+      band.castShadow=false;lg.add(band);
+    });
+    if(tail){
+      var tailRing=part(new THREE.TorusGeometry(.2,.045,7,14),gemM,0,.42,-.58,1.15);
+      tailRing.castShadow=false;tail.add(tailRing);
+    }
+    var collarGem=part(new THREE.OctahedronGeometry(.11),gemM,0,1.08,1.24);
+    collarGem.castShadow=false;body.add(collarGem);
+  }else if(type==="golem"){
+    arms.forEach(function(ar,ai){
+      var armBand=part(new THREE.TorusGeometry(.27,.06,7,14),gemM,
+        (ai===0?-1:1)*.2,-.95,0,Math.PI/2,0,(ai===0?-1:1)*.1);
+      armBand.castShadow=false;ar.add(armBand);
+      var mossPad=part(new THREE.SphereGeometry(.3,9,7),
+        mat("#4d7c0f",{tex:"leaf",accent:"#a3e635",seed:"lumut-bahu"}),0,.34,0);
+      mossPad.scale.y=.5;ar.add(mossPad);
+    });
+    legs.forEach(function(lg){
+      var kneeRock=part(new THREE.DodecahedronGeometry(.2),
+        mat("#3f3a30",{tex:"rock",seed:"lutut-golem"}),0,-.5,.24);
+      lg.add(kneeRock);
+    });
+    for(var bc=0;bc<3;bc++){ /* kristal punggung besar */
+      var backCrystal=part(new THREE.OctahedronGeometry(.3-bc*.06),gemM,
+        (bc-1)*.5,2.75,-.62,-.5,0,(bc-1)*-.3);
+      backCrystal.scale.set(.75,1.6,.75);body.add(backCrystal);
+    }
+    var bellyRune=part(new THREE.CylinderGeometry(.3,.3,.07,14),
+      mat("#3f3a30",{tex:"rune",accent:"#a3e635",seed:"rune-golem"}),0,1.55,.92,Math.PI/2.15);
+    bellyRune.castShadow=false;body.add(bellyRune);
+  }else if(type==="turtle"){
+    var plateM=mat("#115e59",{tex:"scales",accent:"#5eead4",seed:"pelat-kura",rx:2,ry:2});
+    [[0,1.62,-.08,.42],[ -.55,1.42,.42,.32],[.55,1.42,.42,.32],
+     [-.55,1.42,-.58,.32],[.55,1.42,-.58,.32],[0,1.5,.72,.3],[0,1.5,-.88,.3]
+    ].forEach(function(pt){
+      var plate=part(new THREE.CylinderGeometry(pt[3],pt[3]*1.08,.12,6),plateM,pt[0],pt[1],pt[2]);
+      body.add(plate);
+      var plateGem=part(new THREE.OctahedronGeometry(.07),gemM,pt[0],pt[1]+.1,pt[2]);
+      plateGem.castShadow=false;body.add(plateGem);
+    });
+    legs.forEach(function(lg){
+      var legBand=part(new THREE.TorusGeometry(.17,.04,6,12),gemM,0,-.34,0,Math.PI/2);
+      legBand.castShadow=false;lg.add(legBand);
+    });
+    if(head){
+      var crestFin=part(new THREE.ConeGeometry(.16,.44,6),gemM,0,.52,-.05,-.4);
+      crestFin.scale.z=.45;head.add(crestFin);
+    }
+    if(tail){
+      var tailGem=part(new THREE.OctahedronGeometry(.1),gemM,0,.02,-.62);
+      tailGem.castShadow=false;tail.add(tailGem);
+    }
+  }else{ /* boss River King */
+    for(var bp2=0;bp2<4;bp2++){ /* pelat perut berlapis emas */
+      var bellyPlateB=part(new THREE.TorusGeometry(.72-bp2*.05,.07,7,18),
+        mat("#f5c542",{tex:"metal",seed:"pelat-raja",emissive:"#b97e10",ei:.3}),
+        0,1.02,.78-bp2*.52,.35);
+      bellyPlateB.scale.set(1,.82,1);bellyPlateB.castShadow=false;body.add(bellyPlateB);
+    }
+    legs.forEach(function(lg,li){
+      var finLeg=part(new THREE.ConeGeometry(.14,.5,6),gemM,0,-.3,-.2,2.4);
+      finLeg.scale.z=.45;finLeg.castShadow=false;lg.add(finLeg);
+      var goldBand=part(new THREE.TorusGeometry(.18,.04,6,12),
+        mat("#f5c542",{tex:"metal",seed:"gelang-raja"}),0,-.66,0,Math.PI/2);
+      goldBand.castShadow=false;lg.add(goldBand);
+    });
+    if(g.userData.core){ /* cincin emas mengelilingi mutiara */
+      var pearlRing=part(new THREE.TorusGeometry(.3,.035,7,20),
+        mat("#f5c542",{tex:"metal",seed:"cincin-mutiara",emissive:"#b97e10",ei:.5}),
+        0,0,0,Math.PI/2.4);
+      pearlRing.castShadow=false;g.userData.core.add(pearlRing);
+      g.userData.pearlRing=pearlRing;
+    }
+    for(var sd2=-1;sd2<=1;sd2+=2){ /* sayap sirip besar di punggung */
+      var wingFin=part(new THREE.ConeGeometry(.34,1.15,7),gemM,sd2*.78,1.95,-.35,-.35,0,sd2*1.05);
+      wingFin.scale.z=.38;body.add(wingFin);
+    }
   }
   g.userData.parts={body:body,head:head,tail:tail,legs:legs,arms:arms,
     armR:arms[1]||null,armL:arms[0]||null,legL:legs[0]||null,legR:legs[1]||null,shards:null};
@@ -5643,7 +6350,8 @@ function nearestEnemy(u,maxDist,kinds){
 function dealDamage(source,target,amount,opts){
   opts=opts||{};
   if(!target||target.dead||match.over)return 0;
-  var def=target.def+(target.buffT>0?.18:0);
+  var pen=source&&source.pen?source.pen:0;
+  var def=target.def*(1-pen)+(target.buffT>0?.18:0);
   var dmg=Math.max(1,Math.round(amount*(1-Math.min(.65,def))));
   target.hp-=dmg;
   target.flashT=.12;
@@ -5661,8 +6369,12 @@ function dealDamage(source,target,amount,opts){
   else if(target.isPlayer)
     spawnFloater(tp.x,3,tp.z,"-"+dmg,"hurt");
   impactVfx(tp.x,tp.z,opts.color||"#fde68a",!!opts.big,!!opts.crit);
-  if(source&&source.lifesteal>0&&source.kind==="hero"&&!source.dead)
+  if(source&&source.lifesteal>0&&source.kind==="hero"&&!source.dead&&!opts.reflect)
     healUnit(source,dmg*source.lifesteal,true);
+  /* zirah duri: pantulkan sebagian damage ke penyerang */
+  if(target.reflect>0&&source&&source!==target&&!opts.reflect&&!source.dead&&
+     source.kind!=="cannon"&&source.kind!=="crystal")
+    dealDamage(target,source,Math.max(1,dmg*target.reflect),{reflect:true,color:"#a3e635"});
   if(source&&source.kind==="monster")target.lastMonsterHit=source;
   if(target.kind==="monster"&&source&&source.kind==="hero"){
     target.aggro=source;
@@ -5918,12 +6630,13 @@ function fireProjectile(source,target,opts){
 }
 function basicAttack(u,target){
   if(u.atkCd>0||u.dead||u.stunT>0)return;
-  u.atkCd=1/(u.atkSpeed*(u.buffT>0?1.3:1));
+  u.atkCd=1/(u.atkSpeed*(u.buffT>0?1.3:1)*(u.rageT>0?1.3:1));
   u.animT=0;u.animKind="attack";
   var tp=unitPos(target),p=unitPos(u);
   u.facing=Math.atan2(tp.x-p.x,tp.z-p.z);
-  var crit=u.kind!=="cannon"&&Math.random()<.14;
-  var dmg=u.kind==="cannon"?CANNON_DAMAGE:u.atk*(crit?1.65:1)*(0.92+Math.random()*.16);
+  var crit=u.kind!=="cannon"&&Math.random()<(u.critChance!==undefined?u.critChance:.14);
+  var dmg=u.kind==="cannon"?CANNON_DAMAGE:
+    u.atk*(u.rageT>0?1.35:1)*(crit?(u.critDmg||1.65):1)*(0.92+Math.random()*.16);
   if(u.range>4.5||u.kind==="cannon"){
     fireProjectile(u,target,{
       damage:dmg,speed:u.kind==="cannon"?26:34,
@@ -5954,11 +6667,11 @@ function castSkill(u,index){
     return false;
   }
   u.mana-=mana;
-  u.skillCd[index]=cd*match.mode.cooldownMult;
+  u.skillCd[index]=cd*match.mode.cooldownMult*(1-(u.cdr||0));
   u.animT=0;u.animKind=index===2?"ult":"skill";
   var p=unitPos(u);
   var color=u.hero.accent;
-  var dmg=u.atk*power*u.skillPowerMult*(1+(u.level-1)*.06);
+  var dmg=u.atk*(u.rageT>0?1.35:1)*power*u.skillPowerMult*(1+(u.level-1)*.06);
   /* arah hadap: ke musuh terdekat bila ada */
   var near=nearestEnemy(u,17,["hero","minion","monster","cannon","crystal"]);
   if(near&&kind!=="heal"&&kind!=="buff"){
@@ -6022,7 +6735,7 @@ function castSkill(u,index){
     match.units.slice().forEach(function(o){
       if(isEnemy(u,o)&&dist2d(p,unitPos(o))<radiusS+o.radius){
         if(o.kind!=="cannon"&&o.kind!=="crystal"){
-          o.stunT=Math.max(o.stunT,1.25);
+          o.stunT=Math.max(o.stunT,1.25*(1-(o.tenacity||0)));
           spawnFloater(unitPos(o).x,3,unitPos(o).z,"STUN","");
         }
         dealDamage(u,o,dmg,{color:color,big:true});
@@ -6154,6 +6867,18 @@ function updateCannon(u,dt){
   if(u.group.userData.core){
     u.group.userData.core.rotation.y+=dt*2.2;
     u.group.userData.core.position.y=.62+Math.sin(match.time*2.4)*.08;
+  }
+  if(u.group.userData.gears)
+    u.group.userData.gears.forEach(function(gear,gi){
+      gear.rotation.x+=dt*(target?3.4:.7)*(gi===0?1:-1);
+    });
+  if(u.group.userData.flags)
+    u.group.userData.flags.forEach(function(fl,fi){
+      fl.rotation.y=Math.sin(match.time*3.4+fi*2.1+u.lane)*.34;
+    });
+  if(u.group.userData.muzzleGlow){
+    var mgPulse=target?1+Math.sin(match.time*9)*.3:.72+Math.sin(match.time*3)*.12;
+    u.group.userData.muzzleGlow.scale.set(mgPulse,mgPulse,.45);
   }
 }
 function lerpAngle(a,b,t){
@@ -6469,6 +7194,15 @@ function animateUnit(u,dt){
     u.group.userData.aura.rotation.z=t*(u.kind==="monster"?.9:1.5)+u.walkPhase;
   }
   /* detail animasi: rune/halo/syal hero, kaki-ekor-kepala hewan */
+  if(u.group.userData.pennant)
+    u.group.userData.pennant.rotation.y=Math.sin(t*(u.moving?9:3.2)+u.walkPhase)*(u.moving?.55:.22);
+  if(parts.flag)parts.flag.rotation.y=Math.sin(t*(u.moving?8:3)+u.walkPhase)*.4;
+  if(u.group.userData.weaponRing){
+    u.group.userData.weaponRing.rotation.x=Math.PI/2.6+Math.sin(t*3.4+u.walkPhase)*.5;
+    u.group.userData.weaponRing.rotation.y=t*2.8;
+  }
+  if(parts.body&&(u.kind==="hero"||u.kind==="monster"))
+    parts.body.scale.y=1+Math.sin(t*2.3+u.walkPhase)*.014;
   if(u.group.userData.runeRing){
     u.group.userData.runeRing.rotation.z=t*1.6+u.walkPhase;
     u.group.userData.runeRing.position.y=1.75+Math.sin(t*2.4+u.walkPhase)*.06;
@@ -6500,6 +7234,11 @@ function animateUnit(u,dt){
       u.group.userData.core.rotation.y=t*2.2;
       if(u.isBoss)u.group.userData.core.position.y=2.9+Math.sin(t*2.5)*.14;
     }
+  }
+  if(u.kind==="monster"&&(u.isBoss||u.monsterType==="fox")&&!u.dead&&Math.random()<dt*2.2){
+    var bp3=unitPos(u);
+    spawnParticles(bp3.x+Math.sin(u.facing)*1.6,1.7,bp3.z+Math.cos(u.facing)*1.6,
+      u.isBoss?"#67e8f9":"#fb923c",3,1.5,.6,.13,1.6);
   }
   if(u.stunT>0&&Math.random()<dt*7)
     spawnParticles(p.x,3,p.z,"#fde047",2,1.6,.55,.13,1);
@@ -6737,6 +7476,10 @@ function matchLoop(ts){
     if(u.stunT>0)u.stunT-=dt;
     if(u.slowT>0)u.slowT-=dt;
     if(u.buffT>0)u.buffT-=dt;
+    if(u.rageT>0)u.rageT-=dt;
+    if(u.activeCd)Object.keys(u.activeCd).forEach(function(k){
+      if(u.activeCd[k]>0)u.activeCd[k]-=dt;
+    });
     u.animT+=dt;
     for(var s=0;s<3;s++)if(u.skillCd[s]>0)u.skillCd[s]-=dt;
     if(u.dead){
@@ -6785,7 +7528,7 @@ function matchLoop(ts){
     }
     /* regen + fountain + mana */
     if(u.kind==="hero"){
-      u.mana=Math.min(u.maxMana,u.mana+7*dt);
+      u.mana=Math.min(u.maxMana,u.mana+(7+(u.manaRegen||0))*dt);
       var home=u.team===0?BASE_BLUE:BASE_RED;
       var atFountain=dist2d(unitPos(u),home)<12;
       var regen=2.2+u.regen+(atFountain?u.maxHp*.09:0);
@@ -6805,7 +7548,17 @@ function matchLoop(ts){
         cry.position.y=4.1+Math.sin(match.time*1.8)*.22;
       }
       if(u.group.userData.halo)u.group.userData.halo.rotation.z+=dt*1.3;
+      if(u.group.userData.halo2){
+        u.group.userData.halo2.rotation.z-=dt*.9;
+        u.group.userData.halo2.rotation.x=Math.PI/1.7+Math.sin(match.time*1.1)*.18;
+      }
       if(u.group.userData.orbit)u.group.userData.orbit.rotation.y-=dt*1.15;
+      if(u.group.userData.innerCore){
+        var icPulse=1+Math.sin(match.time*3.2)*.13;
+        u.group.userData.innerCore.scale.set(icPulse,icPulse,icPulse);
+      }
+      if(u.group.userData.beam)
+        u.group.userData.beam.material.opacity=.13+Math.sin(match.time*2.2)*.05;
     }
     clampToMap(u);
     animateUnit(u,dt);
@@ -6818,6 +7571,17 @@ function matchLoop(ts){
   /* aliran sungai bergerak + buih berdenyut */
   if(match.riverTex)match.riverTex.offset.x=(match.time*.045)%1;
   if(match.riverFoam)match.riverFoam.opacity=.42+Math.sin(match.time*2.2)*.12;
+  if(match.decor){
+    if(match.decor.fireflies){
+      match.decor.fireflies.rotation.y=match.time*.016;
+      match.decor.fireflies.position.y=Math.sin(match.time*1.4)*.35;
+    }
+    if(match.decor.clouds)match.decor.clouds.rotation.y=match.time*.0045;
+    if(match.decor.campRings)match.decor.campRings.forEach(function(ring,ri){
+      var rp=1+Math.sin(match.time*2.6+ri*1.3)*.035;
+      ring.scale.set(rp,rp,1);
+    });
+  }
   /* cipratan & ripple: hero/minion/hewan yang berjalan di sungai */
   match.units.forEach(function(u){
     if(u.dead||(u.kind!=="hero"&&u.kind!=="minion"&&u.kind!=="monster"))return;
@@ -6926,6 +7690,7 @@ function respawnUnit(u){
 }
 /* ================= HUD & INPUT ================= */
 function setupSkillButtons(){
+  renderActiveButtons();
   var hero=match.player.hero;
   var atk=$("btn-attack");
   atk.innerHTML=icon("swords","#fff")+'<span class="sk-name">SERANG</span><span class="sk-key">J</span>';
@@ -6959,6 +7724,7 @@ function updateHud(dt){
     btn.classList.toggle("no-mana",u.mana<u.hero.skills[i][5]);
     if(i===2)btn.classList.toggle("locked-ult",u.level<4);
   });
+  updateActiveButtons();
   /* announcer ultimate siap saat cooldown selesai */
   var ultReady=u.level>=4&&u.skillCd[2]<=0&&!u.dead;
   if(ultReady&&!match.ultWasReady&&match.time>3)announceUltReady();
@@ -7288,7 +8054,7 @@ $("btn-recall").addEventListener("click",function(){
    ikut scroll, dan tidak bentrok dengan input nama/chat. */
 function normalizeKey(e){
   var byKey={w:"KeyW",a:"KeyA",s:"KeyS",d:"KeyD",j:"KeyJ",k:"KeyK",l:"KeyL",
-    u:"KeyU",b:"KeyB",arrowup:"ArrowUp",arrowdown:"ArrowDown",
+    u:"KeyU",b:"KeyB",f:"KeyF",g:"KeyG",t:"KeyT",arrowup:"ArrowUp",arrowdown:"ArrowDown",
     arrowleft:"ArrowLeft",arrowright:"ArrowRight",escape:"Escape",esc:"Escape"," ":"Space"};
   if(e.key&&byKey[String(e.key).toLowerCase()])return byKey[String(e.key).toLowerCase()];
   return e.code||"";
@@ -7316,7 +8082,7 @@ window.addEventListener("keydown",function(e){
     return;
   }
   var gameKeys=["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft",
-    "ArrowRight","KeyJ","KeyK","KeyL","KeyU","KeyB","Space"];
+    "ArrowRight","KeyJ","KeyK","KeyL","KeyU","KeyB","KeyF","KeyG","KeyT","Space"];
   if(gameKeys.indexOf(code)>=0)e.preventDefault(); /* halaman tidak scroll/zoom */
   if(code==="Escape"){
     e.preventDefault();
@@ -7336,6 +8102,13 @@ window.addEventListener("keydown",function(e){
   else if(code==="KeyL")castSkill(match.player,1);
   else if(code==="KeyU")castSkill(match.player,2);
   else if(code==="KeyB")$("btn-recall").click();
+  else if(code==="KeyT")$("btn-shop").click();
+  else if(code==="KeyF"||code==="KeyG"){
+    var actives=activeItemsOf(match.player);
+    var pick=actives[code==="KeyF"?0:1];
+    if(pick)useActiveItem(match.player,pick);
+    else toast("Belum punya item aktif — beli di Toko (T).");
+  }
 },true);
 window.addEventListener("keyup",function(e){
   var code=normalizeKey(e);
@@ -7431,37 +8204,108 @@ function cleanupMatch(){
   }
   $("respawn-veil").classList.remove("show");
   $("kill-feed").classList.remove("show");
+  if($("active-cluster"))$("active-cluster").innerHTML="";
 }
-function applyItemEffect(u,item){
-  if(item.id==="blade")u.atk+=22;
-  else if(item.id==="armor"){u.maxHp+=450;u.hp+=450;}
-  else if(item.id==="boots")u.speed+=.7;
-  else if(item.id==="orb")u.skillPowerMult+=.25;
-  else if(item.id==="vamp")u.lifesteal+=.10;
-  else if(item.id==="regen")u.regen+=6;
+/* memakai item aktif (pemain & bot memakai jalur yang sama) */
+function useActiveItem(u,item){
+  if(!match||match.over||!u||u.dead||!item||!item.active)return false;
+  if(u.items.indexOf(item.id)<0)return false;
+  if((u.activeCd[item.id]||0)>0){
+    if(u.isPlayer)toast(item.name+" masih cooldown "+Math.ceil(u.activeCd[item.id])+" detik.");
+    return false;
+  }
+  var p=unitPos(u),kind=item.active.kind;
+  if(kind==="heal"){
+    if(u.hp>=u.maxHp*.98){
+      if(u.isPlayer)toast("HP masih penuh, simpan "+item.name+" untuk nanti.");
+      return false;
+    }
+    healUnit(u,u.maxHp*.30,false,u);
+    spawnPulse(p.x,p.z,"#4ade80",4.2,.7);
+    spawnBurst(p.x,1,p.z,["#4ade80","#bbf7d0","#ffffff"],26,3.6,.85,.16,4);
+  }else if(kind==="rage"){
+    u.rageT=6;
+    spawnPulse(p.x,p.z,"#f87171",4.4,.65);
+    spawnBeam(p.x,p.z,"#f87171",5.5,.6,.65);
+    spawnBurst(p.x,.8,p.z,["#f87171","#fbbf24","#ffffff"],30,4.4,.8,.17,4);
+    spawnFloater(p.x,3.6,p.z,"AMARAH!","crit");
+  }else if(kind==="frost"){
+    var radius=6.4,hit=0;
+    spawnPulse(p.x,p.z,"#a5f3fc",radius,.7);
+    spawnBurst(p.x,1.2,p.z,["#a5f3fc","#ffffff","#38bdf8"],36,7,.75,.18);
+    match.units.slice().forEach(function(o){
+      if(isEnemy(u,o)&&dist2d(p,unitPos(o))<radius+o.radius){
+        hit++;
+        if(o.kind!=="cannon"&&o.kind!=="crystal"){
+          o.stunT=Math.max(o.stunT,1.2*(1-(o.tenacity||0)));
+          o.slowT=Math.max(o.slowT||0,2.5);
+          spawnFloater(unitPos(o).x,3,unitPos(o).z,"BEKU!","");
+        }
+        dealDamage(u,o,u.atk*1.1*u.skillPowerMult,{color:"#a5f3fc",big:true});
+      }
+    });
+    if(!hit&&u.isPlayer)toast("Tidak ada musuh di sekeliling — "+item.name+" tetap terpakai.");
+  }else if(kind==="dash"){
+    if(u.dashT>0)return false;
+    u.dashT=.2;u.dashDx=Math.sin(u.facing);u.dashDz=Math.cos(u.facing);
+    u.dashDamage=u.atk*.8;u.dashHit={};
+    u.animT=0;u.animKind="skill";
+    spawnBurst(p.x,1.2,p.z,["#7dd3fc","#ffffff"],22,4.5,.55,.16);
+    spawnPulse(p.x,p.z,"#7dd3fc",3.6,.45);
+  }
+  u.activeCd[item.id]=item.active.cd;
+  if(u.isPlayer){
+    sfx(880,.18,"triangle",.08,1318);
+    showFeed(item.name+" dipakai!");
+    renderActiveButtons();
+  }
+  return true;
+}
+/* bot memakai item aktif saat kondisinya pas */
+function botUseActiveItems(u){
+  if(u.dead||u.stunT>0)return;
+  activeItemsOf(u).forEach(function(item){
+    if((u.activeCd[item.id]||0)>0)return;
+    var kind=item.active.kind;
+    var enemyNear=nearestEnemy(u,9,["hero"]);
+    if(kind==="heal"&&u.hp<u.maxHp*.45)useActiveItem(u,item);
+    else if(kind==="rage"&&enemyNear)useActiveItem(u,item);
+    else if(kind==="frost"&&nearestEnemy(u,6,["hero","minion"]))useActiveItem(u,item);
+    else if(kind==="dash"&&u.hp<u.maxHp*.3&&enemyNear){
+      var ep=unitPos(enemyNear),p=unitPos(u);
+      u.facing=Math.atan2(p.x-ep.x,p.z-ep.z); /* melesat menjauh */
+      useActiveItem(u,item);
+    }
+  });
 }
 function botBuyItems(){
   if(!match||match.over)return;
   var prefer={
-    Tank:["armor","regen","boots","blade","orb","vamp"],
-    Fighter:["blade","armor","vamp","boots","regen","orb"],
-    Assassin:["blade","vamp","boots","orb","armor","regen"],
-    Mage:["orb","regen","boots","blade","armor","vamp"],
-    Marksman:["blade","boots","vamp","orb","armor","regen"],
-    Support:["regen","orb","armor","boots","blade","vamp"]
+    Tank:["boots","armor","regen","gianthelm","steelshield","healstone","heartstone","thornmail","aegis","shadowcloak","ironboots"],
+    Fighter:["boots","blade","vamp","hammer","armor","rageblade","spear","dawnblade","reaper","heartstone","hunterboots"],
+    Assassin:["boots","fang","vamp","blade","windcloak","dawnblade","reaper","spear","shadowcloak","hunterboots"],
+    Mage:["boots","tome","orb","manaspring","moonstaff","frostamulet","hourglass","novacrystal","voidcore","arcaneboots"],
+    Marksman:["boots","blade","longbow","fang","vamp","swiftboots","dawnblade","spear","reaper","hunterboots"],
+    Support:["boots","regen","tome","manaspring","healstone","orb","moonstaff","armor","heartstone","arcaneboots","aegis"]
   };
   match.units.forEach(function(u){
     if(u.kind!=="hero"||u.isPlayer)return;
+    botUseActiveItems(u);
     u.itemTimer-=1;
     if(u.itemTimer>0)return;
-    u.itemTimer=14+Math.random()*12;
+    u.itemTimer=12+Math.random()*10;
     var order=prefer[u.hero.role]||prefer.Fighter;
     for(var i=0;i<order.length;i++){
       var item=itemById(order[i]);
-      if(!item||u.items.indexOf(item.id)>=0||u.botGold<item.price)continue;
+      if(!item||buyBlockReason(u,item))continue;
+      if(u.botGold<item.price){
+        /* sudah dekat harga item incaran: tabung dulu, jangan boros ke item murah */
+        if(u.botGold>=item.price*.55)break;
+        continue;
+      }
       u.botGold-=item.price;
       u.items.push(item.id);
-      applyItemEffect(u,item);
+      refreshDerived(u);
       var pos=unitPos(u);
       spawnRing(pos.x,pos.z,item.color,3.2,.55);
       spawnParticles(pos.x,1.4,pos.z,item.color,14,3.6,.65,.16,3);
@@ -7470,40 +8314,152 @@ function botBuyItems(){
     }
   });
 }
+/* tombol item aktif di HUD pertandingan */
+function renderActiveButtons(){
+  var box=$("active-cluster");
+  if(!box)return;
+  if(!match||!match.player){box.innerHTML="";return;}
+  var actives=activeItemsOf(match.player);
+  box.innerHTML=actives.map(function(item,i){
+    return '<button class="active-item-btn" data-active-item="'+item.id+'" title="'+
+      esc(item.name+" — "+item.active.text)+'" aria-label="Pakai '+esc(item.name)+'" '+
+      'style="background:radial-gradient(circle at 35% 28%,'+item.color+','+item.color+'66 72%)">'+
+      icon(item.icon,"#fff")+'<span class="ai-name">'+esc(item.name.split(" ").pop().toUpperCase())+
+      '</span><span class="ai-key">'+(i===0?"F":"G")+'</span><span class="cd-veil"></span></button>';
+  }).join("");
+  box.querySelectorAll("[data-active-item]").forEach(function(b){
+    b.addEventListener("pointerdown",function(e){
+      e.preventDefault();
+      if(match&&!match.paused&&!match.over)
+        useActiveItem(match.player,itemById(b.getAttribute("data-active-item")));
+    });
+  });
+}
+function updateActiveButtons(){
+  var box=$("active-cluster");
+  if(!box||!match||!match.player)return;
+  var actives=activeItemsOf(match.player);
+  if(box.children.length!==actives.length){renderActiveButtons();return;}
+  actives.forEach(function(item,i){
+    var btn=box.children[i];if(!btn)return;
+    var cd=match.player.activeCd[item.id]||0;
+    btn.classList.toggle("on-cd",cd>0);
+    btn.classList.toggle("ready",cd<=0&&!match.player.dead);
+    var veil=btn.querySelector(".cd-veil");
+    if(veil)veil.textContent=cd>0?Math.ceil(cd):"";
+  });
+}
 /* toko item dalam pertandingan */
+var shopFilter="all";
 $("btn-shop").addEventListener("click",function(){
   if(!match||match.over||currentScreen!=="screen-game")return;
   match.paused=true;savePlayResume();
   renderMatchShop();
   $("panel-overlay").classList.add("open");
 });
+function itemIconHTML(item,size){
+  return '<span class="item-ic" style="background:'+item.color+'33;color:'+item.color+'">'+
+    icon(item.icon)+"</span>";
+}
 function renderMatchShop(){
-  $("panel-title").innerHTML=ic("cart","#f5c542")+" Toko Item";
+  var u=match.player;
+  match.itemsOwned=u.items.slice();
+  $("panel-title").innerHTML=ic("cart","#f5c542")+" Toko Item ("+ITEMS.length+" item)";
   var h='<div class="shop-head"><span class="gold-chip">'+ic("coin")+" "+Math.floor(match.gold)+
-    ' gold</span><p>Item langsung aktif untuk pertandingan ini. Permainan dijeda saat toko dibuka.</p></div>';
+    ' gold</span><p>Item langsung aktif. Maks '+MAX_ITEMS+' slot, 1 pasang sepatu, '+
+    MAX_ACTIVE_ITEMS+' item aktif. Jual kembali dapat '+Math.round(SELL_RATE*100)+
+    '% harga. Permainan dijeda saat toko dibuka.</p></div>';
+  /* inventaris */
+  h+='<div class="inv-row" aria-label="Inventaris">';
+  for(var si=0;si<MAX_ITEMS;si++){
+    var ownedItem=u.items[si]?itemById(u.items[si]):null;
+    if(ownedItem){
+      h+='<div class="inv-slot full">'+itemIconHTML(ownedItem)+"<b>"+esc(ownedItem.name)+"</b>"+
+        '<button class="inv-sell" data-sell-item="'+ownedItem.id+'">Jual '+sellPrice(ownedItem)+"</button></div>";
+    }else{
+      h+='<div class="inv-slot"><span class="inv-empty">'+(si+1)+'</span><b>Slot kosong</b>'+
+        '<span class="inv-note">beli item di bawah</span></div>';
+    }
+  }
+  h+="</div>";
+  /* ringkasan bonus statistik dari item */
+  var agg=u.itemAggCache||itemAgg(u),chips=[];
+  STAT_LABELS.forEach(function(cfg){
+    if(agg[cfg[0]])chips.push(cfg[1](Math.round(agg[cfg[0]]*100)/100));
+  });
+  h+='<div class="stat-summary">'+(chips.length?
+    chips.map(function(c){return "<span>"+esc(c)+"</span>";}).join(""):
+    '<span class="none">Belum ada bonus item — beli item pertamamu!</span>')+"</div>";
+  /* filter kategori */
+  h+='<div class="shop-filters">'+ITEM_CATS.map(function(cat){
+    var n=cat.id==="all"?ITEMS.length:
+      ITEMS.filter(function(it){return it.cat===cat.id;}).length;
+    return '<button class="shop-filter'+(shopFilter===cat.id?" on":"")+
+      '" data-shop-filter="'+cat.id+'">'+ic(cat.icon)+" "+cat.name+" ("+n+")</button>";
+  }).join("")+"</div>";
+  /* daftar item */
   h+='<div class="shop-grid item-grid">';
-  ITEMS.forEach(function(item){
-    var owned=match.itemsOwned.indexOf(item.id)>=0;
-    h+='<div class="shop-card'+(owned?" active":"")+'"><span class="item-ic" style="background:'+item.color+'33;color:'+item.color+'">'+
-      icon(item.icon)+"</span><b>"+esc(item.name)+"</b><p>"+esc(item.desc)+"</p>"+
-      (owned?'<span class="owned-tag">'+ic("check")+" Dimiliki</span>":
-       '<button class="small-btn" data-buy-item="'+item.id+'" '+(match.gold<item.price?"disabled":"")+">"+ic("coin")+" Beli "+item.price+"</button>")+"</div>";
+  ITEMS.filter(function(item){return shopFilter==="all"||item.cat===shopFilter;})
+  .forEach(function(item){
+    var owned=u.items.indexOf(item.id)>=0;
+    var reason=buyBlockReason(u,item);
+    var afford=match.gold>=item.price;
+    h+='<div class="shop-card'+(owned?" active":"")+'">'+itemIconHTML(item)+
+      "<b>"+esc(item.name)+"</b>"+
+      '<span class="item-cat'+(item.active?" act":"")+'">'+
+        (item.active?"Item Aktif":itemCatName(item.cat))+"</span>"+
+      '<ul class="item-stats">'+itemStatLines(item).map(function(line){
+        var isAct=line.indexOf("AKTIF:")===0;
+        return '<li'+(isAct?' class="act-line"':"")+">"+esc(line)+"</li>";
+      }).join("")+"</ul>"+
+      (owned?
+        '<button class="sell-btn" data-sell-item="'+item.id+'">'+ic("coin")+
+          " Jual kembali "+sellPrice(item)+"</button>"+
+        '<span class="buy-note">Dimiliki · slot '+(u.items.indexOf(item.id)+1)+"</span>":
+        '<button class="small-btn" data-buy-item="'+item.id+'" '+
+          (reason||!afford?"disabled":"")+">"+ic("coin")+" Beli "+item.price+"</button>"+
+        '<span class="buy-note">'+esc(reason||(!afford?"Gold belum cukup":""))+"</span>")+
+      "</div>";
   });
   h+="</div>";
   h+='<button class="btn-gold" id="shop-close">TUTUP &amp; LANJUT MAIN</button>';
   $("panel-body").innerHTML=h;
+  $("panel-body").querySelectorAll("[data-shop-filter]").forEach(function(b){
+    b.addEventListener("click",function(){
+      shopFilter=b.getAttribute("data-shop-filter");
+      renderMatchShop();
+    });
+  });
   $("panel-body").querySelectorAll("[data-buy-item]").forEach(function(b){
     b.addEventListener("click",function(){
-      var item=ITEMS.filter(function(x){return x.id===b.getAttribute("data-buy-item");})[0];
-      if(!item||match.gold<item.price||match.itemsOwned.indexOf(item.id)>=0)return;
-      match.gold-=item.price;match.itemsOwned.push(item.id);
-      var u=match.player;
-      if(u.items.indexOf(item.id)<0)u.items.push(item.id);
-      applyItemEffect(u,item);
+      var item=itemById(b.getAttribute("data-buy-item"));
+      if(!item||match.gold<item.price||buyBlockReason(u,item))return;
+      match.gold-=item.price;
+      u.items.push(item.id);
+      match.itemsOwned=u.items.slice();
+      refreshDerived(u);
       toast(item.name+" dibeli! "+item.desc);
       sfx(990,.15,"triangle",.07,1480);
       spawnRing(unitPos(u).x,unitPos(u).z,item.color,3.6,.6);
       spawnParticles(unitPos(u).x,1.5,unitPos(u).z,item.color,22,4,.75,.17,3);
+      renderActiveButtons();
+      savePlayResume();
+      renderMatchShop();
+    });
+  });
+  $("panel-body").querySelectorAll("[data-sell-item]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var item=itemById(b.getAttribute("data-sell-item"));
+      var idx=item?u.items.indexOf(item.id):-1;
+      if(!item||idx<0)return;
+      u.items.splice(idx,1);
+      delete u.activeCd[item.id];
+      match.gold+=sellPrice(item);
+      match.itemsOwned=u.items.slice();
+      refreshDerived(u);
+      toast(item.name+" dijual, +"+sellPrice(item)+" gold.");
+      sfx(740,.14,"triangle",.06,520);
+      renderActiveButtons();
       savePlayResume();
       renderMatchShop();
     });
