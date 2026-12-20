@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Catur — Kevin Games (Chesster)</title>
-  <meta name="description" content="Platform catur online interaktif Chesster. Mulai dari 1000 ELO, bertanding melawan bot AI berkedok lawan online, dan berlatih bersama para Grandmaster legendaris dunia.">
+  <meta name="description" content="Platform catur online interaktif Chesster. Mulai dari 1000 ELO, main berdua online antar perangkat (cari lawan otomatis atau kode room), lawan bot AI, dan berlatih bersama para Grandmaster legendaris dunia.">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♟️</text></svg>">
 </head>
@@ -91,6 +91,13 @@
               <div class="action-card-icon">👑</div>
               <div class="action-card-title">Tantang Grandmaster (GM)</div>
               <div class="action-card-desc">Uji nyalimu melawan bot AI tingkat dewa ber-rating 2600+ ELO.</div>
+            </div>
+
+            <!-- Multiplayer Online (berdua antar perangkat) -->
+            <div class="action-card multiplayer" id="btn-multiplayer">
+              <div class="action-card-icon">🌐</div>
+              <div class="action-card-title">Main Berdua Online</div>
+              <div class="action-card-desc">Lawan pemain sungguhan di perangkat lain: tekan Cari Lawan untuk ketemu otomatis tanpa kode, atau buat/gabung room pakai kode.</div>
             </div>
 
             <!-- Coach Training Mode -->
@@ -216,6 +223,13 @@
           </div>
         </div>
 
+        <!-- Status Multiplayer Online -->
+        <div class="mp-arena-status" id="mp-arena-status" style="display: none;">
+          <span class="mp-live-dot"></span>
+          <span id="mp-arena-status-text">Online</span>
+        </div>
+        <button class="btn-primary" id="arena-btn-rematch" style="width: 100%; display: none;">🔄 Rematch (Warna Ditukar)</button>
+
         <!-- In-game Controls -->
         <div class="arena-controls">
           <button class="btn-danger" id="arena-btn-resign">🏳️ Menyerah</button>
@@ -288,6 +302,54 @@
       <div class="radar-spinner"></div>
       <h3 class="matchmaking-title" id="matchmaking-status-text">Mencari Lawan Online...</h3>
       <p class="matchmaking-subtitle" id="matchmaking-details-text">Menghubungkan ke server...</p>
+    </div>
+  </div>
+
+  <!-- Multiplayer Online Modal (Cari Lawan otomatis / kode room) -->
+  <div class="modal-overlay" id="multiplayer-modal">
+    <div class="modal-content" style="max-width: 480px;">
+      <div class="modal-header">
+        <h2 class="modal-title">🌐 Main Berdua Online</h2>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1.25rem; line-height: 1.5;">
+        Lawan pemain sungguhan di HP/komputer lain. Mode lawan bot tetap ada kok, tidak dihapus.
+      </p>
+
+      <div class="form-group">
+        <label class="form-label" for="mp-color-pref">Pilihan warna bidakmu</label>
+        <select id="mp-color-pref" class="form-input">
+          <option value="w" selected>Putih (jalan duluan)</option>
+          <option value="b">Hitam</option>
+          <option value="random">Acak</option>
+        </select>
+      </div>
+
+      <button class="btn-primary" id="mp-btn-search" style="width: 100%;">⚡ Cari Lawan (Otomatis, Tanpa Kode)</button>
+      <p style="color: var(--text-muted); font-size: 0.82rem; margin-top: 0.5rem; line-height: 1.45;">
+        Pemain lain yang sama-sama menekan Cari Lawan akan otomatis dipertemukan denganmu.
+      </p>
+
+      <div class="mp-divider"><span>atau main sama teman pakai kode room</span></div>
+
+      <button class="btn-secondary" id="mp-btn-create" style="width: 100%;">🏠 Buat Room Baru</button>
+      <div id="mp-room-box" style="display: none; text-align: center; margin-top: 1rem;">
+        <div style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Kode Room Kamu</div>
+        <div class="mp-room-code" id="mp-room-code">------</div>
+        <div style="display: flex; gap: 0.6rem;">
+          <button class="btn-secondary" id="mp-btn-copy-code" style="flex: 1;">📋 Salin Kode</button>
+          <button class="btn-secondary" id="mp-btn-copy-link" style="flex: 1;">🔗 Salin Tautan</button>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 0.6rem; margin-top: 1rem;">
+        <input type="text" id="mp-join-input" class="form-input" placeholder="Kode room teman (cth: K7QX2M)" maxlength="12" autocomplete="off" style="flex: 1; text-transform: uppercase;">
+        <button class="btn-primary" id="mp-btn-join" style="white-space: nowrap;">Gabung Room</button>
+      </div>
+
+      <div class="mp-status" id="mp-status" role="status" aria-live="polite"></div>
+
+      <button class="btn-danger" id="mp-btn-cancel" style="width: 100%; display: none; margin-top: 0.75rem;">✖ Batalkan Pencarian / Room</button>
+      <button class="btn-secondary" id="mp-btn-close" style="width: 100%; margin-top: 0.75rem;">Tutup</button>
     </div>
   </div>
 
@@ -401,5 +463,7 @@
   <script src="js/ai-engine.js"></script>
   <script src="js/coaches-data.js"></script>
   <script src="js/app.js"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="js/multiplayer.js"></script>
 </body>
 </html>

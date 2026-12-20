@@ -80,3 +80,12 @@ Buka file [chesster/index.html](file:///Users/sinteniki/Projects/sinteniAI/chess
 python3 -m http.server 8000
 # Akses: http://localhost:8000/chesster/
 ```
+
+---
+
+### 5. 🌐 Multiplayer Online Berdua (Antar Perangkat)
+Dari kartu **Main Berdua Online** di beranda ada dua cara main lawan pemain sungguhan (mode lawan bot tetap ada):
+- **Cari Lawan (otomatis, tanpa kode)**: pemain yang sama-sama menekan Cari Lawan dipertemukan otomatis lewat antrean slot PeerJS; bisa dibatalkan kapan saja.
+- **Kode room**: satu pemain tekan **Buat Room**, dapat kode 6 huruf untuk disalin/dikirim (atau salin tautan `?room=KODE`); pemain lain masukkan kode lalu tekan **Gabung Room**.
+
+Warna bidak bisa dipilih (Putih/Hitam/Acak, dinegosiasikan antar pemain), papan tampil dari sisi warnamu, langkah tersinkron real-time dan hanya bisa melangkah saat giliran sendiri. Ada status koneksi/giliran, tawaran remis, menyerah, dan rematch dengan warna ditukar. Koneksi memakai PeerJS (WebRTC) dari CDN, jadi butuh internet; hasil pertandingan online ikut mengubah ELO dan riwayat seperti mode bot.

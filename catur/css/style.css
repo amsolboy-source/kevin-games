@@ -1410,3 +1410,88 @@ button {
   25% { transform: translateX(-4px); }
   75% { transform: translateX(4px); }
 }
+
+/* Multiplayer Online (Cari Lawan / kode room) */
+.action-card.multiplayer {
+  background: linear-gradient(135deg, #0c4a6e, #075985);
+  border-color: #38bdf8;
+}
+.action-card.multiplayer:hover {
+  box-shadow: 0 12px 28px rgba(56, 189, 248, 0.35);
+}
+.action-card.multiplayer .action-card-desc { color: #e0f2fe; }
+
+.mp-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-align: center;
+}
+.mp-divider::before, .mp-divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--border-color);
+}
+
+.mp-room-code {
+  font-size: 2.4rem;
+  font-weight: 900;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;
+  color: var(--accent-gold);
+  margin: 0.35rem 0 0.9rem;
+  word-break: break-all;
+}
+
+.mp-status {
+  margin-top: 1rem;
+  min-height: 1.4em;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #bae6fd;
+  text-align: center;
+}
+
+#multiplayer-modal .btn-primary:disabled,
+#multiplayer-modal .btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mp-arena-status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #e0f2fe;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.mp-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.9);
+  flex-shrink: 0;
+  animation: mpPulse 1.6s ease-in-out infinite;
+}
+@keyframes mpPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@media (max-width: 560px) {
+  .mp-room-code { font-size: 1.9rem; letter-spacing: 0.22em; text-indent: 0.22em; }
+  #multiplayer-modal .modal-content { padding: 1.25rem; }
+}

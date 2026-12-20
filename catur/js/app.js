@@ -18,6 +18,8 @@ class ChessterApp {
     this.clocks = { player: 300, opponent: 300 }; // 5-minute blitz
     this.clockInterval = null;
     this.lastMoveQuality = null;
+    this.isMultiplayer = false; // true hanya saat main berdua online (bukan lawan bot)
+    this.matchOver = false;
 
     // Training mode state
     this.trainingGame = null;
@@ -91,6 +93,12 @@ class ChessterApp {
 
   // --- NAVIGATION & VIEWS ---
   switchView(viewName) {
+    // Sedang bertanding online: jangan tinggalkan arena tanpa menyerah/keluar resmi.
+    if (viewName === 'home' && this.isMultiplayer && !this.matchOver
+        && document.getElementById('arena-view')?.classList.contains('active')) {
+      this.showNavigationBlockedToast('Pertandingan online sedang berjalan! Gunakan tombol Menyerah atau Kembali ke Beranda di arena.');
+      return;
+    }
     document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
     const target = document.getElementById(`${viewName}-view`);
     if (target) {
@@ -238,6 +246,13 @@ class ChessterApp {
   }
 
   startMatchGame() {
+    this.isMultiplayer = false;
+    const mpBox = document.getElementById('mp-arena-status');
+    if (mpBox) mpBox.style.display = 'none';
+    const rematchBtn = document.getElementById('arena-btn-rematch');
+    if (rematchBtn) rematchBtn.style.display = 'none';
+    this.playerColor = 'w';
+    this.matchOver = false;
     this.game = new ChessterGame();
     this.selectedSquare = null;
     this.legalMovesForSelected = [];
@@ -255,6 +270,60 @@ class ChessterApp {
     // Coach welcoming speech for the match
     const coach = getCoachById(this.user.coachId);
     this.updateCoachSpeech(coach.reactions.gameStart);
+  }
+
+  // --- MULTIPLAYER ONLINE (berdua antar perangkat, lihat js/multiplayer.js) ---
+  opponentColor() {
+    return this.playerColor === 'w' ? 'b' : 'w';
+  }
+
+  startMultiplayerGame({ color, opponent }) {
+    this.isMultiplayer = true;
+    this.playerColor = color;
+    this.currentOpponent = opponent;
+    this.matchOver = false;
+    this.game = new ChessterGame();
+    this.selectedSquare = null;
+    this.legalMovesForSelected = [];
+    this.pendingPromotion = null;
+    this.lastMoveQuality = null;
+    this.botThinking = false;
+    this.clocks = { player: 300, opponent: 300 };
+
+    this.switchView('arena');
+    this.renderArenaInfo();
+    this.renderBoard();
+    this.renderMovesList();
+    this.updateClockDisplays();
+    this.startClock();
+    this.updateCoachSpeech(`Pertandingan online melawan ${opponent.name}! Kamu main ${color === 'w' ? 'Putih' : 'Hitam'}. ${color === 'w' ? 'Kamu jalan duluan.' : 'Lawan jalan duluan, tunggu langkahnya.'}`);
+  }
+
+  // Langkah lawan online yang masuk lewat PeerJS (format UCI, cth "e2e4", "e7e8q").
+  applyRemoteMove(uci, clocks) {
+    if (!this.isMultiplayer || !this.game || this.matchOver) return;
+    if (this.game.turn === this.playerColor) return; // bukan giliran lawan, abaikan
+    const res = this.game.makeMove(uci);
+    if (!res) return; // langkah tidak legal, abaikan
+    this.selectedSquare = null;
+    this.legalMovesForSelected = [];
+    this.lastMoveQuality = null;
+    if (clocks && typeof clocks.player === 'number') {
+      this.clocks.opponent = Math.max(0, Math.min(300, clocks.player));
+    }
+    if (res.captured) window.chessterAudio.playCapture();
+    else window.chessterAudio.playMove();
+    if (this.game.isCheck()) {
+      window.chessterAudio.playCheck();
+      const coach = getCoachById(this.user.coachId);
+      this.updateCoachSpeech(coach.reactions.opponentCheck, 'normal');
+    }
+    this.renderBoard();
+    this.renderMovesList();
+    this.updateClockDisplays();
+    const status = this.game.isGameOver();
+    if (status.over) this.handleGameOver(status);
+    if (window.chessterMultiplayer) window.chessterMultiplayer.refreshArenaStatus();
   }
 
   renderArenaInfo() {
@@ -323,8 +392,10 @@ class ChessterApp {
     const castleKingside = isKingSelected ? this.legalMovesForSelected.find(m => m.isCastlingKingside) : null;
     const castleQueenside = isKingSelected ? this.legalMovesForSelected.find(m => m.isCastlingQueenside) : null;
 
-    for (let r = 0; r < 8; r++) {
-      for (let c = 0; c < 8; c++) {
+    const rowsOrder = this.playerColor === 'b' ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
+    const colsOrder = this.playerColor === 'b' ? [7, 6, 5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5, 6, 7];
+    for (const r of rowsOrder) {
+      for (const c of colsOrder) {
         const sq = document.createElement('div');
         const isDark = (r + c) % 2 === 1;
         sq.className = `square ${isDark ? 'dark' : 'light'}`;
@@ -351,13 +422,13 @@ class ChessterApp {
         }
 
         // Coordinates annotations on edge squares
-        if (c === 7) {
+        if (c === colsOrder[7]) {
           const rankLabel = document.createElement('span');
           rankLabel.className = 'square-coord coord-rank';
           rankLabel.textContent = 8 - r;
           sq.appendChild(rankLabel);
         }
-        if (r === 7) {
+        if (r === rowsOrder[7]) {
           const fileLabel = document.createElement('span');
           fileLabel.className = 'square-coord coord-file';
           fileLabel.textContent = String.fromCharCode('a'.charCodeAt(0) + c);
@@ -412,10 +483,11 @@ class ChessterApp {
         boardEl.appendChild(sq);
       }
     }
+    if (this.isMultiplayer && window.chessterMultiplayer) window.chessterMultiplayer.refreshArenaStatus();
   }
 
   handleSquareClick(r, c) {
-    if (this.botThinking) return;
+    if (this.botThinking || this.matchOver || !this.game) return;
     if (this.game.turn !== this.playerColor) return;
 
     const clickedPiece = this.game.board[r][c];
@@ -584,6 +656,14 @@ class ChessterApp {
     this.renderBoard();
     this.renderMovesList();
 
+    // Multiplayer online: kirim langkah ke lawan, bot tidak ikut main.
+    if (this.isMultiplayer && window.chessterMultiplayer) {
+      const uci = this.game.coordsToSquare(move.from.r, move.from.c)
+        + this.game.coordsToSquare(move.to.r, move.to.c)
+        + (move.promotion || '');
+      window.chessterMultiplayer.onLocalMove(uci, { player: this.clocks.player });
+    }
+
     // Check game over
     const status = this.game.isGameOver();
     if (status.over) {
@@ -591,8 +671,8 @@ class ChessterApp {
       return;
     }
 
-    // Trigger Bot turn
-    this.triggerBotTurn();
+    // Trigger Bot turn (hanya mode lawan bot)
+    if (!this.isMultiplayer) this.triggerBotTurn();
   }
 
   triggerBotTurn() {
@@ -695,17 +775,19 @@ class ChessterApp {
     this.stopClock();
     this.clockInterval = setInterval(() => {
       if (!this.game) return;
+      if (this.matchOver) return;
       if (this.game.turn === this.playerColor) {
         this.clocks.player--;
         if (this.clocks.player <= 0) {
           this.clocks.player = 0;
-          this.handleGameOver({ over: true, winner: 'b', reason: 'Waktu Habis (Flagged)' });
+          if (this.isMultiplayer && window.chessterMultiplayer) window.chessterMultiplayer.notifyTimeout(this.playerColor);
+          this.handleGameOver({ over: true, winner: this.opponentColor(), reason: 'Waktu Habis (Flagged)' });
         }
       } else {
         this.clocks.opponent--;
         if (this.clocks.opponent <= 0) {
           this.clocks.opponent = 0;
-          this.handleGameOver({ over: true, winner: 'w', reason: 'Waktu Habis (Lawan Flagged)' });
+          this.handleGameOver({ over: true, winner: this.playerColor, reason: 'Waktu Habis (Lawan Flagged)' });
         }
       }
       this.updateClockDisplays();
@@ -741,6 +823,8 @@ class ChessterApp {
 
   // --- GAME OVER & ELO PROGRESSION ---
   handleGameOver(status) {
+    if (this.matchOver) return;
+    this.matchOver = true;
     this.stopClock();
     const oldElo = this.user.elo;
     let result = 'draw';
@@ -830,6 +914,8 @@ class ChessterApp {
     }
 
     reasonEl.textContent = reason === 'checkmate' ? 'Skakmat di atas papan catur' : (reason || 'Pertandingan selesai');
+    const playAgainBtn = document.getElementById('gameover-btn-playagain');
+    if (playAgainBtn) playAgainBtn.textContent = this.isMultiplayer ? '🔄 Minta Rematch' : '⚡ Main Lagi';
     oldEloEl.textContent = `${oldElo} ELO`;
     newEloEl.textContent = `${newElo} ELO`;
 
@@ -837,14 +923,19 @@ class ChessterApp {
   }
 
   resignGame() {
-    if (!this.game) return;
+    if (!this.game || this.matchOver) return;
     const confirmResign = confirm("Apakah kamu yakin ingin menyerah pada pertandingan ini?");
     if (confirmResign) {
-      this.handleGameOver({ over: true, winner: 'b', reason: 'Pemain Menyerah (Resignation)' });
+      if (this.isMultiplayer && window.chessterMultiplayer) window.chessterMultiplayer.notifyResign();
+      this.handleGameOver({ over: true, winner: this.opponentColor(), reason: 'Pemain Menyerah (Resignation)' });
     }
   }
 
   offerDraw() {
+    if (this.isMultiplayer) {
+      if (!this.matchOver && window.chessterMultiplayer) window.chessterMultiplayer.notifyDrawOffer();
+      return;
+    }
     // Simulated opponent draw response based on balance
     const roll = Math.random();
     if (roll < 0.35) {
@@ -1357,21 +1448,36 @@ class ChessterApp {
     document.getElementById('arena-btn-resign').addEventListener('click', () => this.resignGame());
     document.getElementById('arena-btn-draw').addEventListener('click', () => this.offerDraw());
     document.getElementById('arena-btn-home').addEventListener('click', () => {
-      if (this.game && !this.game.isGameOver().over) {
+      if (this.game && !this.matchOver && !this.game.isGameOver().over) {
         const exit = confirm("Keluar dari pertandingan akan dianggap menyerah. Lanjutkan?");
         if (!exit) return;
-        this.handleGameOver({ over: true, winner: 'b', reason: 'Pemain Meninggalkan Laga' });
+        if (this.isMultiplayer && window.chessterMultiplayer) window.chessterMultiplayer.notifyResign();
+        this.handleGameOver({ over: true, winner: this.opponentColor(), reason: 'Pemain Meninggalkan Laga' });
+        document.getElementById('gameover-modal').classList.remove('active');
+      } else if (this.isMultiplayer && window.chessterMultiplayer) {
+        window.chessterMultiplayer.notifyLeave();
       }
+      if (this.isMultiplayer && window.chessterMultiplayer) window.chessterMultiplayer.teardown();
+      this.isMultiplayer = false;
       this.switchView('home');
     });
 
     // Game over modal buttons
     document.getElementById('gameover-btn-playagain').addEventListener('click', () => {
       document.getElementById('gameover-modal').classList.remove('active');
-      this.startMatchmaking(false);
+      if (this.isMultiplayer && window.chessterMultiplayer) {
+        window.chessterMultiplayer.requestRematch();
+      } else {
+        this.startMatchmaking(false);
+      }
     });
     document.getElementById('gameover-btn-home').addEventListener('click', () => {
       document.getElementById('gameover-modal').classList.remove('active');
+      if (this.isMultiplayer && window.chessterMultiplayer) {
+        window.chessterMultiplayer.notifyLeave();
+        window.chessterMultiplayer.teardown();
+        this.isMultiplayer = false;
+      }
       this.switchView('home');
     });
 
@@ -1401,7 +1507,7 @@ class ChessterApp {
     }
     const arenaView = document.getElementById('arena-view');
     const isArenaActive = arenaView && arenaView.classList.contains('active');
-    if (isArenaActive && this.game && !this.game.isGameOver().over) {
+    if (isArenaActive && this.game && !this.matchOver && !this.game.isGameOver().over) {
       return true;
     }
     const trainingView = document.getElementById('training-view');
@@ -1501,7 +1607,8 @@ class ChessterApp {
           e.preventDefault();
           const yakin = confirm("⚠️ Pertandingan catur sedang berjalan! Jika keluar sekarang, kamu akan dianggap menyerah dan rating ELO akan berkurang. Yakin ingin kembali ke Kevin Games?");
           if (yakin) {
-            this.handleGameOver({ over: true, winner: 'b', reason: 'Pemain Meninggalkan Laga' });
+            if (this.isMultiplayer && window.chessterMultiplayer) window.chessterMultiplayer.notifyResign();
+            this.handleGameOver({ over: true, winner: this.opponentColor(), reason: 'Pemain Meninggalkan Laga' });
             window.location.href = '../index.html';
           }
         }
