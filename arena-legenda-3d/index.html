@@ -4658,25 +4658,34 @@ function buildMap(scene){
     cluster.position.set(cfg[0],0,cfg[1]);scene.add(cluster);
   });
 
-  /* gerbang megah di depan tiap markas */
+  /* gerbang megah melintang lane tengah di depan tiap markas:
+     plinth menapak tanah, pilar tegak, kapital, balok bertumpu di atas,
+     orb + kristal duduk di puncak balok (tidak ada yang terbalik/melayang) */
   [[BASE_BLUE,"#38bdf8",1],[BASE_RED,"#fb4d6d",-1]].forEach(function(cfg){
     var base=cfg[0],dir=cfg[2];
     var gate=new THREE.Group();
     var stoneM=mat("#7d8ea8",{tex:"stone",accent:cfg[1],seed:"gerbang",ry:3,rough:.8});
-    [-4.6,4.6].forEach(function(off){
-      var pillar=new THREE.Mesh(new THREE.CylinderGeometry(.85,1.1,7.4,9),stoneM);
-      pillar.position.set(off,3.7,0);pillar.castShadow=true;gate.add(pillar);
-      var orb=new THREE.Mesh(new THREE.OctahedronGeometry(.62),
+    [-7.5,7.5].forEach(function(off){
+      var plinth=new THREE.Mesh(new THREE.BoxGeometry(2.7,.7,2.7),stoneM);
+      plinth.position.set(off,.35,0);plinth.castShadow=true;plinth.receiveShadow=true;gate.add(plinth);
+      var step=new THREE.Mesh(new THREE.BoxGeometry(2.1,.55,2.1),stoneM);
+      step.position.set(off,.95,0);step.castShadow=true;gate.add(step);
+      var pillar=new THREE.Mesh(new THREE.CylinderGeometry(.8,1.05,6.4,9),stoneM);
+      pillar.position.set(off,4.4,0);pillar.castShadow=true;gate.add(pillar);
+      var capital=new THREE.Mesh(new THREE.BoxGeometry(2.2,.6,2.2),stoneM);
+      capital.position.set(off,7.9,0);capital.castShadow=true;gate.add(capital);
+      var orb=new THREE.Mesh(new THREE.OctahedronGeometry(.6),
         mat(cfg[1],{tex:"crystal",accent:"#ffffff",seed:"gerbang-orb",emissive:cfg[1],ei:1}));
-      orb.position.set(off,7.9,0);gate.add(orb);
+      orb.position.set(off,9.55,0);gate.add(orb);
     });
-    var beam=new THREE.Mesh(new THREE.BoxGeometry(11.4,.9,1.3),stoneM);
-    beam.position.y=7.15;beam.castShadow=true;gate.add(beam);
+    var beam=new THREE.Mesh(new THREE.BoxGeometry(17.6,.9,1.5),stoneM);
+    beam.position.y=8.65;beam.castShadow=true;gate.add(beam);
     var crest=new THREE.Mesh(new THREE.OctahedronGeometry(.95),
       mat("#f5c542",{tex:"crystal",accent:"#ffffff",seed:"gerbang-crest",emissive:"#b97e10",ei:.8}));
-    crest.position.y=8.35;gate.add(crest);
+    crest.position.y=10;gate.add(crest);
     gate.position.set(base.x+dir*13.5,0,base.z-dir*13.5);
-    gate.rotation.y=Math.atan2(dir,-dir)+Math.PI/2;
+    /* sumbu balok tegak lurus arah lane tengah, jadi hero lewat di bawah lengkungan */
+    gate.rotation.y=Math.atan2(-dir,dir);
     scene.add(gate);
   });
   /* bendera tim di sepanjang lane tengah */
