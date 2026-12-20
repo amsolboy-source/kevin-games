@@ -1,0 +1,25 @@
+{
+  "name": "Kevin Games",
+  "short_name": "Kevin Games",
+  "description": "Kumpulan game buatan Kevin. Main langsung di browser.",
+  "lang": "id",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#0e1122",
+  "theme_color": "#0e1122",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
