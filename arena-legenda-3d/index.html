@@ -270,8 +270,15 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
   <div class="lobby-main">
     <nav class="lobby-menu" id="lobby-menu"></nav>
     <div class="lobby-center">
+      <div class="lobby-crest"><span class="inline-ic" data-icon="swords"></span></div>
       <h1 class="lobby-title">ARENA<br>LEGENDA 3D</h1>
       <div class="lobby-tag">Pilih Hero · Hancurkan Cannon · Taklukkan Kristal</div>
+      <div class="lobby-chips">
+        <span class="lobby-chip"><span class="inline-ic" data-icon="hero"></span> <b>20</b> Heroes</span>
+        <span class="lobby-chip"><span class="inline-ic" data-icon="lock"></span> Fase <b>Ban</b> Hero</span>
+        <span class="lobby-chip"><span class="inline-ic" data-icon="crown"></span> Boss <b>River King</b></span>
+        <span class="lobby-chip"><span class="inline-ic" data-icon="trophy"></span> Papan <b>MVP</b></span>
+      </div>
       <div class="rank-panel">
         <span class="ric" id="rank-icon"></span>
         <span>
@@ -820,6 +827,377 @@ a.kg-return{text-decoration:none;cursor:pointer}
 @media (prefers-reduced-motion:reduce){
   .play-btn,.draft-timer.urgent,.skill-btn.ready-pulse,.mvp-spotlight .mvp-crown{animation:none}
 }
+
+/* ---------- lobby diperbagus ---------- */
+.arena-bg::after{animation:starTwinkle 3.6s ease-in-out infinite alternate}
+@keyframes starTwinkle{from{opacity:.32}to{opacity:.62}}
+.lobby-center{position:relative}
+.lobby-center::before{content:"";position:absolute;left:50%;top:44%;width:min(72vmin,560px);height:min(72vmin,560px);
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  border:1.5px solid rgba(245,197,66,.20);
+  box-shadow:0 0 0 34px rgba(56,189,248,.045),0 0 0 36px rgba(125,184,255,.10),0 0 90px rgba(56,130,246,.22) inset;
+  animation:lobbyRing 7s ease-in-out infinite alternate}
+@keyframes lobbyRing{from{transform:translate(-50%,-50%) scale(.985)}to{transform:translate(-50%,-50%) scale(1.015)}}
+.lobby-crest{position:relative;z-index:2;width:74px;height:74px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  color:#3a2602;background:radial-gradient(circle at 35% 28%,#fff6d8,#f5c542 58%,#b97e10);
+  border:2.5px solid rgba(255,233,168,.85);box-shadow:0 12px 34px rgba(245,197,66,.45),inset 0 -8px 16px rgba(146,96,10,.45);
+  animation:crestFloat 3.2s ease-in-out infinite}
+.lobby-crest .inline-ic svg{width:40px;height:40px}
+@keyframes crestFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.lobby-title{position:relative;z-index:2;margin-top:10px;
+  background:linear-gradient(180deg,#fffbe8 8%,#ffe9a8 38%,#f5c542 62%,#c98a12 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 5px 22px rgba(245,197,66,.32))}
+.lobby-tag{position:relative;z-index:2}
+.lobby-chips{position:relative;z-index:2;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px;max-width:560px}
+.lobby-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;font-weight:800;font-size:13.5px;
+  color:#dbe7ff;background:rgba(13,25,56,.72);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.lobby-chip .inline-ic svg{width:16px;height:16px}
+.lobby-chip b{color:var(--gold2)}
+.rank-panel{position:relative;z-index:2;background:linear-gradient(180deg,rgba(20,38,80,.94),rgba(13,25,56,.88));
+  border:1.5px solid rgba(245,197,66,.45);box-shadow:0 14px 36px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.14)}
+.play-row{position:relative;z-index:2}
+.play-btn{position:relative;overflow:hidden}
+.play-btn::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  animation:playShine 2.6s ease-in-out infinite}
+@keyframes playShine{0%{left:-60%}55%,100%{left:120%}}
+.mode-btn{background:linear-gradient(180deg,#24479b,#142c66);box-shadow:0 10px 28px rgba(56,189,248,.32),inset 0 1px 0 rgba(255,255,255,.2)}
+.menu-btn{transition:transform .14s,border-color .14s,background .14s}
+.menu-btn:hover{border-color:rgba(245,197,66,.65);background:linear-gradient(180deg,rgba(32,56,110,.95),rgba(16,32,72,.92))}
+.side-card{background:linear-gradient(180deg,rgba(20,38,80,.9),rgba(11,22,50,.88));
+  box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.profile-chip,.cur-chip{box-shadow:0 8px 22px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.1)}
+.play-flow-hint{position:relative;z-index:2}
+@media (max-width:640px){
+  .lobby-crest{width:56px;height:56px}.lobby-crest .inline-ic svg{width:31px;height:31px}
+  .lobby-chips{gap:6px;margin-top:10px}.lobby-chip{font-size:12px;padding:5px 10px}
+  .lobby-center::before{width:min(88vmin,420px);height:min(88vmin,420px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .arena-bg::after,.lobby-center::before,.lobby-crest,.play-btn::after{animation:none}
+}
+/* ---------- settings lengkap ---------- */
+.set-head{display:flex;align-items:center;gap:8px;margin:16px 2px 9px;font-family:"Chakra Petch",sans-serif;
+  font-size:16px;font-weight:800;letter-spacing:1.2px;color:var(--gold2);text-transform:uppercase}
+.set-head:first-child{margin-top:2px}
+.set-head .inline-ic svg{width:19px;height:19px}
+.set-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);margin-bottom:9px;font-weight:700;font-size:16px}
+.set-row .grow{flex:1;min-width:0}
+.set-row p{margin:1px 0 0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.25}
+.set-row .switch{margin-left:auto}
+.seg{display:flex;gap:6px;flex:none}
+.seg button{padding:8px 13px;border-radius:10px;font-weight:800;font-size:14.5px;color:var(--muted);
+  background:rgba(255,255,255,.06);border:1.5px solid var(--line);min-height:38px}
+.seg button.sel{color:#3a2602;background:linear-gradient(180deg,#ffe9a8,#f5c542);border-color:var(--gold)}
+.set-range{display:flex;align-items:center;gap:10px;flex:none;width:min(230px,52%)}
+.set-range input[type=range]{flex:1;accent-color:var(--gold);height:30px;min-width:80px}
+.set-range b{font-family:"Chakra Petch",sans-serif;min-width:52px;text-align:right;color:var(--gold2);font-size:15px}
+@media (max-width:560px){
+  .set-row{flex-wrap:wrap}
+  .seg{margin-left:auto}
+  .set-range{width:100%}
+}
+/* ---------- opsi tampilan dari settings ---------- */
+body.btn-big .skill-cluster{transform:scale(1.16);transform-origin:bottom right}
+body.btn-big #joystick{transform:scale(1.14);transform-origin:bottom left}
+body.btn-small .skill-cluster{transform:scale(.86);transform-origin:bottom right}
+body.btn-small #joystick{transform:scale(.87);transform-origin:bottom left}
+body.mm-right #minimap{left:auto;right:calc(10px + env(safe-area-inset-right,0px))}
+body.mm-right .hud-right{top:calc(152px + env(safe-area-inset-top,0px))}
+body.mm-right .controls-help{top:calc(212px + env(safe-area-inset-top,0px))}
+@media (max-width:640px){
+  body.mm-right .hud-right{top:calc(122px + env(safe-area-inset-top,0px))}
+  body.mm-right .controls-help{top:calc(178px + env(safe-area-inset-top,0px))}
+}
+
+/* ---------- responsif HP sungguhan: portrait & landscape, safe-area ---------- */
+.sheet{max-height:calc(100dvh - 24px - var(--bottom-pad))}
+.mm-card{max-height:calc(100dvh - 70px - var(--bottom-pad))}
+@media (max-width:640px){
+  /* lobby portrait */
+  #screen-lobby{padding:calc(8px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px))
+    calc(10px + var(--bottom-pad)) calc(10px + env(safe-area-inset-left,0px))}
+  .kg-btn{font-size:13.5px;padding:7px 12px;max-width:64vw;line-height:1.15;
+    left:calc(10px + env(safe-area-inset-left,0px))}
+  .lobby-top{margin-top:42px;gap:6px}
+  .profile-chip{min-height:48px;padding:5px 10px 5px 6px;max-width:52vw}
+  .profile-chip .ava{width:36px!important;height:36px!important}
+  .profile-chip .pname{font-size:15.5px}
+  .profile-chip .plevel{font-size:11.5px}
+  .xpbar{width:56px}
+  .currency{gap:5px}
+  .cur-chip{padding:6px 9px;font-size:14px}
+  .lobby-main{margin-top:6px;gap:8px}
+  .lobby-crest{width:48px;height:48px}
+  .lobby-crest .inline-ic svg{width:27px;height:27px}
+  .lobby-title{font-size:clamp(30px,9.5vw,42px);margin-top:6px}
+  .lobby-tag{font-size:10.5px;letter-spacing:1.8px;padding:0 6px}
+  .lobby-chips{margin-top:9px;gap:5px}
+  .lobby-chip{font-size:11.5px;padding:4px 9px}
+  .rank-panel{margin-top:11px;padding:8px 14px;gap:11px;max-width:94vw}
+  .rank-panel .ric{width:36px;height:36px}
+  .rank-panel .rname{font-size:19px}
+  .rank-bar{width:118px}
+  .play-row{margin-top:13px;width:min(480px,96vw);gap:9px}
+  .play-btn{font-size:27px;min-height:62px}
+  .mode-btn{padding:8px 6px}
+  .mode-btn .m-name{font-size:17px}
+  .mode-btn .m-tag{font-size:11.5px}
+  .play-flow-hint{font-size:11.5px;margin-top:7px;padding:0 8px}
+  .lobby-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%}
+  .menu-btn{min-height:54px;font-size:13px;padding:7px 2px;flex:none}
+  .menu-btn .mi{width:30px;height:30px;padding:4px}
+  /* draft portrait */
+  .draft-top{padding:calc(6px + env(safe-area-inset-top,0px)) 74px 2px;min-height:0}
+  .draft-title h2{font-size:18px}
+  .draft-timer{font-size:21px}
+  .draft-status{font-size:12.5px;min-height:17px}
+  .ban-corner{top:calc(8px + env(safe-area-inset-top,0px))}
+  .ban-corner.left{left:calc(8px + env(safe-area-inset-left,0px))}
+  .ban-corner.right{right:calc(8px + env(safe-area-inset-right,0px))}
+  .ban-slot{width:31px;height:31px}
+  .draft-body{gap:6px;padding:4px calc(6px + env(safe-area-inset-right,0px)) 4px calc(6px + env(safe-area-inset-left,0px))}
+  .team-col{width:62px;gap:6px}
+  .team-slot{padding:5px 3px;border-radius:11px}
+  .team-slot img,.team-slot .slot-ava{width:40px;height:40px}
+  .team-slot .tname{font-size:11.5px;word-break:break-word}
+  .team-slot .thero{font-size:10px}
+  .draft-center{padding:6px;border-radius:13px}
+  .role-tabs{flex-wrap:nowrap;overflow-x:auto;margin-bottom:7px;padding-bottom:2px;scrollbar-width:none}
+  .role-tabs::-webkit-scrollbar{display:none}
+  .role-tab{flex:none;padding:7px 11px;min-height:36px;font-size:13px}
+  .draft-grid{grid-template-columns:repeat(auto-fill,minmax(57px,1fr));gap:7px}
+  .draft-hero{padding:4px 1px;gap:3px}
+  .draft-hero img{width:49px;height:49px;border-width:2.5px}
+  .draft-hero b{font-size:12.5px}
+  .draft-hero span{font-size:10px}
+  .draft-hero .ban-x{width:49px;height:49px;font-size:38px}
+  .draft-bottom{padding:6px calc(10px + env(safe-area-inset-right,0px))
+    calc(9px + var(--bottom-pad)) calc(10px + env(safe-area-inset-left,0px));gap:6px}
+  .chat-log{font-size:12.5px;min-width:0;flex:1 1 100%;white-space:normal;
+    overflow:visible;text-overflow:clip;line-height:1.3}
+  .chat-bubble{font-size:12.5px;padding:6px 9px;min-height:33px}
+  .btn-suggest{font-size:14.5px;padding:11px 6px}
+  .btn-lock{font-size:18px;padding:11px 6px}
+  /* HUD portrait */
+  #minimap{width:92px;height:92px;top:calc(8px + env(safe-area-inset-top,0px));
+    left:calc(8px + env(safe-area-inset-left,0px))}
+  body.mm-right #minimap{left:auto;right:calc(8px + env(safe-area-inset-right,0px))}
+  .hud-top{top:calc(8px + env(safe-area-inset-top,0px));font-size:16px;padding:5px 13px;gap:8px}
+  .hud-top .mtime{font-size:14.5px;min-width:46px}
+  .hud-right{top:calc(52px + env(safe-area-inset-top,0px));
+    right:calc(8px + env(safe-area-inset-right,0px));gap:6px}
+  body.mm-right .hud-right{top:calc(106px + env(safe-area-inset-top,0px))}
+  .hud-chip{font-size:14.5px;padding:6px 10px}
+  .hud-icon-btn{width:42px;height:42px;border-radius:12px}
+  #kill-feed{top:calc(262px + env(safe-area-inset-top,0px));font-size:14.5px;width:88%;
+    background:rgba(7,13,31,.55);border-radius:999px;padding:5px 12px}
+  #objective{top:calc(106px + env(safe-area-inset-top,0px));
+    left:calc(8px + env(safe-area-inset-left,0px));max-width:158px;font-size:12px;padding:7px 9px}
+  .controls-help{top:calc(102px + env(safe-area-inset-top,0px));
+    right:calc(8px + env(safe-area-inset-right,0px));width:182px;padding:8px 10px 9px}
+  body.mm-right .controls-help{top:calc(156px + env(safe-area-inset-top,0px))}
+  .controls-help .ch-title{font-size:13.5px;margin-bottom:4px}
+  .controls-help .ch-row{font-size:12px;margin-top:4px;gap:5px}
+  .controls-help kbd{min-width:20px;height:20px;font-size:12px;border-radius:6px}
+  .controls-help .kg-return{font-size:12px;padding:7px 6px;margin-top:7px}
+  #joystick{width:118px;height:118px;left:calc(14px + env(safe-area-inset-left,0px));
+    bottom:calc(20px + var(--bottom-pad))}
+  #joy-knob{width:52px;height:52px}
+  .skill-cluster{width:176px;height:182px;right:calc(10px + env(safe-area-inset-right,0px));
+    bottom:calc(14px + var(--bottom-pad))}
+  #btn-attack{width:86px;height:86px}
+  #btn-skill1{right:94px;bottom:5px;width:62px;height:62px}
+  #btn-skill2{right:80px;bottom:76px;width:62px;height:62px}
+  #btn-ult{right:0;bottom:102px;width:72px;height:72px}
+  #btn-recall{left:calc(24px + env(safe-area-inset-left,0px));right:auto;
+    bottom:calc(148px + var(--bottom-pad));width:50px;height:50px}
+  .player-plate{bottom:calc(196px + var(--bottom-pad));left:50%;padding:6px 12px 6px 7px;max-width:92vw}
+  .player-plate img{width:42px;height:42px}
+  .plate-bars{width:min(168px,42vw)}
+  .plate-name{font-size:14px}
+  /* matchmaking & panel portrait */
+  #screen-matchmaking{padding:calc(52px + env(safe-area-inset-top,0px)) 10px calc(12px + var(--bottom-pad))}
+  .mm-card{padding:14px 12px}
+  .mm-radar{width:82px;height:82px}
+  .mm-teams{gap:8px}
+  .mm-slot{padding:7px 8px;min-height:48px}
+  .hero-grid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:9px}
+  .hero-detail-top{gap:10px}
+  #hero-preview{width:118px;height:136px}
+}
+@media (max-width:380px){
+  .lobby-chips{display:none}
+  .lobby-title{font-size:31px}
+  .menu-btn{font-size:12px;min-height:50px}
+  .team-col{width:56px}
+  .draft-grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}
+  .draft-hero img{width:44px;height:44px}
+  .controls-help{width:164px}
+  #objective{max-width:140px}
+  .skill-cluster{transform:scale(.92);transform-origin:bottom right}
+  body.btn-big .skill-cluster{transform:scale(1.04)}
+  body.btn-small .skill-cluster{transform:scale(.8)}
+}
+/* landscape HP: tinggi pendek, semua harus muat tanpa terpotong */
+@media (max-height:520px){
+  #screen-lobby{padding:calc(6px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px))
+    calc(7px + var(--bottom-pad)) calc(10px + env(safe-area-inset-left,0px))}
+  .kg-btn{font-size:12.5px;padding:6px 11px;top:calc(6px + env(safe-area-inset-top,0px));
+    left:calc(8px + env(safe-area-inset-left,0px))}
+  .lobby-top{margin:0 0 0 252px}
+  .profile-chip{min-height:42px;padding:4px 11px 4px 5px}
+  .profile-chip .ava{width:33px!important;height:33px!important}
+  .profile-chip .pname{font-size:15.5px}
+  .profile-chip .plevel{font-size:11px}
+  .xpbar{width:64px;height:5px}
+  .cur-chip{padding:5px 10px;font-size:14.5px}
+  .lobby-main{margin-top:5px;gap:10px}
+  .lobby-menu{width:154px;gap:6px;justify-content:center}
+  .menu-btn{padding:6px 11px;font-size:14.5px;min-height:37px;border-radius:12px}
+  .menu-btn .mi{width:28px;height:28px;padding:4px;border-radius:9px}
+  .lobby-crest{display:none}
+  .lobby-title{font-size:clamp(27px,8.5vh,42px);margin-top:0}
+  .lobby-tag{font-size:10px;letter-spacing:2px;margin-top:2px}
+  .lobby-chips{display:none}
+  .rank-panel{margin-top:9px;padding:6px 15px;gap:11px;border-radius:14px}
+  .rank-panel .ric{width:32px;height:32px}
+  .rank-panel .rname{font-size:17px}
+  .rank-panel .rpts{font-size:11.5px}
+  .rank-bar{width:128px;height:6px;margin-top:3px}
+  .play-row{margin-top:10px;width:min(470px,100%);gap:10px}
+  .play-btn{font-size:25px;min-height:52px}
+  .mode-btn{padding:6px}
+  .mode-btn .m-label{font-size:10.5px}
+  .mode-btn .m-name{font-size:16.5px}
+  .mode-btn .m-tag{font-size:11px}
+  .play-flow-hint{font-size:11px;margin-top:5px}
+  .lobby-side{width:196px;gap:8px}
+  .side-card{padding:9px 12px}
+  /* draft landscape */
+  .draft-top{padding:calc(4px + env(safe-area-inset-top,0px)) 90px 1px;min-height:0}
+  .draft-title h2{font-size:17px}
+  .draft-timer{font-size:19px}
+  .draft-status{font-size:12px;min-height:15px}
+  .draft-bar{margin-top:2px;height:5px}
+  .ban-slot{width:32px;height:32px}
+  .draft-body{gap:8px;padding:3px calc(8px + env(safe-area-inset-right,0px)) 3px calc(8px + env(safe-area-inset-left,0px))}
+  .team-col{width:122px;gap:6px}
+  .team-slot{padding:5px;border-radius:12px}
+  .team-slot img,.team-slot .slot-ava{width:42px;height:42px}
+  .team-slot .tname{font-size:13px}
+  .team-slot .thero{font-size:11px}
+  .draft-center{padding:7px}
+  .role-tabs{margin-bottom:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .role-tabs::-webkit-scrollbar{display:none}
+  .role-tab{flex:none;padding:6px 12px;min-height:33px;font-size:13px}
+  .draft-grid{grid-template-columns:repeat(auto-fill,minmax(63px,1fr));gap:7px}
+  .draft-hero{padding:4px 1px;gap:2px}
+  .draft-hero img{width:51px;height:51px}
+  .draft-hero b{font-size:12.5px}
+  .draft-hero .ban-x{width:51px;height:51px;font-size:40px}
+  .draft-bottom{padding:4px calc(10px + env(safe-area-inset-right,0px))
+    calc(7px + var(--bottom-pad)) calc(10px + env(safe-area-inset-left,0px));gap:4px}
+  .chat-bubble{display:none}
+  .chat-log{font-size:12.5px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+  .btn-suggest{font-size:14.5px;padding:9px 6px}
+  .btn-lock{font-size:18px;padding:9px 6px}
+  /* HUD landscape */
+  #minimap{width:86px;height:86px;top:calc(7px + env(safe-area-inset-top,0px));
+    left:calc(8px + env(safe-area-inset-left,0px));border-radius:11px}
+  body.mm-right #minimap{left:auto;right:calc(8px + env(safe-area-inset-right,0px))}
+  .hud-top{top:calc(7px + env(safe-area-inset-top,0px));font-size:16px;padding:4px 13px;gap:8px}
+  .hud-top .mtime{font-size:14px;min-width:44px}
+  .hud-right{top:calc(7px + env(safe-area-inset-top,0px));
+    right:calc(8px + env(safe-area-inset-right,0px));gap:6px}
+  body.mm-right .hud-right{top:calc(100px + env(safe-area-inset-top,0px))}
+  .hud-chip{font-size:14px;padding:5px 10px}
+  .hud-icon-btn{width:40px;height:40px;border-radius:11px}
+  #kill-feed{top:calc(46px + env(safe-area-inset-top,0px));font-size:14.5px;width:56%;
+    background:rgba(7,13,31,.55);border-radius:999px;padding:4px 12px}
+  #objective{top:calc(100px + env(safe-area-inset-top,0px));
+    left:calc(8px + env(safe-area-inset-left,0px));max-width:172px;font-size:11.5px;padding:6px 9px}
+  .controls-help{top:calc(54px + env(safe-area-inset-top,0px));
+    right:calc(8px + env(safe-area-inset-right,0px));width:178px;padding:7px 9px 8px;border-radius:13px}
+  body.mm-right .controls-help{top:calc(148px + env(safe-area-inset-top,0px))}
+  .controls-help .ch-title{font-size:13px;margin-bottom:3px}
+  .controls-help .ch-row{font-size:11.5px;margin-top:3.5px;gap:4.5px}
+  .controls-help kbd{min-width:19px;height:19px;font-size:11.5px;border-radius:5px;padding:0 3px}
+  .controls-help .kg-return{font-size:11.5px;padding:6px 5px;margin-top:6px;border-radius:9px}
+  #joystick{width:106px;height:106px;left:calc(16px + env(safe-area-inset-left,0px));
+    bottom:calc(14px + var(--bottom-pad))}
+  #joy-knob{width:48px;height:48px}
+  .skill-cluster{width:168px;height:168px;right:calc(10px + env(safe-area-inset-right,0px));
+    bottom:calc(10px + var(--bottom-pad))}
+  #btn-attack{width:80px;height:80px}
+  #btn-skill1{right:88px;bottom:4px;width:58px;height:58px}
+  #btn-skill2{right:74px;bottom:70px;width:58px;height:58px}
+  #btn-ult{right:0;bottom:94px;width:68px;height:68px}
+  body.btn-big .skill-cluster{transform:scale(1.1)}
+  body.btn-big #joystick{transform:scale(1.1)}
+  body.btn-small .skill-cluster{transform:scale(.84)}
+  body.btn-small #joystick{transform:scale(.86)}
+  #btn-recall{right:calc(186px + env(safe-area-inset-right,0px));left:auto;
+    bottom:calc(16px + var(--bottom-pad));width:46px;height:46px}
+  .player-plate{bottom:calc(9px + var(--bottom-pad));padding:5px 12px 5px 6px;border-radius:14px}
+  .player-plate img{width:38px;height:38px}
+  .plate-bars{width:min(190px,34vw)}
+  .plate-name{font-size:13.5px}
+  .hpbar{height:12px}.mpbar{height:7px}
+  /* matchmaking, akun, panel landscape */
+  #screen-matchmaking{padding:calc(44px + env(safe-area-inset-top,0px)) 12px calc(10px + var(--bottom-pad))}
+  .mm-card{padding:11px 16px 12px}
+  .mm-radar{width:62px;height:62px;margin-bottom:4px}
+  .mm-card h2{font-size:24px}
+  .mm-status{font-size:14.5px;min-height:20px;margin:4px 0 1px}
+  .mm-teams{margin:8px 0 4px}
+  .mm-slot{min-height:44px;padding:6px 10px;margin-bottom:6px}
+  .mm-slot .ava{width:31px;height:31px}
+  .btn-cancel-mm{margin-top:7px;padding:10px 22px;font-size:15.5px}
+  #screen-account{padding:calc(50px + env(safe-area-inset-top,0px)) 14px calc(10px + var(--bottom-pad))}
+  .account-card{padding:13px 20px 12px}
+  .game-logo .crest .inline-ic svg{width:30px;height:30px}
+  .game-logo h1{font-size:27px}
+  .account-card h2{font-size:18px;margin:8px 0 1px}
+  .account-card .sub{font-size:13.5px;margin-bottom:8px}
+  .field-label{margin:8px 0 5px}
+  #acc-name{padding:9px 13px;font-size:17px}
+  .avatar-opt .ava{width:40px!important;height:40px!important}
+  .btn-gold{margin-top:12px;padding:12px;font-size:18px}
+  .overlay{padding:10px calc(10px + env(safe-area-inset-right,0px))
+    calc(10px + var(--bottom-pad)) calc(10px + env(safe-area-inset-left,0px))}
+  .sheet{padding:14px 16px}
+  #hero-preview{width:122px;height:140px}
+  .result-sheet h2{font-size:32px}
+}
+@media (max-height:420px){
+  .lobby-tag,.play-flow-hint{display:none}
+  .rank-panel{margin-top:7px}
+  .play-row{margin-top:8px}
+  .menu-btn{min-height:34px;font-size:13.5px}
+  #objective{display:none}
+  .controls-help{transform:scale(.86);transform-origin:top right}
+  .draft-status{display:none}
+  .team-slot img,.team-slot .slot-ava{width:36px;height:36px}
+}
+@media (max-height:520px) and (max-width:760px){
+  .lobby-top{margin:38px 0 0}
+  .lobby-menu{display:grid;grid-template-columns:1fr 1fr;width:158px;gap:5px;align-content:center}
+  .menu-btn{font-size:12.5px;padding:5px 7px;min-height:35px;gap:6px}
+  .menu-btn .mi{width:25px;height:25px}
+  .lobby-title{font-size:clamp(24px,8vh,34px)}
+  .rank-panel{padding:5px 11px;gap:8px}
+  .rank-bar{width:96px}
+  .play-row{width:min(400px,100%)}
+  .play-btn{font-size:22px;min-height:48px}
+  .mode-btn .m-name{font-size:15px}
+  .team-col{width:96px}
+  #btn-recall{left:calc(24px + env(safe-area-inset-left,0px));right:auto;
+    bottom:calc(128px + var(--bottom-pad))}
+  .plate-bars{width:min(158px,30vw)}
+}
 </style>
 
 
@@ -1026,22 +1404,26 @@ document.querySelectorAll("[data-icon]").forEach(function(el){el.innerHTML=icon(
 var ROLE_COLORS={Tank:"#38bdf8",Fighter:"#fb923c",Assassin:"#fb4d6d",Mage:"#c084fc",Marksman:"#4ade80",Support:"#2dd4bf"};
 /* skill: [nama,kind,icon,cooldown,power,mana,deskripsi] */
 var HEROES=[
- {id:"arjuna",name:"Arjuna",title:"Ksatria Fajar",role:"Fighter",weapon:"pedang",main:"#2563eb",accent:"#f5c542",skin:"#f2c49b",hair:"#1f2937",hp:1750,atk:78,def:.18,speed:7.8,range:2.9,atkSpeed:1.15,desc:"Pendekar seimbang untuk semua pemain. Kuat di garis depan dan mudah dimainkan.",skills:[["Tebasan Fajar","burst","slash",6,1.7,30,"Tebasan melingkar yang melukai musuh di sekeliling."],["Langkah Kilat","dash","dash",9,1.4,40,"Melesat ke depan sambil menebas musuh yang dilewati."],["Panah Surya","rain","sun",32,3.4,90,"Hujan cahaya menghantam area besar di depan."]]},
- {id:"laras",name:"Laras",title:"Pemanah Rimba",role:"Marksman",weapon:"busur",main:"#16a34a",accent:"#a3e635",skin:"#f6cfae",hair:"#3b2314",hp:1320,atk:86,def:.10,speed:8.0,range:9.5,atkSpeed:1.35,desc:"Menyerang dari jauh dengan panah cepat. Jaga jarak dan hancurkan musuh dari belakang minion.",skills:[["Panah Menembus","shot","arrow",5,1.9,30,"Panah besar menembus semua musuh segaris."],["Lompatan Angin","dash","wind",10,1.1,35,"Melesat sambil menembak musuh yang dilewati."],["Hujan Seribu Panah","rain","rain",34,3.2,90,"Ribuan panah menghujani area musuh."]]},
- {id:"kirana",name:"Kirana",title:"Penyihir Bintang",role:"Mage",weapon:"tongkat",main:"#7c3aed",accent:"#e879f9",skin:"#f8d7c4",hair:"#312e81",hp:1280,atk:92,def:.11,speed:7.6,range:8.5,atkSpeed:1.0,desc:"Damage sihir besar dalam sekejap. Rapuh, tapi ultimatnya bisa membalikkan team fight.",skills:[["Bola Bintang","shot","star",4,2.0,35,"Bola sihir meluncur menembus musuh."],["Lingkaran Beku","stun","frost",11,1.5,50,"Membekukan dan melukai musuh di sekeliling."],["Ledakan Nova","rain","nova",36,4.0,100,"Nova raksasa menghancurkan area di depan."]]},
- {id:"bima",name:"Bima",title:"Raksasa Gunung",role:"Tank",weapon:"palu",main:"#b45309",accent:"#fbbf24",skin:"#c98a5e",hair:"#111827",hp:2650,atk:62,def:.32,speed:7.2,range:3.1,atkSpeed:.9,desc:"Tubuh sebesar gunung. Maju paling depan, tahan semua serangan, lindungi timmu.",skills:[["Pukulan Bumi","burst","quake",7,1.5,35,"Menghantam tanah, musuh sekitar terkena damage."],["Kulit Batu","buff","shield",14,0,40,"Lebih kebal, cepat, dan serangan lebih kencang sesaat."],["Gempa Legenda","rain","quake",38,3.0,90,"Gempa besar mengguncang dan melukai area luas."]]},
- {id:"sinta",name:"Sinta",title:"Penjaga Kehidupan",role:"Support",weapon:"tongkat",main:"#0d9488",accent:"#5eead4",skin:"#f6cfae",hair:"#134e4a",hp:1420,atk:64,def:.10,speed:7.9,range:8.0,atkSpeed:1.05,desc:"Menyembuhkan teman dan mengganggu musuh. Tim yang dijaga Sinta sulit tumbang.",skills:[["Cahaya Pemulih","heal","heal",8,2.2,45,"Menyembuhkan diri dan teman terdekat."],["Akar Pengikat","stun","root",12,1.2,50,"Akar mengikat musuh di sekelilingmu."],["Berkat Dewi","heal","blessing",40,4.5,100,"Sembuh besar untuk semua teman di dekatmu."]]},
- {id:"raka",name:"Raka",title:"Bayangan Senja",role:"Assassin",weapon:"belati",main:"#991b1b",accent:"#f87171",skin:"#e8b48c",hair:"#0f172a",hp:1380,atk:98,def:.11,speed:8.6,range:2.8,atkSpeed:1.3,desc:"Muncul dari bayangan, habisi target, lalu hilang. Damage ledakan tertinggi di arena.",skills:[["Tusukan Bayangan","dash","dagger",6,1.9,35,"Melesat menembus musuh dengan belati."],["Pisau Lempar","shot","dagger",5,1.7,30,"Melempar pisau beracun ke depan."],["Tarian Kematian","burst","spin",30,3.6,90,"Berputar dengan belati, melukai semua di sekitar."]]},
- {id:"dewi",name:"Dewi",title:"Ratu Es Abadi",role:"Mage",weapon:"tongkat",main:"#0284c7",accent:"#7dd3fc",skin:"#fde8d7",hair:"#e0f2fe",hp:1340,atk:88,def:.10,speed:7.6,range:8.8,atkSpeed:1.02,desc:"Menguasai es yang membekukan medan perang. Musuh yang membeku adalah sasaran empuk.",skills:[["Tombak Es","shot","ice",4,2.0,35,"Tombak es raksasa meluncur menembus musuh."],["Badai Beku","stun","frost",12,1.5,55,"Badai es membekukan musuh di sekeliling."],["Istana Es","rain","ice",36,3.8,100,"Es raksasa jatuh menghancurkan area musuh."]]},
- {id:"gatot",name:"Gatot",title:"Perisai Nusantara",role:"Tank",weapon:"perisai",main:"#475569",accent:"#f5c542",skin:"#d9a06b",hair:"#1c1917",hp:2520,atk:66,def:.34,speed:7.3,range:3.0,atkSpeed:.95,desc:"Perisai hidup yang tak kenal mundur. Cannon dan kristal aman di belakangnya.",skills:[["Hantaman Perisai","burst","shield",6,1.5,30,"Menghantam musuh di sekitar dengan perisai."],["Benteng Bergerak","buff","shield",14,0,40,"Kebal dan cepat sesaat untuk menerobos."],["Tembok Legenda","burst","quake",36,3.1,90,"Ledakan perisai melukai musuh di sekitar."]]},
- {id:"nara",name:"Nara",title:"Pemburu Badai",role:"Marksman",weapon:"cakram",main:"#ca8a04",accent:"#fde047",skin:"#f2c49b",hair:"#713f12",hp:1360,atk:84,def:.10,speed:8.2,range:9.0,atkSpeed:1.45,desc:"Cakram petirnya memantul cepat. Semakin lama bertarung, semakin sakit serangannya.",skills:[["Cakram Petir","shot","bolt",5,1.8,30,"Cakram listrik menembus musuh segaris."],["Arus Cepat","buff","bolt",13,0,40,"Kecepatan serangan dan lari meningkat sesaat."],["Badai Seribu Volt","rain","bolt",34,3.3,90,"Petir menyambar area musuh berkali-kali."]]},
- {id:"bayu",name:"Bayu",title:"Angin Pembunuh",role:"Assassin",weapon:"cakram",main:"#065f46",accent:"#34d399",skin:"#e8b48c",hair:"#052e16",hp:1370,atk:95,def:.11,speed:8.8,range:2.8,atkSpeed:1.35,desc:"Secepat angin, setajam pisau. Sulit ditangkap, mematikan saat menyerang dari samping.",skills:[["Irisan Angin","dash","wind",6,1.8,35,"Melesat mengiris semua musuh di jalur."],["Pusaran Pisau","burst","spin",8,1.6,40,"Pusaran angin melukai musuh di sekitar."],["Topan Penghancur","rain","wind",32,3.5,90,"Topan raksasa menghantam area di depan."]]},
- {id:"ayu",name:"Ayu",title:"Melodi Penyembuh",role:"Support",weapon:"tongkat",main:"#db2777",accent:"#f9a8d4",skin:"#f8d7c4",hair:"#500724",hp:1410,atk:66,def:.10,speed:8.0,range:8.2,atkSpeed:1.08,desc:"Lagunya menyembuhkan teman dan membuat musuh kehilangan arah.",skills:[["Nada Pemulih","heal","music",8,2.1,45,"Melodi yang menyembuhkan teman terdekat."],["Gelombang Suara","shot","music",6,1.7,35,"Gelombang suara melukai musuh segaris."],["Simfoni Agung","heal","blessing",40,4.4,100,"Simfoni besar menyembuhkan seluruh tim di dekatmu."]]},
- {id:"jaka",name:"Jaka",title:"Tombak Api",role:"Fighter",weapon:"tombak",main:"#ea580c",accent:"#fdba74",skin:"#d9a06b",hair:"#431407",hp:1680,atk:84,def:.15,speed:7.9,range:3.9,atkSpeed:1.1,desc:"Tombak apinya menjangkau lebih jauh dari pedang. Fighter agresif untuk pemain berani.",skills:[["Sabetan Api","burst","flame",6,1.7,30,"Tombak api menyabet musuh di sekeliling."],["Lemparan Tombak","shot","flame",7,1.9,40,"Melempar tombak api menembus musuh."],["Naga Api","rain","flame",34,3.6,95,"Naga api menerjang area di depan."]]},
- {id:"wira",name:"Wira",title:"Kapak Rimba",role:"Fighter",weapon:"kapak",baru:true,main:"#0f766e",accent:"#facc15",skin:"#d9a06b",hair:"#052e2b",hp:1820,atk:82,def:.17,speed:7.7,range:3.0,atkSpeed:1.08,desc:"Penebang raksasa dari rimba dalam. Kapaknya berat, tapi sekali ayun barisan musuh bubar.",skills:[["Ayunan Rimba","burst","axe",6,1.8,30,"Kapak berputar melukai semua musuh di sekeliling."],["Terjangan Akar","dash","leaf",9,1.5,40,"Melesat menerjang musuh di jalurmu."],["Badai Kapak","rain","axe",33,3.5,95,"Kapak-kapak cahaya menghujani area musuh."]]},
- {id:"candra",name:"Candra",title:"Penyihir Bulan",role:"Mage",weapon:"tongkat",baru:true,main:"#3730a3",accent:"#e0e7ff",skin:"#f8d7c4",hair:"#c7d2fe",hp:1300,atk:90,def:.11,speed:7.7,range:8.7,atkSpeed:1.04,desc:"Sihir bulannya dingin dan menyilaukan. Musuh yang menatap Candra akan membeku di tempat.",skills:[["Sabit Bulan","shot","moon",4,2.0,35,"Sabit cahaya bulan menembus musuh segaris."],["Lingkaran Gerhana","stun","moon",12,1.5,55,"Gerhana mini membekukan musuh di sekeliling."],["Hujan Bintang Jatuh","rain","star",35,3.9,100,"Bintang jatuh menghancurkan area di depan."]]},
- {id:"tirta",name:"Tirta",title:"Trisula Samudra",role:"Marksman",weapon:"trisula",baru:true,main:"#155e75",accent:"#5eead4",skin:"#e8b48c",hair:"#082f3a",hp:1345,atk:85,def:.10,speed:8.1,range:9.3,atkSpeed:1.38,desc:"Melempar trisula air dari jauh. Ombaknya tidak pernah berhenti menyerang.",skills:[["Trisula Ombak","shot","trident",5,1.9,30,"Trisula air menembus semua musuh segaris."],["Arus Meluncur","dash","wave",10,1.2,35,"Meluncur di atas ombak sambil melukai musuh."],["Tsunami Legenda","rain","wave",34,3.3,95,"Gelombang raksasa menghantam area musuh."]]},
- {id:"segara",name:"Segara",title:"Benteng Karang",role:"Tank",weapon:"perisai",baru:true,main:"#334155",accent:"#fb7185",skin:"#c98a5e",hair:"#0f172a",hp:2580,atk:64,def:.33,speed:7.25,range:3.0,atkSpeed:.94,desc:"Perisai karangnya sekeras tebing laut. Selama Segara berdiri, timnya tidak akan runtuh.",skills:[["Hantaman Karang","burst","quake",6,1.55,30,"Karang meledak melukai musuh di sekitar."],["Kulit Samudra","buff","wave",14,0,40,"Lebih kebal, cepat, dan serangan lebih kencang sesaat."],["Gempa Dasar Laut","burst","wave",37,3.2,95,"Ledakan dasar laut melukai semua musuh di sekitar."]]}
+ {id:"arjuna",name:"Alden",title:"Knight of Dawn",role:"Fighter",weapon:"pedang",main:"#2563eb",accent:"#f5c542",skin:"#f2c49b",hair:"#1f2937",hp:1750,atk:78,def:.18,speed:7.8,range:2.9,atkSpeed:1.15,desc:"Pendekar seimbang untuk semua pemain. Kuat di garis depan dan mudah dimainkan.",skills:[["Dawn Slash","burst","slash",6,1.7,30,"Tebasan melingkar yang melukai musuh di sekeliling."],["Flash Step","dash","dash",9,1.4,40,"Melesat ke depan sambil menebas musuh yang dilewati."],["Solar Arrows","rain","sun",32,3.4,90,"Hujan cahaya menghantam area besar di depan."]]},
+ {id:"laras",name:"Lyra",title:"Forest Archer",role:"Marksman",weapon:"busur",main:"#16a34a",accent:"#a3e635",skin:"#f6cfae",hair:"#3b2314",hp:1320,atk:86,def:.10,speed:8.0,range:9.5,atkSpeed:1.35,desc:"Menyerang dari jauh dengan panah cepat. Jaga jarak dan hancurkan musuh dari belakang minion.",skills:[["Piercing Arrow","shot","arrow",5,1.9,30,"Panah besar menembus semua musuh segaris."],["Wind Leap","dash","wind",10,1.1,35,"Melesat sambil menembak musuh yang dilewati."],["Thousand Arrows","rain","rain",34,3.2,90,"Ribuan panah menghujani area musuh."]]},
+ {id:"kirana",name:"Celeste",title:"Star Sorceress",role:"Mage",weapon:"tongkat",main:"#7c3aed",accent:"#e879f9",skin:"#f8d7c4",hair:"#312e81",hp:1280,atk:92,def:.11,speed:7.6,range:8.5,atkSpeed:1.0,desc:"Damage sihir besar dalam sekejap. Rapuh, tapi ultimatnya bisa membalikkan team fight.",skills:[["Star Bolt","shot","star",4,2.0,35,"Bola sihir meluncur menembus musuh."],["Frost Ring","stun","frost",11,1.5,50,"Membekukan dan melukai musuh di sekeliling."],["Nova Blast","rain","nova",36,4.0,100,"Nova raksasa menghancurkan area di depan."]]},
+ {id:"bima",name:"Bram",title:"Mountain Giant",role:"Tank",weapon:"palu",main:"#b45309",accent:"#fbbf24",skin:"#c98a5e",hair:"#111827",hp:2650,atk:62,def:.32,speed:7.2,range:3.1,atkSpeed:.9,desc:"Tubuh sebesar gunung. Maju paling depan, tahan semua serangan, lindungi timmu.",skills:[["Earth Slam","burst","quake",7,1.5,35,"Menghantam tanah, musuh sekitar terkena damage."],["Stone Skin","buff","shield",14,0,40,"Lebih kebal, cepat, dan serangan lebih kencang sesaat."],["Legend Quake","rain","quake",38,3.0,90,"Gempa besar mengguncang dan melukai area luas."]]},
+ {id:"sinta",name:"Serena",title:"Guardian of Life",role:"Support",weapon:"tongkat",main:"#0d9488",accent:"#5eead4",skin:"#f6cfae",hair:"#134e4a",hp:1420,atk:64,def:.10,speed:7.9,range:8.0,atkSpeed:1.05,desc:"Menyembuhkan teman dan mengganggu musuh. Tim yang dijaga Serena sulit tumbang.",skills:[["Healing Light","heal","heal",8,2.2,45,"Menyembuhkan diri dan teman terdekat."],["Binding Roots","stun","root",12,1.2,50,"Akar mengikat musuh di sekelilingmu."],["Goddess Blessing","heal","blessing",40,4.5,100,"Sembuh besar untuk semua teman di dekatmu."]]},
+ {id:"raka",name:"Raven",title:"Twilight Shadow",role:"Assassin",weapon:"belati",main:"#991b1b",accent:"#f87171",skin:"#e8b48c",hair:"#0f172a",hp:1380,atk:98,def:.11,speed:8.6,range:2.8,atkSpeed:1.3,desc:"Muncul dari bayangan, habisi target, lalu hilang. Damage ledakan tertinggi di arena.",skills:[["Shadow Stab","dash","dagger",6,1.9,35,"Melesat menembus musuh dengan belati."],["Throwing Knife","shot","dagger",5,1.7,30,"Melempar pisau beracun ke depan."],["Death Dance","burst","spin",30,3.6,90,"Berputar dengan belati, melukai semua di sekitar."]]},
+ {id:"dewi",name:"Freya",title:"Eternal Ice Queen",role:"Mage",weapon:"tongkat",main:"#0284c7",accent:"#7dd3fc",skin:"#fde8d7",hair:"#e0f2fe",hp:1340,atk:88,def:.10,speed:7.6,range:8.8,atkSpeed:1.02,desc:"Menguasai es yang membekukan medan perang. Musuh yang membeku adalah sasaran empuk.",skills:[["Ice Spear","shot","ice",4,2.0,35,"Tombak es raksasa meluncur menembus musuh."],["Frozen Storm","stun","frost",12,1.5,55,"Badai es membekukan musuh di sekeliling."],["Ice Palace","rain","ice",36,3.8,100,"Es raksasa jatuh menghancurkan area musuh."]]},
+ {id:"gatot",name:"Gareth",title:"The Living Shield",role:"Tank",weapon:"perisai",main:"#475569",accent:"#f5c542",skin:"#d9a06b",hair:"#1c1917",hp:2520,atk:66,def:.34,speed:7.3,range:3.0,atkSpeed:.95,desc:"Perisai hidup yang tak kenal mundur. Cannon dan kristal aman di belakangnya.",skills:[["Shield Bash","burst","shield",6,1.5,30,"Menghantam musuh di sekitar dengan perisai."],["Moving Fortress","buff","shield",14,0,40,"Kebal dan cepat sesaat untuk menerobos."],["Legend Wall","burst","quake",36,3.1,90,"Ledakan perisai melukai musuh di sekitar."]]},
+ {id:"nara",name:"Nova",title:"Storm Hunter",role:"Marksman",weapon:"cakram",main:"#ca8a04",accent:"#fde047",skin:"#f2c49b",hair:"#713f12",hp:1360,atk:84,def:.10,speed:8.2,range:9.0,atkSpeed:1.45,desc:"Cakram petirnya memantul cepat. Semakin lama bertarung, semakin sakit serangannya.",skills:[["Lightning Disc","shot","bolt",5,1.8,30,"Cakram listrik menembus musuh segaris."],["Swift Current","buff","bolt",13,0,40,"Kecepatan serangan dan lari meningkat sesaat."],["Thousand Volts","rain","bolt",34,3.3,90,"Petir menyambar area musuh berkali-kali."]]},
+ {id:"bayu",name:"Zephyr",title:"The Killing Wind",role:"Assassin",weapon:"cakram",main:"#065f46",accent:"#34d399",skin:"#e8b48c",hair:"#052e16",hp:1370,atk:95,def:.11,speed:8.8,range:2.8,atkSpeed:1.35,desc:"Secepat angin, setajam pisau. Sulit ditangkap, mematikan saat menyerang dari samping.",skills:[["Wind Slice","dash","wind",6,1.8,35,"Melesat mengiris semua musuh di jalur."],["Blade Vortex","burst","spin",8,1.6,40,"Pusaran angin melukai musuh di sekitar."],["Destroyer Typhoon","rain","wind",32,3.5,90,"Topan raksasa menghantam area di depan."]]},
+ {id:"ayu",name:"Aria",title:"Healing Melody",role:"Support",weapon:"tongkat",main:"#db2777",accent:"#f9a8d4",skin:"#f8d7c4",hair:"#500724",hp:1410,atk:66,def:.10,speed:8.0,range:8.2,atkSpeed:1.08,desc:"Lagunya menyembuhkan teman dan membuat musuh kehilangan arah.",skills:[["Healing Note","heal","music",8,2.1,45,"Melodi yang menyembuhkan teman terdekat."],["Sound Wave","shot","music",6,1.7,35,"Gelombang suara melukai musuh segaris."],["Grand Symphony","heal","blessing",40,4.4,100,"Simfoni besar menyembuhkan seluruh tim di dekatmu."]]},
+ {id:"jaka",name:"Blaze",title:"Flame Spear",role:"Fighter",weapon:"tombak",main:"#ea580c",accent:"#fdba74",skin:"#d9a06b",hair:"#431407",hp:1680,atk:84,def:.15,speed:7.9,range:3.9,atkSpeed:1.1,desc:"Tombak apinya menjangkau lebih jauh dari pedang. Fighter agresif untuk pemain berani.",skills:[["Flame Sweep","burst","flame",6,1.7,30,"Tombak api menyabet musuh di sekeliling."],["Spear Throw","shot","flame",7,1.9,40,"Melempar tombak api menembus musuh."],["Fire Dragon","rain","flame",34,3.6,95,"Naga api menerjang area di depan."]]},
+ {id:"wira",name:"Rowan",title:"Jungle Axe",role:"Fighter",weapon:"kapak",main:"#0f766e",accent:"#facc15",skin:"#d9a06b",hair:"#052e2b",hp:1820,atk:82,def:.17,speed:7.7,range:3.0,atkSpeed:1.08,desc:"Penebang raksasa dari rimba dalam. Kapaknya berat, tapi sekali ayun barisan musuh bubar.",skills:[["Jungle Swing","burst","axe",6,1.8,30,"Kapak berputar melukai semua musuh di sekeliling."],["Root Charge","dash","leaf",9,1.5,40,"Melesat menerjang musuh di jalurmu."],["Axe Storm","rain","axe",33,3.5,95,"Kapak-kapak cahaya menghujani area musuh."]]},
+ {id:"candra",name:"Luna",title:"Moon Sorceress",role:"Mage",weapon:"tongkat",main:"#3730a3",accent:"#e0e7ff",skin:"#f8d7c4",hair:"#c7d2fe",hp:1300,atk:90,def:.11,speed:7.7,range:8.7,atkSpeed:1.04,desc:"Sihir bulannya dingin dan menyilaukan. Musuh yang menatap Luna akan membeku di tempat.",skills:[["Moon Crescent","shot","moon",4,2.0,35,"Sabit cahaya bulan menembus musuh segaris."],["Eclipse Ring","stun","moon",12,1.5,55,"Gerhana mini membekukan musuh di sekeliling."],["Falling Stars","rain","star",35,3.9,100,"Bintang jatuh menghancurkan area di depan."]]},
+ {id:"tirta",name:"Marina",title:"Ocean Trident",role:"Marksman",weapon:"trisula",main:"#155e75",accent:"#5eead4",skin:"#e8b48c",hair:"#082f3a",hp:1345,atk:85,def:.10,speed:8.1,range:9.3,atkSpeed:1.38,desc:"Melempar trisula air dari jauh. Ombaknya tidak pernah berhenti menyerang.",skills:[["Wave Trident","shot","trident",5,1.9,30,"Trisula air menembus semua musuh segaris."],["Surf Dash","dash","wave",10,1.2,35,"Meluncur di atas ombak sambil melukai musuh."],["Legend Tsunami","rain","wave",34,3.3,95,"Gelombang raksasa menghantam area musuh."]]},
+ {id:"segara",name:"Bastion",title:"Coral Fortress",role:"Tank",weapon:"perisai",main:"#334155",accent:"#fb7185",skin:"#c98a5e",hair:"#0f172a",hp:2580,atk:64,def:.33,speed:7.25,range:3.0,atkSpeed:.94,desc:"Perisai karangnya sekeras tebing laut. Selama Bastion berdiri, timnya tidak akan runtuh.",skills:[["Coral Slam","burst","quake",6,1.55,30,"Karang meledak melukai musuh di sekitar."],["Ocean Skin","buff","wave",14,0,40,"Lebih kebal, cepat, dan serangan lebih kencang sesaat."],["Deep Sea Quake","burst","wave",37,3.2,95,"Ledakan dasar laut melukai semua musuh di sekitar."]]},
+ {id:"vesper",name:"Vesper",title:"Night Fang",role:"Assassin",weapon:"belati",baru:true,main:"#3b0764",accent:"#c084fc",skin:"#e8b48c",hair:"#17082e",hp:1400,atk:101,def:.11,speed:8.7,range:2.8,atkSpeed:1.38,desc:"Pemburu malam dengan dua belati ungu. Datang tanpa suara, pergi sebelum musuh sadar.",skills:[["Night Fang","dash","dagger",6,2.0,35,"Melesat menembus musuh dengan belati malam."],["Void Knives","shot","moon",5,1.8,30,"Melempar pisau kehampaan ke depan."],["Eclipse Dance","burst","spin",30,3.8,90,"Berputar dalam gerhana, melukai semua di sekitar."]]},
+ {id:"willow",name:"Willow",title:"Forest Druid",role:"Support",weapon:"tongkat",baru:true,main:"#166534",accent:"#a3e635",skin:"#f2c49b",hair:"#365314",hp:1450,atk:67,def:.11,speed:8.0,range:8.3,atkSpeed:1.06,desc:"Druid penjaga rimba. Daun dan akar melindunginya, teman di dekatnya selalu pulih.",skills:[["Leaf Mend","heal","leaf",8,2.3,45,"Daun penyembuh memulihkan teman terdekat."],["Thorn Roots","stun","root",12,1.3,50,"Akar berduri mengikat musuh di sekelilingmu."],["World Tree Blessing","heal","blessing",40,4.6,100,"Berkat pohon dunia menyembuhkan tim di dekatmu."]]},
+ {id:"orion",name:"Orion",title:"Sky Sniper",role:"Marksman",weapon:"crossbow",baru:true,main:"#1e3a8a",accent:"#facc15",skin:"#d9a06b",hair:"#0b1220",hp:1330,atk:90,def:.10,speed:8.0,range:10.2,atkSpeed:1.22,desc:"Penembak jitu dari langit dengan crossbow bintang. Jangkauannya paling jauh di arena.",skills:[["Star Bolt","shot","star",5,2.1,30,"Bolt bintang menembus semua musuh segaris."],["Sky Dash","dash","dash",10,1.2,35,"Melesat sambil menembak musuh yang dilewati."],["Meteor Barrage","rain","nova",34,3.5,95,"Hujan meteor menghantam area musuh."]]},
+ {id:"titan",name:"Titan",title:"Stone Colossus",role:"Tank",weapon:"palu",baru:true,main:"#44403c",accent:"#fb923c",skin:"#a8a29e",hair:"#1c1917",hp:2720,atk:63,def:.35,speed:7.1,range:3.2,atkSpeed:.88,desc:"Raksasa batu hidup setinggi menara. Palunya mengguncang tanah, tubuhnya tembok berjalan.",skills:[["Colossus Slam","burst","quake",7,1.6,35,"Menghantam tanah, musuh sekitar terkena damage."],["Granite Skin","buff","shield",14,0,40,"Lebih kebal, cepat, dan serangan lebih kencang sesaat."],["World Breaker","rain","quake",38,3.2,95,"Pukulan penghancur dunia mengguncang area luas."]]}
 ];
 function heroById(id){for(var i=0;i<HEROES.length;i++)if(HEROES[i].id===id)return HEROES[i];return HEROES[0];}
 var MODES=[
@@ -1090,9 +1472,26 @@ var ACC_KEY="arenaLegenda3D.account.v1", SET_KEY="arenaLegenda3D.settings.v1",
 function loadJSON(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
 function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var account=loadJSON(ACC_KEY);
-var settings=loadJSON(SET_KEY)||{sound:true,mode:"casual"};
-if(typeof settings.sound!=="boolean")settings.sound=true;
-if(typeof settings.music!=="boolean")settings.music=true;
+function defaultSettings(){
+  return{sound:true,music:true,mode:"casual",quality:"high",
+    musicVol:80,sfxVol:80,announcerVol:95,vibrate:true,shake:true,
+    particles:true,buttonSize:"normal",joySens:100,showNames:true,
+    showHp:true,minimapSide:"left",cameraDist:"normal",showControls:true};
+}
+var settings=loadJSON(SET_KEY)||{};
+(function normalizeSettings(){
+  var d=defaultSettings();
+  Object.keys(d).forEach(function(k){if(settings[k]===undefined)settings[k]=d[k];});
+  ["sound","music","vibrate","shake","particles","showNames","showHp","showControls"]
+    .forEach(function(k){if(typeof settings[k]!=="boolean")settings[k]=d[k];});
+  ["musicVol","sfxVol","announcerVol"].forEach(function(k){
+    settings[k]=Math.max(0,Math.min(100,+settings[k]||0));});
+  settings.joySens=Math.max(50,Math.min(160,+settings.joySens||100));
+  if(["low","medium","high"].indexOf(settings.quality)<0)settings.quality="high";
+  if(["small","normal","big"].indexOf(settings.buttonSize)<0)settings.buttonSize="normal";
+  if(["left","right"].indexOf(settings.minimapSide)<0)settings.minimapSide="left";
+  if(["near","normal","far"].indexOf(settings.cameraDist)<0)settings.cameraDist="normal";
+})();
 if(!MODES.some(function(m){return m.id===settings.mode;}))
   settings.mode=(account&&account.mode)||"casual";
 var currentMode=modeById(settings.mode);
@@ -1100,6 +1499,35 @@ function saveAccount(){if(account)saveJSON(ACC_KEY,account);}
 function saveSettings(){
   settings.mode=currentMode.id;saveJSON(SET_KEY,settings);
   if(account){account.mode=currentMode.id;account.sound=settings.sound;saveAccount();}
+}
+/* terapkan semua pengaturan ke tampilan & grafis (dipanggil saat berubah) */
+function applySettings(){
+  document.body.classList.toggle("btn-big",settings.buttonSize==="big");
+  document.body.classList.toggle("btn-small",settings.buttonSize==="small");
+  document.body.classList.toggle("mm-right",settings.minimapSide==="right");
+  var ch=document.getElementById("controls-help");
+  if(ch)ch.style.display=settings.showControls?"":"none";
+  if(typeof refreshMusicGain==="function")refreshMusicGain(.25);
+  if(typeof renderer3d!=="undefined"&&renderer3d)applyGraphicsQuality();
+}
+function applyGraphicsQuality(){
+  if(!renderer3d)return;
+  var q=settings.quality;
+  var pr=q==="high"?Math.min(window.devicePixelRatio||1,1.75)
+        :q==="medium"?Math.min(window.devicePixelRatio||1,1.25):1;
+  renderer3d.setPixelRatio(pr);
+  var shadows=q!=="low";
+  if(renderer3d.shadowMap.enabled!==shadows){
+    renderer3d.shadowMap.enabled=shadows;
+    if(match&&match.scene)match.scene.traverse(function(o){
+      if(o.material)o.material.needsUpdate=true;});
+  }
+  renderer3d.shadowMap.needsUpdate=true;
+  resizeRenderer();
+}
+function buzz(ms){
+  if(!settings.vibrate)return;
+  try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}
 }
 /* lengkapi field akun lama tanpa menghapus progres apa pun */
 function normalizeAccount(){
@@ -1284,7 +1712,7 @@ function pumpAnnouncer(){
   var line=annQueue.shift();
   annPlaying=true;
   var a=new Audio(ANN_CLIPS[line]);
-  a.volume=.95;annCurrent=a;
+  a.volume=Math.max(0,Math.min(1,(settings.announcerVol||0)/100));annCurrent=a;
   duckMusic(true); /* musik mengecil saat announcer bicara, tidak bertumpuk */
   var done=function(){if(annCurrent===a)annCurrent=null;annPlaying=false;
     if(!annQueue.length)duckMusic(false);
@@ -1315,7 +1743,7 @@ function sfx(freq,dur,type,vol,slideTo){
     var o=sfxCtx.createOscillator(),g=sfxCtx.createGain(),t=sfxCtx.currentTime;
     o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
     if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
-    g.gain.setValueAtTime(vol||.08,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    g.gain.setValueAtTime((vol||.08)*((settings.sfxVol||0)/80),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g);g.connect(sfxCtx.destination);o.start(t);o.stop(t+dur+.02);
   }catch(e){}
 }
@@ -1341,7 +1769,7 @@ function ensureMusicGraph(){
   }
   return true;
 }
-function musicBaseGain(){return music.mode==="battle"?.92:.8;}
+function musicBaseGain(){return (music.mode==="battle"?.92:.8)*((settings.musicVol||0)/80);}
 function refreshMusicGain(fadeSec){
   if(!music.gain||!sfxCtx)return;
   var target=(musicAllowed()&&music.mode)?musicBaseGain()*music.factor*(music.ducked?.32:1):0;
@@ -1862,33 +2290,99 @@ function howtoHTML(){
   "<li><b>Tombol komputer:</b> gerak dengan <b>W A S D</b> atau <b>tombol panah</b> (langsung bisa, tanpa klik dulu), serang <b>J</b>, Skill 1 <b>K</b>, Skill 2 <b>L</b>, Ultimate <b>U</b>. Recall pulang ke markas dengan <b>B</b>, jeda dengan <b>Esc</b>.</li>"+
   "<li><b>Minion</b> muncul berkala dan berjalan di lane — temani mereka menyerang cannon supaya kamu tidak ditembak cannon sendirian. Bot temanmu juga maju mengikuti lane mereka.</li>"+
   "<li><b>Ultimate</b> terbuka di level 4. Bunuh minion, monster jungle, dan hero musuh untuk naik level dan dapat gold.</li>"+
+  "<li><b>Hewan jungle</b> punya nama &amp; healthbar di atas kepalanya: <b>Jungle Wolf</b>, <b>Stone Golem</b>, <b>Ember Fox</b>, <b>Crystal Turtle</b>, dan boss <b>River King</b>. Di minimap mereka ditandai logo gambar buatan sendiri — kalahkan untuk gold, XP, dan sembuh.</li>"+
+  "<li><b>Pengaturan</b> lengkap di menu Pengaturan: kualitas grafik, volume musik/suara/announcer, getaran, ukuran tombol, sensitivitas joystick, nama &amp; healthbar, posisi minimap, jarak kamera, dan lain-lain. Semua tersimpan otomatis.</li>"+
   "<li><b>Toko item</b> (ikon keranjang saat bermain) membuat heromu makin kuat. Tombol rumah / <b>B</b> adalah <b>recall</b> pulang ke markas untuk sembuh.</li>"+
   "<li>HP rendah? Mundur ke markas — area kristalmu menyembuhkan dengan cepat.</li>"+
   "<li>Mode <b>Ranked</b> memberi poin rank: menang +25, kalah −15.</li>"+
   "<li>Akun, gold, diamond, XP, level, rank, hero terakhir, mode, pengaturan, dan riwayat <b>tersimpan permanen</b> di browser ini — hanya hilang kalau akun dihapus di Pengaturan.</li></ul></div>";
 }
+function setToggleRow(key,iconName,color,label,desc){
+  return '<div class="set-row"><span>'+ic(iconName,color)+'</span><div class="grow">'+label+
+    (desc?'<p>'+desc+'</p>':'')+'</div>'+
+    '<button class="switch'+(settings[key]?" on":"")+'" data-set-toggle="'+key+'" aria-label="'+label+'"><i></i></button></div>';
+}
+function setSegRow(key,iconName,color,label,desc,options){
+  var h='<div class="set-row"><span>'+ic(iconName,color)+'</span><div class="grow">'+label+
+    (desc?'<p>'+desc+'</p>':'')+'</div><div class="seg" data-set-seg="'+key+'">';
+  options.forEach(function(o){
+    h+='<button data-val="'+o[0]+'"'+(settings[key]===o[0]?' class="sel"':'')+'>'+o[1]+'</button>';
+  });
+  return h+'</div></div>';
+}
+function setRangeRow(key,iconName,color,label,min,max,unit){
+  return '<div class="set-row"><span>'+ic(iconName,color)+'</span><div class="grow">'+label+'</div>'+
+    '<div class="set-range"><input type="range" min="'+min+'" max="'+max+'" step="5" value="'+settings[key]+
+    '" data-set-range="'+key+'" aria-label="'+label+'"><b data-range-val="'+key+'">'+settings[key]+unit+'</b></div></div>';
+}
 function settingsHTML(){
-  return '<div class="toggle-row"><span>'+ic("sound","#38bdf8")+' Suara game &amp; announcer</span>'+
-    '<button class="switch'+(settings.sound?" on":"")+'" id="set-sound" aria-label="Suara"><i></i></button></div>'+
-    '<div class="toggle-row"><span>'+ic("music","#f5c542")+' Musik (lobby santai · perang saat main)</span>'+
-    '<button class="switch'+(settings.music?" on":"")+'" id="set-music" aria-label="Musik"><i></i></button></div>'+
-    '<div class="list-row"><div class="grow"><b>Akun: '+esc(account.name)+'</b><p>Tersimpan permanen di browser ini: gold '+account.gold+', diamond '+(account.diamond||0)+', XP, level, rank, hero terakhir, mode, dan riwayat. Buka lagi langsung masuk lobby.</p></div></div>'+
+  return '<div class="set-head">'+ic("sound","#38bdf8")+' Suara & Musik</div>'+
+    setToggleRow("sound","sound","#38bdf8","Suara game & announcer","Efek suara dan suara pengumuman pertandingan.")+
+    setRangeRow("sfxVol","bolt","#facc15","Volume efek suara",0,150,"%")+
+    setRangeRow("announcerVol","target","#fb923c","Volume announcer",0,100,"%")+
+    setToggleRow("music","music","#f5c542","Musik","Lobby santai, saat main lagu perang.")+
+    setRangeRow("musicVol","music","#f5c542","Volume musik",0,150,"%")+
+    '<div class="set-head">'+ic("star","#c084fc")+' Grafis & Tampilan</div>'+
+    setSegRow("quality","nova","#c084fc","Kualitas grafik","Tinggi = paling tajam + bayangan. Rendah = paling lancar.",
+      [["low","Rendah"],["medium","Sedang"],["high","Tinggi"]])+
+    setSegRow("cameraDist","target","#38bdf8","Jarak kamera","Seberapa jauh kamera melihat arena.",
+      [["near","Dekat"],["normal","Normal"],["far","Jauh"]])+
+    setToggleRow("particles","flame","#fb7185","Efek partikel","Percikan dan ledakan saat skill & serangan kena.")+
+    setToggleRow("shake","quake","#fb923c","Getaran layar","Layar bergetar saat ledakan besar.")+
+    setToggleRow("showNames","hero","#4ade80","Nama di atas kepala","Nama hero & hewan jungle terlihat di arena.")+
+    setToggleRow("showHp","heal","#2dd4bf","Healthbar di atas kepala","Bar darah hero, hewan, cannon, dan kristal.")+
+    '<div class="set-head">'+ic("gamepad","#4ade80")+' Kontrol & HUD</div>'+
+    setSegRow("buttonSize","gamepad","#4ade80","Ukuran tombol","Tombol skill & joystick di layar sentuh.",
+      [["small","Kecil"],["normal","Normal"],["big","Besar"]])+
+    setRangeRow("joySens","dash","#38bdf8","Sensitivitas joystick",50,160,"%")+
+    setSegRow("minimapSide","target","#facc15","Posisi minimap","Peta kecil di kiri atau kanan atas.",
+      [["left","Kiri"],["right","Kanan"]])+
+    setToggleRow("showControls","keyboard","#93c5fd","Panel Tombol Komputer","Keterangan WASD & J/K/L/U saat bermain.")+
+    setToggleRow("vibrate","bolt","#f472b6","Getaran HP","Bergetar saat kena serangan & membunuh hero.")+
+    '<div class="set-head">'+ic("profile","#fb923c")+' Akun</div>'+
+    '<div class="list-row"><div class="grow"><b>Akun: '+esc(account.name)+'</b><p>Tersimpan permanen di browser ini: gold '+account.gold+', diamond '+(account.diamond||0)+', XP, level, rank, hero terakhir, mode, pengaturan, dan riwayat. Buka lagi langsung masuk lobby.</p></div></div>'+
     '<button class="pause-btn danger" id="btn-delete-account">'+ic("trash")+' Hapus Akun</button>'+
-    '<p style="color:var(--muted);font-weight:600;font-size:13.5px;text-align:center">Menu buat akun hanya muncul lagi setelah akun dihapus.</p>';
+    '<p style="color:var(--muted);font-weight:600;font-size:13.5px;text-align:center">Semua pengaturan di atas tersimpan otomatis. Menu buat akun hanya muncul lagi setelah akun dihapus.</p>';
 }
 function bindSettings(body){
-  var sw=body.querySelector("#set-sound");
-  sw.addEventListener("click",function(){
-    settings.sound=!settings.sound;saveSettings();
-    sw.classList.toggle("on",settings.sound);
-    applySoundSetting();
-    if(settings.sound)sfx(880,.1,"sine",.06);
-    toast("Suara "+(settings.sound?"dinyalakan":"dimatikan")+".");
+  body.querySelectorAll("[data-set-toggle]").forEach(function(sw){
+    sw.addEventListener("click",function(){
+      var key=sw.getAttribute("data-set-toggle");
+      settings[key]=!settings[key];saveSettings();applySettings();
+      sw.classList.toggle("on",settings[key]);
+      if(key==="sound"){applySoundSetting();if(settings.sound)sfx(880,.1,"sine",.06);}
+      if(key==="music"){
+        refreshMusicButtons();
+        if(settings.music){unlockAudio();setMusicMode(music.desired||"lobby");}
+        else refreshMusicGain(.25);
+      }
+      if(key==="vibrate"&&settings.vibrate)buzz(40);
+      sfx(740,.07,"sine",.045);
+    });
   });
-  var swMusic=body.querySelector("#set-music");
-  if(swMusic)swMusic.addEventListener("click",function(){
-    toggleMusic();
-    swMusic.classList.toggle("on",settings.music);
+  body.querySelectorAll("[data-set-seg]").forEach(function(seg){
+    var key=seg.getAttribute("data-set-seg");
+    seg.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){
+        settings[key]=b.getAttribute("data-val");saveSettings();applySettings();
+        seg.querySelectorAll("button").forEach(function(o){o.classList.toggle("sel",o===b);});
+        sfx(820,.07,"sine",.045);
+        if(key==="quality")toast("Kualitas grafik: "+b.textContent+".");
+      });
+    });
+  });
+  body.querySelectorAll("[data-set-range]").forEach(function(inp){
+    var key=inp.getAttribute("data-set-range");
+    var unit=key==="joySens"?"%":"%";
+    inp.addEventListener("input",function(){
+      settings[key]=+inp.value;saveSettings();applySettings();
+      var val=body.querySelector('[data-range-val="'+key+'"]');
+      if(val)val.textContent=inp.value+unit;
+    });
+    inp.addEventListener("change",function(){
+      if(key==="sfxVol")sfx(880,.12,"triangle",.08,1320);
+      if(key==="announcerVol"&&settings.sound)playAnnouncer("welcome",{interrupt:true});
+    });
   });
   body.querySelector("#btn-delete-account").addEventListener("click",function(){
     askConfirm("Hapus akun "+account.name+"?",
@@ -1897,7 +2391,7 @@ function bindSettings(body){
         try{localStorage.removeItem(ACC_KEY);localStorage.removeItem(SET_KEY);}catch(e){}
         clearPlayResume();endPlaySession();
         account=null;selectedAvatar="es";
-        settings={sound:true,music:true,mode:"casual"};currentMode=modeById("casual");
+        settings=defaultSettings();currentMode=modeById("casual");applySettings();
         refreshMusicButtons();setMusicMode("lobby");
         $("acc-name").value="admin";renderAccountAvatars();
         $("panel-overlay").classList.remove("open");
@@ -2061,6 +2555,18 @@ function makeTexture(kind,base,accent,seed,rx,ry){
       x.bezierCurveTo(qx+(rng()-.5)*22,S*.35,qx+(rng()-.5)*22,S*.7,qx+(rng()-.5)*16,S+6);x.stroke();
     }
     x.globalAlpha=1;
+  }else if(kind==="fur"){
+    var fg=x.createLinearGradient(0,0,0,S);
+    fg.addColorStop(0,light);fg.addColorStop(.55,base);fg.addColorStop(1,dark);
+    x.fillStyle=fg;x.fillRect(0,0,S,S);
+    for(var fi=0;fi<900;fi++){
+      x.strokeStyle=[dark,darker,light,accent||light][Math.floor(rng()*4)];
+      x.globalAlpha=.4+rng()*.5;x.lineWidth=1.2+rng()*1.6;
+      var fx=rng()*S,fy=rng()*S,fl=9+rng()*17;
+      x.beginPath();x.moveTo(fx,fy);
+      x.quadraticCurveTo(fx+(rng()-.5)*5,fy+fl*.6,fx+(rng()-.5)*8,fy+fl);x.stroke();
+    }
+    x.globalAlpha=1;speckle(120,[darker,light],.6,1.6,.3);
   }else if(kind==="scales"){
     var sr=21;
     for(var sy3=0;sy3<S+sr;sy3+=sr*.72){
@@ -2196,6 +2702,22 @@ function buildHeroModel(hero,team){
   var eyeL=part(new THREE.SphereGeometry(.035,8,8),eyeM,-.095,.03,.24);
   var eyeR=part(new THREE.SphereGeometry(.035,8,8),eyeM,.095,.03,.24);
   head.add(skull,eyeL,eyeR);
+  /* wajah: pupil, alis, hidung, mulut, telinga, pipi */
+  var pupilM=mat("#14100c");
+  head.add(part(new THREE.SphereGeometry(.017,6,6),pupilM,-.095,.03,.27));
+  head.add(part(new THREE.SphereGeometry(.017,6,6),pupilM,.095,.03,.27));
+  var browL=part(new THREE.BoxGeometry(.09,.018,.02),hairM,-.095,.105,.245,0,0,.16);
+  var browR=part(new THREE.BoxGeometry(.09,.018,.02),hairM,.095,.105,.245,0,0,-.16);
+  var nose=part(new THREE.ConeGeometry(.028,.07,6),skin,0,-.015,.26,Math.PI/2.2);
+  var mouth=part(new THREE.TorusGeometry(.045,.012,6,12,Math.PI),mat("#8a4b3a"),0,-.105,.235,0,0,Math.PI);
+  var earL=part(new THREE.SphereGeometry(.055,8,7),skin,-.255,0,0);
+  var earR=part(new THREE.SphereGeometry(.055,8,7),skin,.255,0,0);
+  earL.scale.set(.55,1,.8);earR.scale.set(.55,1,.8);
+  var cheekM=mat("#f2a18c",{transparent:true,opacity:.55});
+  var cheekL=part(new THREE.SphereGeometry(.045,8,7),cheekM,-.16,-.06,.2);
+  var cheekR=part(new THREE.SphereGeometry(.045,8,7),cheekM,.16,-.06,.2);
+  cheekL.scale.set(1,.7,.45);cheekR.scale.set(1,.7,.45);
+  head.add(browL,browR,nose,mouth,earL,earR,cheekL,cheekR);
   if(hero.role==="Tank"){
     var helm=part(new THREE.SphereGeometry(.31,14,10,0,Math.PI*2,0,Math.PI*.55),steel,0,.05,0);
     var hornL=part(new THREE.ConeGeometry(.07,.34,8),accent,-.3,.22,0,0,0,.7);
@@ -2306,12 +2828,96 @@ function buildHeroModel(hero,team){
     var triGem=part(new THREE.OctahedronGeometry(.1),mat(hero.accent,{tex:"crystal",accent:"#ffffff",seed:hero.id+"-trisula",emissive:hero.accent,ei:.9}),0,1.28,.06);
     weapon.add(triGem);
     weapon.rotation.x=-.7;
+  }else if(w==="crossbow"){
+    weapon.add(part(new THREE.BoxGeometry(.11,.13,.95),wood,0,.12,.18));
+    weapon.add(part(new THREE.BoxGeometry(.07,.07,.5),steel,0,.2,.3));
+    var bowL=part(new THREE.TorusGeometry(.46,.035,8,18,Math.PI*.62),accent,-.3,.16,.58,0,Math.PI/2,2.25);
+    var bowR=part(new THREE.TorusGeometry(.46,.035,8,18,Math.PI*.62),accent,.3,.16,.58,0,Math.PI/2,-2.25+Math.PI);
+    var cbString=part(new THREE.CylinderGeometry(.008,.008,1.05,4),mat("#e5e7eb"),0,.16,.42,0,0,Math.PI/2);
+    var boltShaft=part(new THREE.CylinderGeometry(.016,.016,.8,6),mat("#a16207"),0,.22,.55,Math.PI/2);
+    var boltTip=part(new THREE.ConeGeometry(.05,.17,6),accent,0,.22,1.0,Math.PI/2);
+    var cbGem=part(new THREE.OctahedronGeometry(.08),accent,0,.3,.12);
+    weapon.add(bowL,bowR,cbString,boltShaft,boltTip,cbGem);
+    weapon.rotation.x=-.18;
   }else if(w==="cakram"){
     var disc=part(new THREE.TorusGeometry(.3,.055,8,22),accent,0,.28,0);
     var discCore=part(new THREE.OctahedronGeometry(.11),steel,0,.28,0);
     weapon.add(disc,discCore);
     weapon.rotation.y=.4;
     g.userData.orb=disc;
+  }
+  /* ---- detail tambahan: gaya rambut khas, aksesori peran, lapisan armor ---- */
+  var hairStyle=texHash(hero.id)%4;
+  if(hero.role!=="Tank"&&hero.role!=="Assassin"){
+    if(hairStyle===0){ /* kuncir kuda */
+      var pony=part(new THREE.CylinderGeometry(.09,.045,.62,8),hairM,0,-.08,-.3,.5);
+      var ponyTie=part(new THREE.TorusGeometry(.075,.03,6,12),accent,0,.17,-.24,Math.PI/2.4);
+      head.add(pony,ponyTie);
+    }else if(hairStyle===1){ /* sanggul */
+      head.add(part(new THREE.SphereGeometry(.13,10,9),hairM,0,.34,-.1));
+      head.add(part(new THREE.OctahedronGeometry(.055),accent,0,.46,-.1));
+    }else if(hairStyle===2){ /* jambul samping */
+      head.add(part(new THREE.ConeGeometry(.11,.4,8),hairM,-.2,.3,-.02,0,0,.55));
+      head.add(part(new THREE.ConeGeometry(.09,.32,8),hairM,.2,.28,-.02,0,0,-.55));
+    }else{ /* dua kepang */
+      [-1,1].forEach(function(sd){
+        var braid=part(new THREE.CylinderGeometry(.055,.04,.55,7),hairM,sd*.27,-.32,.05,.12,0,sd*.14);
+        var braidTip=part(new THREE.OctahedronGeometry(.05),accent,sd*.31,-.62,.08);
+        head.add(braid,braidTip);
+      });
+    }
+  }
+  /* pelat bahu berlapis + trim pinggang + pelindung lutut ekstra */
+  [-1,1].forEach(function(sd){
+    var plate=part(new THREE.SphereGeometry(.24*bulk,10,8),steel,sd*.46*bulk,1.8*tall,0);
+    plate.scale.set(1,.55,1);body.add(plate);
+    var plateTrim=part(new THREE.TorusGeometry(.23*bulk,.026,6,16),accent,sd*.46*bulk,1.74*tall,0,Math.PI/2);
+    body.add(plateTrim);
+  });
+  var waistTrim=part(new THREE.TorusGeometry(.3*bulk,.032,7,18),accent,0,1.13*tall,0,Math.PI/2);
+  body.add(waistTrim);
+  if(hero.role==="Mage"||hero.role==="Support"){
+    /* lingkaran rune melayang di belakang + buku sihir di tangan kiri */
+    var runeRing=part(new THREE.TorusGeometry(.52,.03,8,30),accent,0,1.75*tall,-.42);
+    runeRing.castShadow=false;body.add(runeRing);
+    g.userData.runeRing=runeRing;
+    var book=new THREE.Group();book.position.set(0,-.92,.14);book.rotation.x=-.7;armL.add(book);
+    book.add(part(new THREE.BoxGeometry(.34,.07,.26),main,0,0,0));
+    book.add(part(new THREE.BoxGeometry(.3,.085,.22),mat("#fef9e7",{tex:"cloth",accent:hero.accent,seed:hero.id+"-buku"}),0,.012,0));
+    book.add(part(new THREE.OctahedronGeometry(.055),accent,0,.07,0));
+    if(hero.role==="Support"){
+      var halo=part(new THREE.TorusGeometry(.3,.028,8,24),mat("#fde68a",{emissive:"#f5c542",ei:.9}),0,.52,0,Math.PI/2);
+      halo.castShadow=false;head.add(halo);g.userData.halo=halo;
+    }
+  }else if(hero.role==="Assassin"){
+    /* syal panjang berkibar + sarung belati di punggung */
+    var scarfTail=part(new THREE.PlaneGeometry(.17,.85),accent,-.2,1.45*tall,-.36,.3,0,.18);
+    scarfTail.material.side=THREE.DoubleSide;body.add(scarfTail);
+    g.userData.scarfTail=scarfTail;
+    var sheath=part(new THREE.BoxGeometry(.09,.62,.05),dark,.14,1.62*tall,-.36,0,0,.6);
+    body.add(sheath);
+  }else if(hero.role==="Marksman"){
+    /* tabung panah di punggung */
+    var quiver=part(new THREE.CylinderGeometry(.13,.11,.66,9),wood,.2,1.6*tall,-.36,0,0,.35);
+    body.add(quiver);
+    for(var qi=0;qi<3;qi++){
+      var qArrow=part(new THREE.CylinderGeometry(.014,.014,.5,5),mat("#a16207"),.3+qi*.05,2.0*tall,-.36,0,0,.35);
+      var qFletch=part(new THREE.ConeGeometry(.045,.13,5),accent,.39+qi*.05,2.24*tall,-.36,0,0,.35);
+      body.add(qArrow,qFletch);
+    }
+  }else if(hero.role==="Tank"){
+    /* perisai menara di punggung + tanduk bahu besar */
+    var backShield=part(new THREE.CylinderGeometry(.55,.55,.09,6),steel,0,1.55*tall,-.42,Math.PI/2);
+    var backFace=part(new THREE.CylinderGeometry(.44,.44,.11,6),main,0,1.55*tall,-.42,Math.PI/2);
+    var backGem=part(new THREE.OctahedronGeometry(.14),accent,0,1.55*tall,-.52);
+    body.add(backShield,backFace,backGem);
+  }else{ /* Fighter: sabuk botol + pelindung lengan ekstra */
+    for(var bi=0;bi<3;bi++){
+      var bottle=part(new THREE.CylinderGeometry(.05,.06,.15,7),
+        mat(["#4ade80","#38bdf8","#f472b6"][bi],{emissive:["#16a34a","#0284c7","#db2777"][bi],ei:.55,transparent:true,opacity:.92}),
+        -.24+bi*.13,.95*tall,.27);
+      body.add(bottle);
+    }
   }
   /* cincin tim di kaki + serpihan melayang */
   var baseRing=part(new THREE.TorusGeometry(.52*bulk,.045,8,28),teamM,0,.06,0,Math.PI/2);
@@ -2505,8 +3111,8 @@ function startHeroPreview(hero){
   }catch(e){}
 }
 /* ================= MENCARI LAWAN & TEMAN (MATCHMAKING) ================= */
-var BOT_NAMES_ALLY=["RakaAI","SintaAI","BayuAI","NaraAI","DimasAI","PutriAI","GalihAI","RaniAI"];
-var BOT_NAMES_ENEMY=["Vexor","Morgana","Karg","Zylo","Nyx","Drakon","Kobra","Serigala"];
+var BOT_NAMES_ALLY=["AlexAI","BellaAI","ChrisAI","DianaAI","EthanAI","FionaAI","GeorgeAI","HanaAI"];
+var BOT_NAMES_ENEMY=["Vexor","Morgana","Karg","Zylo","Nyx","Drakon","Cobra","Fenris"];
 var matchmaking=null;
 function shuffledNames(pool,count){
   var copy=pool.slice(),out=[];
@@ -3338,8 +3944,8 @@ function applyMatchResume(data){
 function ensureRenderer(){
   if(renderer3d)return renderer3d;
   renderer3d=new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
-  renderer3d.setPixelRatio(1);
-  renderer3d.shadowMap.enabled=true;
+  renderer3d.setPixelRatio(settings.quality==="high"?Math.min(window.devicePixelRatio||1,1.75):settings.quality==="medium"?Math.min(window.devicePixelRatio||1,1.25):1);
+  renderer3d.shadowMap.enabled=settings.quality!=="low";
   renderer3d.shadowMap.type=THREE.PCFShadowMap;
   renderer3d.shadowMap.autoUpdate=false; /* shadow diperbarui berkala di matchLoop */
   renderer3d.outputEncoding=THREE.sRGBEncoding;
@@ -3426,11 +4032,13 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
   });
   redSlots.forEach(function(slot,i){addHero(slot,1,i);});
   /* monster jungle + boss sungai */
-  addMonster(-40,-8,900,42,"Serigala Rimba",90);
-  addMonster(40,8,900,42,"Serigala Rimba",90);
-  addMonster(-8,-42,1050,48,"Golem Batu",110);
-  addMonster(8,42,1050,48,"Golem Batu",110);
-  addMonster(24,24,2600,72,"Raja Sungai",300);
+  addMonster(-40,-8,900,42,"Jungle Wolf",90,"wolf");
+  addMonster(40,8,900,42,"Jungle Wolf",90,"wolf");
+  addMonster(-8,-42,1050,48,"Stone Golem",110,"golem");
+  addMonster(8,42,1050,48,"Stone Golem",110,"golem");
+  addMonster(24,24,2600,72,"River King",300,"boss");
+  addMonster(-62,-38,820,46,"Ember Fox",100,"fox");
+  addMonster(62,38,1250,44,"Crystal Turtle",120,"turtle");
   if(resumeData)applyMatchResume(resumeData);
   /* HUD */
   setupSkillButtons();
@@ -3489,10 +4097,27 @@ function buildMap(scene){
   }
   /* sungai diagonal tegak lurus lane tengah: birunya hanya sungai,
      jalan lane tengah tetap batu seperti lane lain */
-  var river=new THREE.Mesh(new THREE.PlaneGeometry(300,15),
-    mat("#1f6fb8",{tex:"water",accent:"#bae6fd",seed:"sungai",rx:16,ry:1,rough:.25,metal:.1,emissive:"#155e9e",ei:.35,transparent:true,opacity:.94}));
+  /* dasar sungai: pasir + kerikil, terlihat menembus air yang transparan */
+  var riverBed=new THREE.Mesh(new THREE.PlaneGeometry(300,15.4),
+    mat("#8a7a52",{tex:"rock",accent:"#d6c491",seed:"dasar-sungai",rx:30,ry:2,rough:1}));
+  riverBed.rotation.x=-Math.PI/2;riverBed.rotation.z=-Math.PI/4;
+  riverBed.position.y=.022;riverBed.receiveShadow=true;scene.add(riverBed);
+  var riverMat=mat("#2b8fd6",{tex:"water",accent:"#bae6fd",seed:"sungai",rx:16,ry:1,rough:.25,metal:.1,emissive:"#155e9e",ei:.3,transparent:true,opacity:.56});
+  riverMat.depthWrite=false;
+  var river=new THREE.Mesh(new THREE.PlaneGeometry(300,15),riverMat);
   river.rotation.x=-Math.PI/2;river.rotation.z=-Math.PI/4;
-  river.position.y=.03;river.receiveShadow=true;scene.add(river);
+  river.position.y=.045;river.receiveShadow=true;river.renderOrder=2;scene.add(river);
+  if(match)match.riverTex=riverMat.map;
+  /* buih putih di kedua tepi sungai */
+  var foamMat=mat("#f0f9ff",{tex:"water",accent:"#ffffff",seed:"buih",rx:36,ry:1,transparent:true,opacity:.5,emissive:"#bae6fd",ei:.35});
+  foamMat.depthWrite=false;
+  [-6.9,6.9].forEach(function(off){
+    var foam=new THREE.Mesh(new THREE.PlaneGeometry(300,1.5),foamMat);
+    foam.rotation.x=-Math.PI/2;foam.rotation.z=-Math.PI/4;
+    foam.position.set(off*.7071,.055,-off*.7071);
+    foam.renderOrder=3;scene.add(foam);
+  });
+  if(match)match.riverFoam=foamMat;
   var riverBank=new THREE.Mesh(new THREE.PlaneGeometry(300,18.5),
     mat("#c2b280",{tex:"sand",accent:"#fef3c7",seed:"tepian",rx:18,ry:1,rough:1}));
   riverBank.rotation.x=-Math.PI/2;riverBank.rotation.z=-Math.PI/4;
@@ -3637,22 +4262,89 @@ function buildMap(scene){
     if(Math.hypot(x-BASE_BLUE.x,z-BASE_BLUE.z)<15||Math.hypot(x-BASE_RED.x,z-BASE_RED.z)<15)continue;
     treePts.push({x:x,z:z,s:.8+rng()*.9,hue:rng()});
   }
-  var trunkGeo=new THREE.CylinderGeometry(.28,.42,1.9,7);
-  var canopyGeo=new THREE.ConeGeometry(1.7,3.6,9);
-  var canopy2Geo=new THREE.SphereGeometry(1.45,10,8);
-  var trunks=new THREE.InstancedMesh(trunkGeo,mat("#6b4423",{tex:"bark",seed:"pohon",ry:2,rough:.95}),treePts.length);
-  var canopies=new THREE.InstancedMesh(canopyGeo,mat("#256b2e",{tex:"leaf",accent:"#4ade80",seed:"daun-pohon",rx:3,ry:3,rough:.95}),treePts.length);
-  var canopies2=new THREE.InstancedMesh(canopy2Geo,mat("#2f7d35",{tex:"leaf",accent:"#86efac",seed:"daun-pohon-2",rx:3,ry:3,rough:.95}),treePts.length);
+  /* pohon detail instanced: batang bercabang + akar, kanopi 3 lapis
+     (pohon bulat / pinus bertingkat / sakura), buah kecil, warna bervariasi */
+  var N=treePts.length;
+  var trunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.24,.46,2.2,8),
+    mat("#6b4423",{tex:"bark",seed:"pohon",ry:2,rough:.95}),N);
+  var branches=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.16,1.5,6),
+    mat("#5d3a1e",{tex:"bark",seed:"cabang",rough:.95}),N*2);
+  var roots=new THREE.InstancedMesh(new THREE.ConeGeometry(.62,.55,8),
+    mat("#54371f",{tex:"bark",seed:"akar",rough:1}),N);
+  var leafMat=mat("#2c7a38",{tex:"leaf",accent:"#4ade80",seed:"daun-pohon",rx:3,ry:3,rough:.95});
+  var canopyLow=new THREE.InstancedMesh(new THREE.SphereGeometry(1.75,11,9),leafMat,N);
+  var canopyMid=new THREE.InstancedMesh(new THREE.SphereGeometry(1.35,11,9),
+    mat("#359544",{tex:"leaf",accent:"#86efac",seed:"daun-pohon-2",rx:3,ry:3,rough:.95}),N);
+  var canopyTop=new THREE.InstancedMesh(new THREE.SphereGeometry(.92,10,8),
+    mat("#43a854",{tex:"leaf",accent:"#bbf7d0",seed:"daun-pohon-3",rx:2,ry:2,rough:.95}),N);
+  var pineMat=mat("#1e5c33",{tex:"leaf",accent:"#34d399",seed:"daun-pinus",rx:3,ry:3,rough:.95});
+  var pineLow=new THREE.InstancedMesh(new THREE.ConeGeometry(1.65,2.1,10),pineMat,N);
+  var pineMid=new THREE.InstancedMesh(new THREE.ConeGeometry(1.25,1.9,10),
+    mat("#256b3c",{tex:"leaf",accent:"#6ee7b7",seed:"daun-pinus-2",rx:3,ry:3,rough:.95}),N);
+  var pineTop=new THREE.InstancedMesh(new THREE.ConeGeometry(.82,1.7,9),
+    mat("#2f7d45",{tex:"leaf",accent:"#a7f3d0",seed:"daun-pinus-3",rx:2,ry:2,rough:.95}),N);
+  var blossom=new THREE.InstancedMesh(new THREE.SphereGeometry(1.6,11,9),
+    mat("#e88bb4",{tex:"leaf",accent:"#fbcfe8",seed:"sakura",rx:3,ry:3,rough:.9,emissive:"#9d4a70",ei:.18}),N);
+  var fruits=new THREE.InstancedMesh(new THREE.SphereGeometry(.14,7,6),
+    mat("#f59e0b",{tex:"crystal",accent:"#fde68a",seed:"buah",emissive:"#b45309",ei:.4}),N*3);
   var dummy=new THREE.Object3D();
+  var treeColor=new THREE.Color();
+  function setInst(mesh,i,x,y,z,sc,ry,rz){
+    dummy.position.set(x,y,z);
+    dummy.scale.set(sc,sc,sc);
+    dummy.rotation.set(0,ry||0,rz||0);
+    dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+  }
   treePts.forEach(function(p,i){
-    dummy.position.set(p.x,.95*p.s,p.z);dummy.scale.setScalar(p.s);dummy.rotation.y=p.hue*6.28;
-    dummy.updateMatrix();trunks.setMatrixAt(i,dummy.matrix);
-    dummy.position.y=(1.9+1.7)*p.s;dummy.updateMatrix();canopies.setMatrixAt(i,dummy.matrix);
-    dummy.position.y=(1.9+2.5)*p.s;dummy.scale.setScalar(p.s*.82);dummy.updateMatrix();
-    canopies2.setMatrixAt(i,dummy.matrix);
+    var type=p.hue<.52?0:p.hue<.86?1:2; /* 0 bulat, 1 pinus, 2 sakura */
+    var rot=p.hue*6.28;
+    setInst(trunks,i,p.x,1.1*p.s,p.z,p.s,rot);
+    setInst(roots,i,p.x,.24*p.s,p.z,p.s,rot);
+    [-1,1].forEach(function(sd,k){
+      dummy.position.set(p.x+Math.cos(rot)*sd*.55*p.s,2.35*p.s,p.z-Math.sin(rot)*sd*.55*p.s);
+      dummy.scale.setScalar(p.s);
+      dummy.rotation.set(0,rot,sd*.85);
+      dummy.updateMatrix();branches.setMatrixAt(i*2+k,dummy.matrix);
+    });
+    var zero=0.0001;
+    if(type===1){ /* pinus bertingkat */
+      setInst(pineLow,i,p.x,3.1*p.s,p.z,p.s,rot);
+      setInst(pineMid,i,p.x,4.25*p.s,p.z,p.s,rot+.4);
+      setInst(pineTop,i,p.x,5.35*p.s,p.z,p.s,rot+.8);
+      setInst(canopyLow,i,p.x,-10,p.z,zero);setInst(canopyMid,i,p.x,-10,p.z,zero);
+      setInst(canopyTop,i,p.x,-10,p.z,zero);setInst(blossom,i,p.x,-10,p.z,zero);
+    }else{
+      var off=Math.sin(rot*3)*.35*p.s;
+      setInst(canopyLow,i,p.x,3.35*p.s,p.z,p.s,rot);
+      setInst(canopyMid,i,p.x+off,4.35*p.s,p.z+off*.6,p.s,rot+.7);
+      setInst(canopyTop,i,p.x-off*.5,5.15*p.s,p.z-off*.4,p.s,rot+1.3);
+      setInst(pineLow,i,p.x,-10,p.z,zero);setInst(pineMid,i,p.x,-10,p.z,zero);
+      setInst(pineTop,i,p.x,-10,p.z,zero);
+      if(type===2)setInst(blossom,i,p.x-off,4.5*p.s,p.z+off,p.s*.9,rot+2);
+      else setInst(blossom,i,p.x,-10,p.z,zero);
+    }
+    /* variasi warna daun per pohon */
+    treeColor.setHSL(.29+p.hue*.06,.38,.76+p.hue*.2);
+    canopyLow.setColorAt(i,treeColor);
+    canopyMid.setColorAt(i,treeColor);
+    pineLow.setColorAt(i,treeColor);
+    /* buah / bunga kecil menggantung di kanopi */
+    for(var fi=0;fi<3;fi++){
+      var fa=rot+fi*2.2;
+      if(type===1)setInst(fruits,i*3+fi,p.x,-10,p.z,zero);
+      else setInst(fruits,i*3+fi,
+        p.x+Math.cos(fa)*1.45*p.s,(3.1+fi*.55)*p.s,p.z+Math.sin(fa)*1.45*p.s,p.s);
+    }
   });
-  trunks.castShadow=canopies.castShadow=true;canopies2.castShadow=false;
-  scene.add(trunks,canopies,canopies2);
+  [canopyLow,canopyMid,pineLow].forEach(function(m){
+    if(m.instanceColor)m.instanceColor.needsUpdate=true;
+  });
+  trunks.castShadow=true;
+  canopyLow.castShadow=pineLow.castShadow=true;
+  canopyMid.castShadow=canopyTop.castShadow=pineMid.castShadow=false;
+  branches.castShadow=roots.castShadow=false;
+  scene.add(trunks,branches,roots,canopyLow,canopyMid,canopyTop,
+    pineLow,pineMid,pineTop,blossom,fruits);
   var rockGeo=new THREE.DodecahedronGeometry(1,0);
   var rocks=new THREE.InstancedMesh(rockGeo,mat("#77879c",{tex:"rock",accent:"#cbd5e1",seed:"batu-jungle",rough:.95}),46);
   var placed=0;guard=0;
@@ -3757,14 +4449,43 @@ function distToLanes(x,z){
 }
 function makeHpBar(width,y){
   var group=new THREE.Group();group.position.y=y;
+  var border=new THREE.Mesh(new THREE.PlaneGeometry(width+.1,.44),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthTest:false,side:THREE.DoubleSide}));
+  border.position.z=-.012;
   var bg=new THREE.Mesh(new THREE.PlaneGeometry(width,.34),
-    new THREE.MeshBasicMaterial({color:0x0b1220,transparent:true,opacity:.78,depthTest:false,side:THREE.DoubleSide}));
+    new THREE.MeshBasicMaterial({color:0x0b1220,transparent:true,opacity:.85,depthTest:false,side:THREE.DoubleSide}));
+  /* bar hantu putih: menunjukkan damage yang baru diterima, menyusul pelan */
+  var ghost=new THREE.Mesh(new THREE.PlaneGeometry(width-.08,.24),
+    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75,depthTest:false,side:THREE.DoubleSide}));
+  ghost.position.z=.006;
   var fg=new THREE.Mesh(new THREE.PlaneGeometry(width-.08,.24),
     new THREE.MeshBasicMaterial({color:0x4ade80,transparent:true,opacity:.98,depthTest:false,side:THREE.DoubleSide}));
-  fg.position.z=.01;
-  group.add(bg,fg);
-  group.renderOrder=20;bg.renderOrder=20;fg.renderOrder=21;
-  return{group:group,fg:fg,width:width-.08};
+  fg.position.z=.012;
+  group.add(border,bg,ghost,fg);
+  group.renderOrder=20;
+  border.renderOrder=19;bg.renderOrder=20;ghost.renderOrder=21;fg.renderOrder=22;
+  return{group:group,fg:fg,ghost:ghost,width:width-.08,ghostFrac:1};
+}
+/* papan nama di atas kepala: digambar sendiri di canvas, selalu menghadap kamera */
+function makeNamePlate(mainText,subText,color,scale){
+  var cv=document.createElement("canvas");cv.width=384;cv.height=subText?112:76;
+  var x=cv.getContext("2d");
+  x.textAlign="center";x.textBaseline="middle";
+  function drawText(text,y,size,fill){
+    x.font="800 "+size+"px Rajdhani,'Segoe UI',sans-serif";
+    x.lineWidth=7;x.strokeStyle="rgba(4,9,24,.92)";x.lineJoin="round";
+    x.strokeText(text,192,y);
+    x.fillStyle=fill;x.fillText(text,192,y);
+  }
+  drawText(mainText,subText?34:38,subText?40:42,color||"#ffffff");
+  if(subText)drawText(subText,82,30,"#cfe4ff");
+  var tex=new THREE.CanvasTexture(cv);
+  tex.encoding=THREE.sRGBEncoding;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+  var w=scale||3.2;
+  sp.scale.set(w,w*cv.height/cv.width,1);
+  sp.renderOrder=23;
+  return sp;
 }
 function baseUnit(kind,team,group){
   var u={kind:kind,team:team,group:group,hp:1,maxHp:1,atk:0,def:0,speed:0,range:2,
@@ -3796,6 +4517,9 @@ function addStructure(team,kind,x,z,hp){
   u.goldValue=kind==="cannon"?220:0;u.xpValue=kind==="cannon"?160:0;
   u.hpBar=makeHpBar(kind==="cannon"?3.4:6.4,kind==="cannon"?4.9:8.4);
   group.add(u.hpBar.group);
+  u.namePlate=makeNamePlate(u.name,null,team===0?"#bae6fd":"#fecdd3",kind==="cannon"?2.9:5.2);
+  u.namePlate.position.y=kind==="cannon"?5.55:9.35;
+  group.add(u.namePlate);
   /* tidak ada perisai kristal: damage hero/minion/bot langsung mengurangi HP */
   return u;
 }
@@ -3838,6 +4562,10 @@ function addHero(slot,team,index){
   if(u.level>1)applyLevelStats(u,u.level-1);
   u.hpBar=makeHpBar(2.5,3.35);
   group.add(u.hpBar.group);
+  u.namePlate=makeNamePlate(hero.name,u.name+(u.isPlayer?" (Kamu)":""),
+    u.isPlayer?"#ffe9a8":team===0?"#bae6fd":"#fecdd3",3.1);
+  u.namePlate.position.y=4.05;
+  group.add(u.namePlate);
   var teamRing=new THREE.Mesh(new THREE.TorusGeometry(u.isPlayer?1.22:1.05,.09,8,28),
     mat(u.isPlayer?"#f5c542":team===0?"#38bdf8":"#fb4d6d",
       {tex:"crystal",accent:"#ffffff",seed:"cincin-unit",emissive:u.isPlayer?"#f5c542":team===0?"#0284c7":"#e11d48",ei:.8}));
@@ -3845,7 +4573,7 @@ function addHero(slot,team,index){
   group.add(teamRing);
   if(u.isPlayer){
     var marker=part(new THREE.ConeGeometry(.34,.62,4),
-      mat("#f5c542",{tex:"crystal",accent:"#ffffff",seed:"penanda",emissive:"#f5c542",ei:1}),0,3.95,0,Math.PI);
+      mat("#f5c542",{tex:"crystal",accent:"#ffffff",seed:"penanda",emissive:"#f5c542",ei:1}),0,4.75,0,Math.PI);
     marker.castShadow=false;
     group.add(marker);u.marker=marker;
   }
@@ -3858,43 +4586,246 @@ function applyLevelStats(u,levels){
     u.atk*=1.07;u.maxMana+=12;u.mana+=12;
   }
 }
-function addMonster(x,z,hp,atk,name,gold){
-  var group=new THREE.Group();
-  var isBoss=name==="Raja Sungai";
-  var s=isBoss?1.9:1.15;
-  var bodyM=mat(isBoss?"#0e7490":"#4d5b3a",{tex:"scales",accent:isBoss?"#67e8f9":"#a3b18a",seed:name,rx:3,ry:2,rough:.9}),
-      bellyM=mat(isBoss?"#a5f3fc":"#d9e2c0",{tex:"skin",seed:name+"-perut",rough:.85}),
-      accentM=mat(isBoss?"#67e8f9":"#a3b18a",{tex:"crystal",accent:"#ffffff",seed:name+"-aksen",emissive:isBoss?"#0891b2":"#3f6212",ei:.45});
-  var body=new THREE.Group();group.add(body);
-  var torso=part(new THREE.SphereGeometry(.85,12,10),bodyM,0,1.05,0);
-  torso.scale.set(1,.9,1.25);body.add(torso);
-  var belly=part(new THREE.SphereGeometry(.62,12,10),bellyM,0,.82,.34);
-  belly.scale.set(.82,.78,1);body.add(belly);
-  for(var ti=0;ti<4;ti++)
-    body.add(part(new THREE.ConeGeometry(.045,.17,5),bellyM,-.18+ti*.12,1.34,1.24,Math.PI));
-  body.add(part(new THREE.SphereGeometry(.48,12,10),bodyM,0,1.55,.85));
-  body.add(part(new THREE.ConeGeometry(.16,.55,7),accentM,-.3,1.95,.8,0,0,.4));
-  body.add(part(new THREE.ConeGeometry(.16,.55,7),accentM,.3,1.95,.8,0,0,-.4));
-  var eyeM=mat("#fff",{emissive:"#f43f5e",ei:1.6});
-  body.add(part(new THREE.SphereGeometry(.07,7,7),eyeM,-.18,1.62,1.28));
-  body.add(part(new THREE.SphereGeometry(.07,7,7),eyeM,.18,1.62,1.28));
-  for(var i=0;i<5;i++)
-    body.add(part(new THREE.ConeGeometry(.14,.5,6),accentM,0,1.75,-.7+i*.35,-.4));
-  [[-.55,.55],[.55,.55],[-.55,-.6],[.55,-.6]].forEach(function(p){
-    body.add(part(new THREE.CylinderGeometry(.17,.14,.85,7),bodyM,p[0],.45,p[1]));
-    body.add(part(new THREE.ConeGeometry(.07,.26,6),accentM,p[0],.1,p[1]+.22,Math.PI/2.3));
-  });
-  var tail=part(new THREE.ConeGeometry(.24,1.3,8),bodyM,0,1,-1.45,-Math.PI/2.4);
-  body.add(tail);
+/* Model hewan/monster jungle: tiap jenis bentuknya beda sungguhan.
+   Mengembalikan grup + userData.parts {body,head,tail,legs,arms} untuk animasi. */
+function buildMonsterModel(type){
+  var g=new THREE.Group();
+  var body=new THREE.Group();g.add(body);
+  var legs=[],arms=[],head=null,tail=null;
+  function leg(x,z,matL,pawM,len,thick){
+    var hip=new THREE.Group();hip.position.set(x,len,z);
+    hip.add(part(new THREE.CylinderGeometry(thick,thick*.78,len,8),matL,0,-len/2,0));
+    var paw=part(new THREE.BoxGeometry(thick*1.7,thick*.8,thick*2.4),pawM,0,-len+thick*.35,thick*.5);
+    hip.add(paw);
+    for(var ci=-1;ci<=1;ci++)
+      hip.add(part(new THREE.ConeGeometry(thick*.26,thick*1.1,5),pawM,ci*thick*.55,-len+thick*.3,thick*1.7,Math.PI/2.2));
+    body.add(hip);legs.push(hip);return hip;
+  }
+  if(type==="wolf"||type==="fox"){
+    var fox=type==="fox";
+    var fur=mat(fox?"#c2571b":"#5b5348",{tex:"fur",accent:fox?"#fbbf24":"#a8a29e",seed:type,rx:3,ry:2}),
+        furDark=mat(fox?"#7c2d12":"#38322b",{tex:"fur",accent:fox?"#ea580c":"#78716c",seed:type+"-gelap",rx:2,ry:2}),
+        cream=mat(fox?"#fff7e6":"#d6cfc2",{tex:"fur",seed:type+"-krim",rx:2,ry:2});
+    var torso=part(new THREE.SphereGeometry(.72,14,11),fur,0,1.12,-.08);
+    torso.scale.set(.92,.88,1.5);body.add(torso);
+    var chest=part(new THREE.SphereGeometry(.58,13,10),fur,0,1.18,.72);
+    chest.scale.set(.95,1,1);body.add(chest);
+    var belly=part(new THREE.SphereGeometry(.55,12,10),cream,0,.88,.25);
+    belly.scale.set(.8,.72,1.35);body.add(belly);
+    for(var ri=0;ri<6;ri++){ /* surai punggung */
+      var ridge=part(new THREE.ConeGeometry(.13,.42,6),furDark,0,1.72-ri*.045,.75-ri*.32,-.55);
+      body.add(ridge);
+    }
+    head=new THREE.Group();head.position.set(0,1.52,1.28);body.add(head);
+    var skull=part(new THREE.SphereGeometry(.42,14,11),fur,0,0,0);
+    skull.scale.set(.9,.92,1.05);head.add(skull);
+    var snout=part(new THREE.CylinderGeometry(.13,.24,.55,9),cream,0,-.1,.48,Math.PI/2.15);
+    head.add(snout);
+    head.add(part(new THREE.SphereGeometry(.085,8,7),mat("#171310"),0,-.04,.76));
+    var jaw=part(new THREE.BoxGeometry(.26,.09,.42),cream,0,-.3,.4);
+    head.add(jaw);
+    [-1,1].forEach(function(sd){
+      head.add(part(new THREE.ConeGeometry(.045,.2,5),mat("#ffffff"),sd*.13,-.28,.62,Math.PI));
+      var ear=part(new THREE.ConeGeometry(fox?.17:.13,fox?.52:.4,7),furDark,sd*.24,.42,-.06,0,0,-sd*.22);
+      var earIn=part(new THREE.ConeGeometry(fox?.09:.07,fox?.34:.26,6),cream,sd*.24,.4,.03,0,0,-sd*.22);
+      head.add(ear,earIn);
+      var eye=part(new THREE.SphereGeometry(.06,8,7),
+        mat("#fff7cc",{emissive:fox?"#f59e0b":"#f43f5e",ei:1.7}),sd*.17,.1,.36);
+      head.add(eye);
+      var cheek=part(new THREE.ConeGeometry(.13,.4,6),cream,sd*.36,-.14,.08,0,0,sd*1.15);
+      head.add(cheek);
+    });
+    leg(-.4,.68,fur,furDark,.92,.15);leg(.4,.68,fur,furDark,.92,.15);
+    leg(-.42,-.78,fur,furDark,.92,.17);leg(.42,-.78,fur,furDark,.92,.17);
+    tail=new THREE.Group();tail.position.set(0,1.3,-1.12);body.add(tail);
+    if(fox){ /* ekor lebat berujung api */
+      var tailMain=part(new THREE.ConeGeometry(.34,1.35,10),fur,0,.32,-.42,-1.95);
+      var tailTip=part(new THREE.ConeGeometry(.2,.55,9),
+        mat("#fde68a",{tex:"crystal",accent:"#ffffff",seed:"ekor-api",emissive:"#f59e0b",ei:.95}),0,.72,-.95,-1.95);
+      tail.add(tailMain,tailTip);
+    }else{
+      var tailMain2=part(new THREE.CylinderGeometry(.09,.15,.95,8),furDark,0,.3,-.36,-1.15);
+      var tailTip2=part(new THREE.ConeGeometry(.14,.4,7),cream,0,.62,-.72,-1.15);
+      tail.add(tailMain2,tailTip2);
+    }
+    if(!fox){ /* kalung duri serigala */
+      var collar=part(new THREE.TorusGeometry(.46,.06,7,16),mat("#292524",{tex:"metal",seed:"kalung"}),0,1.34,1.02,Math.PI/2.5);
+      body.add(collar);
+      for(var si=0;si<7;si++){
+        var sa=si/7*Math.PI*2;
+        body.add(part(new THREE.ConeGeometry(.045,.2,5),mat("#d6d3d1",{tex:"metal",seed:"duri"}),
+          Math.cos(sa)*.46,1.34+Math.sin(sa)*.4,1.02+Math.sin(sa)*.14,Math.sin(sa),0,-Math.cos(sa)));
+      }
+    }
+  }else if(type==="golem"){
+    var rock=mat("#5c5648",{tex:"rock",accent:"#a3b18a",seed:"golem",rx:3,ry:2}),
+        rockDark=mat("#3f3a30",{tex:"rock",seed:"golem-gelap",rx:2,ry:2}),
+        moss=mat("#4d7c0f",{tex:"leaf",accent:"#a3e635",seed:"lumut",rx:2,ry:2}),
+        crystal=mat("#a3e635",{tex:"crystal",accent:"#ffffff",seed:"golem-kristal",emissive:"#65a30d",ei:.8});
+    leg(-.42,0,rockDark,rock,.95,.3);leg(.42,0,rockDark,rock,.95,.3);
+    var torsoG=part(new THREE.SphereGeometry(.95,13,11),rock,0,1.85,0);
+    torsoG.scale.set(1.12,1.05,.88);body.add(torsoG);
+    var bellyPlate=part(new THREE.SphereGeometry(.62,12,10),rockDark,0,1.7,.52);
+    bellyPlate.scale.set(.95,1.05,.55);body.add(bellyPlate);
+    var core=part(new THREE.OctahedronGeometry(.24),crystal,0,1.95,.88);
+    body.add(core);g.userData.core=core;
+    for(var mi=0;mi<7;mi++){
+      var mossBall=part(new THREE.SphereGeometry(.17+((mi*37)%10)/55,8,7),moss,
+        Math.sin(mi*2.4)*.85,2.35+Math.cos(mi*1.7)*.4,Math.cos(mi*2.4)*.55);
+      mossBall.scale.y=.55;body.add(mossBall);
+    }
+    for(var ci2=0;ci2<4;ci2++){
+      var spike=part(new THREE.ConeGeometry(.15,.62-ci2*.08,6),crystal,
+        (ci2-1.5)*.34,2.85,-.25-Math.abs(ci2-1.5)*.12,-.35,0,(ci2-1.5)*-.18);
+      body.add(spike);
+    }
+    head=new THREE.Group();head.position.set(0,2.95,.18);body.add(head);
+    var headRock=part(new THREE.SphereGeometry(.42,11,9),rock,0,0,0);
+    headRock.scale.set(1,.92,.95);head.add(headRock);
+    var brow=part(new THREE.BoxGeometry(.62,.14,.2),rockDark,0,.16,.34);
+    head.add(brow);
+    [-1,1].forEach(function(sd){
+      head.add(part(new THREE.SphereGeometry(.065,8,7),
+        mat("#ecfccb",{emissive:"#84cc16",ei:1.9}),sd*.16,.02,.38));
+      head.add(part(new THREE.ConeGeometry(.05,.24,5),mat("#fefce8"),sd*.18,-.34,.3,Math.PI));
+    });
+    head.add(part(new THREE.BoxGeometry(.4,.12,.16),rockDark,0,-.3,.3));
+    [-1,1].forEach(function(sd){
+      var shoulder=new THREE.Group();shoulder.position.set(sd*1.05,2.35,0);body.add(shoulder);
+      var padG=part(new THREE.SphereGeometry(.46,11,9),rock,0,.05,0);
+      padG.scale.set(1,.8,1);shoulder.add(padG);
+      shoulder.add(part(new THREE.ConeGeometry(.13,.5,6),crystal,sd*.18,.48,0,0,0,-sd*.35));
+      shoulder.add(part(new THREE.CylinderGeometry(.26,.21,1.05,9),rock,sd*.14,-.62,0,0,0,sd*.1));
+      var fist=part(new THREE.SphereGeometry(.4,11,9),rockDark,sd*.24,-1.32,.05);
+      fist.scale.set(1,.88,1.12);shoulder.add(fist);
+      for(var fi=0;fi<3;fi++)
+        shoulder.add(part(new THREE.SphereGeometry(.13,7,6),rock,sd*.24+(fi-1)*.2,-1.5,.36));
+      shoulder.rotation.z=sd*.16;
+      arms.push(shoulder);
+    });
+  }else if(type==="turtle"){
+    var shellM=mat("#0f766e",{tex:"scales",accent:"#5eead4",seed:"kura",rx:4,ry:3}),
+        skinT=mat("#3f6212",{tex:"skin",seed:"kura-kulit",rx:2,ry:2}),
+        bellyT=mat("#fef3c7",{tex:"skin",seed:"kura-perut"}),
+        crystalT=mat("#2dd4bf",{tex:"crystal",accent:"#ffffff",seed:"kura-kristal",emissive:"#0d9488",ei:.85});
+    var bellyShell=part(new THREE.SphereGeometry(.95,14,10),bellyT,0,.62,0);
+    bellyShell.scale.set(1,.55,1.25);body.add(bellyShell);
+    var shell=part(new THREE.SphereGeometry(1.02,16,12),shellM,0,.92,-.08);
+    shell.scale.set(1,.72,1.28);body.add(shell);
+    var rim=part(new THREE.TorusGeometry(1.0,.11,9,26),mat("#134e4a",{tex:"scales",accent:"#2dd4bf",seed:"kura-tepi",rx:6,ry:1}),0,.72,-.08,Math.PI/2);
+    rim.scale.set(1,1.28,1);body.add(rim);
+    for(var ti=0;ti<7;ti++){
+      var ta=ti/7*Math.PI*2;
+      var tSpike=part(new THREE.ConeGeometry(.14,.52,6),crystalT,
+        Math.cos(ta)*.62,1.52-Math.abs(Math.sin(ta))*.22,-.08+Math.sin(ta)*.82,
+        Math.sin(ta)*.4,0,-Math.cos(ta)*.4);
+      body.add(tSpike);
+    }
+    var centerGem=part(new THREE.OctahedronGeometry(.26),crystalT,0,1.78,-.08);
+    body.add(centerGem);g.userData.core=centerGem;
+    head=new THREE.Group();head.position.set(0,.92,1.32);body.add(head);
+    head.add(part(new THREE.CylinderGeometry(.2,.26,.55,9),skinT,0,-.08,-.28,Math.PI/2.3));
+    var tHead=part(new THREE.SphereGeometry(.34,13,10),skinT,0,.08,.12);
+    tHead.scale.set(.92,.88,1.1);head.add(tHead);
+    head.add(part(new THREE.SphereGeometry(.07,8,7),mat("#365314"),0,-.02,.48));
+    [-1,1].forEach(function(sd){
+      head.add(part(new THREE.SphereGeometry(.055,8,7),
+        mat("#fef9c3",{emissive:"#eab308",ei:1.5}),sd*.15,.2,.38));
+      head.add(part(new THREE.ConeGeometry(.07,.3,6),crystalT,sd*.2,.42,-.02,0,0,-sd*.3));
+    });
+    leg(-.78,.72,skinT,skinT,.62,.2);leg(.78,.72,skinT,skinT,.62,.2);
+    leg(-.8,-.82,skinT,skinT,.62,.22);leg(.8,-.82,skinT,skinT,.62,.22);
+    tail=new THREE.Group();tail.position.set(0,.68,-1.3);body.add(tail);
+    tail.add(part(new THREE.ConeGeometry(.16,.62,8),skinT,0,-.05,-.28,-Math.PI/2.2));
+  }else{ /* boss: River King, naga sungai bermahkota */
+    var scaleM=mat("#0e7490",{tex:"scales",accent:"#67e8f9",seed:"raja-sungai",rx:4,ry:3}),
+        bellyB=mat("#cffafe",{tex:"skin",seed:"raja-perut",rx:2,ry:2}),
+        finM=mat("#22d3ee",{tex:"crystal",accent:"#ffffff",seed:"sirip",emissive:"#0891b2",ei:.65,transparent:true,opacity:.92}),
+        goldM=mat("#f5c542",{tex:"metal",seed:"mahkota",emissive:"#b97e10",ei:.35});
+    var torsoB=part(new THREE.SphereGeometry(.92,15,12),scaleM,0,1.25,-.15);
+    torsoB.scale.set(.95,.92,1.55);body.add(torsoB);
+    var bellyBoss=part(new THREE.SphereGeometry(.7,13,10),bellyB,0,.95,.3);
+    bellyBoss.scale.set(.78,.75,1.4);body.add(bellyBoss);
+    for(var fi2=0;fi2<7;fi2++){ /* sirip punggung */
+      var fin=part(new THREE.ConeGeometry(.17,.66-Math.abs(fi2-3)*.07,6),finM,
+        0,2.08-Math.abs(fi2-3)*.06,.95-fi2*.36,-.5);
+      fin.scale.z=.45;body.add(fin);
+    }
+    head=new THREE.Group();head.position.set(0,1.95,1.55);body.add(head);
+    head.add(part(new THREE.CylinderGeometry(.3,.44,.8,10),scaleM,0,-.32,-.42,.75));
+    var skullB=part(new THREE.SphereGeometry(.5,15,12),scaleM,0,0,0);
+    skullB.scale.set(.92,.9,1.15);head.add(skullB);
+    var snoutB=part(new THREE.CylinderGeometry(.2,.32,.66,10),bellyB,0,-.14,.62,Math.PI/2.12);
+    head.add(snoutB);
+    [-1,1].forEach(function(sd){
+      head.add(part(new THREE.SphereGeometry(.07,8,7),mat("#083344"),sd*.12,.02,1.0));
+      head.add(part(new THREE.ConeGeometry(.05,.26,5),mat("#ffffff"),sd*.17,-.4,.82,Math.PI));
+      head.add(part(new THREE.ConeGeometry(.05,.2,5),mat("#ffffff"),sd*.2,-.38,.5,Math.PI));
+      var horn=part(new THREE.ConeGeometry(.11,.72,7),goldM,sd*.34,.48,-.18,-.55,0,-sd*.35);
+      head.add(horn);
+      var earFin=part(new THREE.ConeGeometry(.2,.55,6),finM,sd*.52,.05,-.1,0,0,sd*1.25);
+      earFin.scale.z=.4;head.add(earFin);
+      head.add(part(new THREE.SphereGeometry(.075,8,7),
+        mat("#fef9c3",{emissive:"#facc15",ei:1.9}),sd*.22,.16,.44));
+      /* kumis naga */
+      var whisker=part(new THREE.CylinderGeometry(.018,.03,.85,5),goldM,sd*.42,-.18,.72,.5,0,sd*1.05);
+      head.add(whisker);
+    });
+    /* mahkota emas */
+    var crownBase=part(new THREE.CylinderGeometry(.34,.38,.2,10,1,true),goldM,0,.52,-.02);
+    crownBase.material.side=THREE.DoubleSide;head.add(crownBase);
+    for(var cri=0;cri<5;cri++){
+      var cra=cri/5*Math.PI*2;
+      head.add(part(new THREE.ConeGeometry(.075,.3,5),goldM,
+        Math.cos(cra)*.33,.76,-.02+Math.sin(cra)*.33));
+    }
+    head.add(part(new THREE.OctahedronGeometry(.11),
+      mat("#fb4d6d",{tex:"crystal",accent:"#ffffff",seed:"mahkota-permata",emissive:"#e11d48",ei:.9}),0,.54,.37));
+    leg(-.55,.85,scaleM,bellyB,1.05,.2);leg(.55,.85,scaleM,bellyB,1.05,.2);
+    leg(-.58,-.95,scaleM,bellyB,1.05,.22);leg(.58,-.95,scaleM,bellyB,1.05,.22);
+    tail=new THREE.Group();tail.position.set(0,1.3,-1.5);body.add(tail);
+    for(var tsi=0;tsi<4;tsi++){
+      var seg=part(new THREE.SphereGeometry(.42-tsi*.085,11,9),scaleM,
+        Math.sin(tsi*1.1)*.22,.12+tsi*.16,-.34-tsi*.52);
+      seg.scale.set(.9,.85,1.25);tail.add(seg);
+      var tFin=part(new THREE.ConeGeometry(.13,.44-tsi*.06,6),finM,
+        Math.sin(tsi*1.1)*.22,.52+tsi*.16,-.34-tsi*.52,-.5);
+      tFin.scale.z=.45;tail.add(tFin);
+    }
+    var pearl=part(new THREE.SphereGeometry(.2,13,11),
+      mat("#ecfeff",{tex:"crystal",accent:"#67e8f9",seed:"mutiara",emissive:"#22d3ee",ei:1.0}),0,2.9,.9);
+    pearl.castShadow=false;body.add(pearl);g.userData.core=pearl;
+  }
+  g.userData.parts={body:body,head:head,tail:tail,legs:legs,arms:arms,
+    armR:arms[1]||null,armL:arms[0]||null,legL:legs[0]||null,legR:legs[1]||null,shards:null};
+  return g;
+}
+function addMonster(x,z,hp,atk,name,gold,type){
+  type=type||"wolf";
+  var isBoss=type==="boss";
+  var s=isBoss?1.72:type==="golem"?1.22:type==="turtle"?1.18:type==="fox"?1.02:1.14;
+  var group=buildMonsterModel(type);
   group.scale.setScalar(s);
   group.position.set(x,0,z);
   var u=baseUnit("monster",2,group);
-  u.hp=u.maxHp=hp;u.atk=atk;u.def=.15;u.speed=4.6;u.range=2.6*s;u.atkSpeed=.8;
-  u.radius=.95*s;u.name=name;u.goldValue=gold;u.xpValue=isBoss?260:95;
-  u.home={x:x,z:z};u.isBoss=isBoss;
-  u.hpBar=makeHpBar(isBoss?4:2.8,isBoss?3.4:2.9);
+  u.hp=u.maxHp=hp;u.atk=atk;u.def=isBoss?.2:.15;u.speed=isBoss?4.2:type==="turtle"?3.6:4.6;
+  u.range=2.6*s;u.atkSpeed=.8;
+  u.radius=(type==="golem"?1.25:1.0)*s;u.name=name;u.goldValue=gold;
+  u.xpValue=isBoss?260:95;
+  u.home={x:x,z:z};u.isBoss=isBoss;u.monsterType=type;
+  var headTop=(isBoss?4.35:type==="golem"?3.85:type==="turtle"?2.35:2.35)*s;
+  u.hpBar=makeHpBar((isBoss?4.6:3.0)/s,headTop/s);
   group.add(u.hpBar.group);
-  group.userData.parts={body:body,armR:null,armL:null,legL:null,legR:null,head:body,shards:null};
+  u.namePlate=makeNamePlate(name,isBoss?"River Boss · Hadiah Besar":"Jungle Monster",
+    isBoss?"#fde68a":"#ffffff",(isBoss?4.4:3.4)/s);
+  u.namePlate.position.y=(headTop+.78)/s;
+  group.add(u.namePlate);
+  /* lingkaran penanda kamp di tanah */
+  var campRing=new THREE.Mesh(new THREE.TorusGeometry(2.5/s,.07/s,8,30),
+    mat(isBoss?"#f5c542":"#a3e635",{tex:"crystal",accent:"#ffffff",seed:"kamp-"+type,
+      emissive:isBoss?"#b97e10":"#4d7c0f",ei:.55,transparent:true,opacity:.8}));
+  campRing.rotation.x=Math.PI/2;campRing.position.y=.06/s;campRing.castShadow=false;
+  group.add(campRing);
   return u;
 }
 var MAX_MINIONS_PER_TEAM=14,MAX_MINIONS_PER_LANE=5;
@@ -3939,7 +4870,8 @@ function spawnMinionWave(){
 }
 /* ================= VFX ================= */
 function spawnParticles(x,y,z,color,count,speed,life,size,gravity){
-  if(!match)return;
+  if(!match||!settings.particles)return;
+  if(settings.quality==="low")count=Math.ceil((count||10)*.45);
   count=count||10;speed=speed||5;life=life||.55;size=size||.16;
   for(var i=0;i<count;i++){
     if(match.particles.length>140)break;
@@ -4081,6 +5013,7 @@ function dealDamage(source,target,amount,opts){
   if(target.kind==="monster"&&source&&source.kind==="hero"){
     target.aggro=source;
   }
+  if(target.isPlayer)buzz(28);
   if(target.hp<=0)killUnit(source,target);
   return dmg;
 }
@@ -4183,6 +5116,7 @@ function killUnit(source,target){
       sfx(220,.5,"sawtooth",.07,110);
     }
     if(source&&source.isPlayer){
+      buzz(45);
       match.kills++;
       spawnFloater(tp.x,3.4,tp.z,"+"+target.goldValue+" gold","gold");
       sfx(1175,.18,"triangle",.09,1568);
@@ -4242,7 +5176,7 @@ function killUnit(source,target){
         match.units.forEach(function(u){
           if(u.kind==="hero"&&u.team===0&&!u.dead){u.buffT=Math.max(u.buffT,12);gainXp(u,80);}
         });
-        showFeed("Berkat Raja Sungai! Timmu lebih kuat 12 detik!");
+        showFeed("Berkat River King! Timmu lebih kuat 12 detik!");
       }
     }
     target.respawnT=target.isBoss?75:45;
@@ -4820,8 +5754,41 @@ function animateUnit(u,dt){
   if(u.group.userData.orb)u.group.userData.orb.rotation.y=t*3.2;
   if(u.group.userData.orbRing)u.group.userData.orbRing.rotation.z=t*2.4;
   if(u.marker){
-    u.marker.position.y=3.95+Math.sin(t*3.4)*.14;
+    u.marker.position.y=4.75+Math.sin(t*3.4)*.14;
     u.marker.rotation.y=t*2.6;
+  }
+  /* detail animasi: rune/halo/syal hero, kaki-ekor-kepala hewan */
+  if(u.group.userData.runeRing){
+    u.group.userData.runeRing.rotation.z=t*1.6+u.walkPhase;
+    u.group.userData.runeRing.position.y=1.75+Math.sin(t*2.4+u.walkPhase)*.06;
+  }
+  if(u.group.userData.halo){
+    u.group.userData.halo.rotation.z=t*1.2;
+    u.group.userData.halo.position.y=.52+Math.sin(t*2.8+u.walkPhase)*.035;
+  }
+  if(u.group.userData.scarfTail)
+    u.group.userData.scarfTail.rotation.x=.3+(u.moving?.45:Math.sin(t*2.6+u.walkPhase)*.12);
+  if(u.kind==="hero"&&parts.head&&!attacking)
+    parts.head.rotation.y=Math.sin(t*.9+u.walkPhase)*.14;
+  if(u.kind==="monster"){
+    var mSwing=u.moving?Math.sin(u.walkPhase*1.15)*.55:Math.sin(t*2+u.walkPhase)*.04;
+    if(parts.legs)parts.legs.forEach(function(lg,li){
+      lg.rotation.x=(li%2===0?mSwing:-mSwing);
+    });
+    if(parts.arms)parts.arms.forEach(function(ar,ai){
+      ar.rotation.x=attacking?-1.5+Math.sin(Math.min(1,u.animT/.46)*Math.PI)*1.9
+        :(u.moving?(ai===0?-mSwing*.7:mSwing*.7):Math.sin(t*1.8+u.walkPhase)*.06);
+    });
+    if(parts.tail)parts.tail.rotation.y=Math.sin(t*(u.moving?6:2.6)+u.walkPhase)*.32;
+    if(parts.head){
+      parts.head.rotation.x=attacking?Math.sin(Math.min(1,u.animT/.46)*Math.PI)*.5
+        :Math.sin(t*1.7+u.walkPhase)*.06;
+      parts.head.rotation.y=u.moving?0:Math.sin(t*.8+u.walkPhase)*.22;
+    }
+    if(u.group.userData.core){
+      u.group.userData.core.rotation.y=t*2.2;
+      if(u.isBoss)u.group.userData.core.position.y=2.9+Math.sin(t*2.5)*.14;
+    }
   }
   if(u.stunT>0&&Math.random()<dt*7)
     spawnParticles(p.x,3,p.z,"#fde047",2,1.6,.55,.13,1);
@@ -4856,12 +5823,22 @@ function animateUnit(u,dt){
 var _tmpQuat=null;
 function updateHpBar(u){
   if(!_tmpQuat)_tmpQuat=new THREE.Quaternion();
+  if(u.namePlate)u.namePlate.visible=!u.dead&&settings.showNames;
   if(!u.hpBar)return;
-  u.hpBar.group.visible=!u.dead;
+  u.hpBar.group.visible=!u.dead&&settings.showHp;
   if(u.dead)return;
   var frac=Math.max(0,u.hp/u.maxHp);
   u.hpBar.fg.scale.x=Math.max(.001,frac);
   u.hpBar.fg.position.x=-(u.hpBar.width*(1-frac))/2;
+  /* bar hantu menyusul turun pelan-pelan setelah kena damage */
+  if(u.hpBar.ghost){
+    if(u.hpBar.ghostFrac===undefined||frac>u.hpBar.ghostFrac)u.hpBar.ghostFrac=frac;
+    else u.hpBar.ghostFrac=Math.max(frac,u.hpBar.ghostFrac-.006);
+    var gf=Math.max(.001,u.hpBar.ghostFrac);
+    u.hpBar.ghost.scale.x=gf;
+    u.hpBar.ghost.position.x=-(u.hpBar.width*(1-gf))/2;
+    u.hpBar.ghost.visible=u.hpBar.ghostFrac>frac+.005;
+  }
   u.hpBar.fg.material.color.set(
     u.team===2?"#facc15":u.isPlayer?"#4ade80":u.team===0?"#38bdf8":"#fb4d6d");
   /* bar tidak ikut berputar bersama grup unit */
@@ -5105,14 +6082,33 @@ function matchLoop(ts){
   separateUnits(dt);
   updateProjectiles(dt);
   updateFx(dt);
+  /* aliran sungai bergerak + buih berdenyut */
+  if(match.riverTex)match.riverTex.offset.x=(match.time*.045)%1;
+  if(match.riverFoam)match.riverFoam.opacity=.42+Math.sin(match.time*2.2)*.12;
+  /* cipratan & ripple: hero/minion/hewan yang berjalan di sungai */
+  match.units.forEach(function(u){
+    if(u.dead||(u.kind!=="hero"&&u.kind!=="minion"&&u.kind!=="monster"))return;
+    var up=unitPos(u);
+    var inRiver=Math.abs(up.x-up.z)<10.4&&distToLanes(up.x,up.z)>8.6;
+    if(!inRiver){u.splashT=0;return;}
+    u.splashT=(u.splashT||0)-dt;
+    if(u.splashT>0)return;
+    u.splashT=u.moving?.2:.55;
+    spawnRing(up.x,up.z,"#bae6fd",u.moving?1.9:1.3,.65,.09);
+    if(u.moving&&settings.particles)
+      spawnParticles(up.x,.25,up.z,"#e0f2fe",u.kind==="hero"?7:4,1.7,.45,.11,-6.5);
+    if(u.isPlayer&&u.moving)sfx(520+Math.random()*160,.09,"sine",.018,300);
+  });
   /* kamera mengikuti pemain */
   var pp=unitPos(match.player);
   var camX=Math.max(-MAP_HALF+16,Math.min(MAP_HALF-16,pp.x));
   var camZ=Math.max(-MAP_HALF+12,Math.min(MAP_HALF-20,pp.z));
   if(match.shake>0)match.shake-=dt;
-  var shakeX=match.shake>0?(Math.random()-.5)*match.shake*1.6:0;
-  var shakeZ=match.shake>0?(Math.random()-.5)*match.shake*1.6:0;
-  match.camera.position.set(camX+shakeX,31,camZ+20.5+shakeZ);
+  var shakeX=(settings.shake&&match.shake>0)?(Math.random()-.5)*match.shake*1.6:0;
+  var shakeZ=(settings.shake&&match.shake>0)?(Math.random()-.5)*match.shake*1.6:0;
+  var camH=settings.cameraDist==="near"?25.5:settings.cameraDist==="far"?37:31;
+  var camBack=settings.cameraDist==="near"?16.5:settings.cameraDist==="far"?24.5:20.5;
+  match.camera.position.set(camX+shakeX,camH,camZ+camBack+shakeZ);
   match.camera.lookAt(camX,0,camZ-3);
   match.sun.position.set(pp.x+45,80,pp.z+25);
   match.sun.target.position.set(pp.x,0,pp.z);
@@ -5326,6 +6322,70 @@ function minimapBackground(W){
   match.minimapBg=cv;
   return cv;
 }
+/* logo hewan jungle untuk minimap: semua digambar dengan path canvas */
+function drawMonsterIcon(ctx,type,x,y,r,dead){
+  ctx.save();ctx.translate(x,y);
+  ctx.beginPath();ctx.arc(0,0,r,0,6.29);
+  ctx.fillStyle=dead?"rgba(30,34,44,.82)":type==="boss"?"rgba(120,72,4,.92)":"rgba(20,42,24,.92)";
+  ctx.fill();
+  ctx.lineWidth=2;ctx.strokeStyle=dead?"rgba(148,163,184,.7)":type==="boss"?"#f5c542":"#a3e635";
+  ctx.stroke();
+  ctx.globalAlpha=dead?.45:1;
+  var u=r/11;ctx.scale(u,u);
+  if(type==="wolf"||type==="fox"){
+    ctx.fillStyle=type==="fox"?"#fb923c":"#d6d3d1";
+    ctx.beginPath(); /* telinga + kepala */
+    ctx.moveTo(-6.5,-7.5);ctx.lineTo(-3.4,-2.6);ctx.lineTo(3.4,-2.6);ctx.lineTo(6.5,-7.5);
+    ctx.lineTo(5.6,1.5);ctx.lineTo(2.2,6.8);ctx.lineTo(-2.2,6.8);ctx.lineTo(-5.6,1.5);
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle=type==="fox"?"#fff7e6":"#78716c";
+    ctx.beginPath();ctx.moveTo(-2.6,2.4);ctx.lineTo(2.6,2.4);ctx.lineTo(0,7.2);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#171310";
+    ctx.beginPath();ctx.arc(-2.7,-.6,1.05,0,6.29);ctx.arc(2.7,-.6,1.05,0,6.29);ctx.fill();
+    ctx.beginPath();ctx.arc(0,4.6,1.15,0,6.29);ctx.fill();
+  }else if(type==="golem"){
+    ctx.fillStyle="#a8a29e";
+    ctx.beginPath();
+    for(var gi=0;gi<6;gi++){
+      var ga=gi/6*Math.PI*2-Math.PI/2;
+      var gx=Math.cos(ga)*7.4,gy=Math.sin(ga)*7.4;
+      if(gi===0)ctx.moveTo(gx,gy);else ctx.lineTo(gx,gy);
+    }
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle="#65a30d";
+    ctx.beginPath();ctx.moveTo(-4,-6.4);ctx.lineTo(0,-9);ctx.lineTo(4,-6.4);ctx.lineTo(1.6,-4.4);ctx.lineTo(-1.6,-4.4);ctx.closePath();ctx.fill();
+    ctx.fillStyle="#ecfccb";
+    ctx.beginPath();ctx.arc(-2.6,-.4,1.25,0,6.29);ctx.arc(2.6,-.4,1.25,0,6.29);ctx.fill();
+    ctx.strokeStyle="#44403c";ctx.lineWidth=1.7;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(-3.4,3.6);ctx.lineTo(3.4,3.6);ctx.stroke();
+  }else if(type==="turtle"){
+    ctx.fillStyle="#2dd4bf";
+    ctx.beginPath();ctx.arc(0,1.4,7.2,Math.PI,0);ctx.closePath();ctx.fill();
+    ctx.strokeStyle="#0f766e";ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.moveTo(-7.2,1.4);ctx.lineTo(7.2,1.4);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,-5.8);ctx.lineTo(0,1.4);ctx.moveTo(-4.6,-3.6);ctx.lineTo(-3.4,1.4);
+    ctx.moveTo(4.6,-3.6);ctx.lineTo(3.4,1.4);ctx.stroke();
+    ctx.fillStyle="#a3e635";
+    ctx.beginPath();ctx.arc(6.4,3.4,2.5,0,6.29);ctx.fill();
+    ctx.fillStyle="#171310";
+    ctx.beginPath();ctx.arc(7.1,2.9,.65,0,6.29);ctx.fill();
+    ctx.fillStyle="#5eead4";
+    ctx.beginPath();ctx.moveTo(-2.2,-5.4);ctx.lineTo(0,-8.6);ctx.lineTo(2.2,-5.4);ctx.closePath();ctx.fill();
+  }else{ /* boss: mahkota + gelombang sungai */
+    ctx.fillStyle="#facc15";ctx.strokeStyle="#92600a";ctx.lineWidth=1.4;
+    ctx.beginPath();
+    ctx.moveTo(-7.6,2.6);ctx.lineTo(-8.4,-4.6);ctx.lineTo(-3.6,.4);
+    ctx.lineTo(0,-7.2);ctx.lineTo(3.6,.4);ctx.lineTo(8.4,-4.6);ctx.lineTo(7.6,2.6);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle="#e11d48";
+    ctx.beginPath();ctx.arc(0,-.6,1.7,0,6.29);ctx.fill();
+    ctx.strokeStyle="#67e8f9";ctx.lineWidth=2.1;ctx.lineCap="round";
+    ctx.beginPath();
+    ctx.moveTo(-7.4,6.4);ctx.quadraticCurveTo(-3.7,3.8,0,6.4);
+    ctx.quadraticCurveTo(3.7,9,7.4,6.4);ctx.stroke();
+  }
+  ctx.restore();
+}
 function drawMinimap(){
   var canvas=$("minimap"),ctx=canvas.getContext("2d");
   var W=canvas.width;
@@ -5358,6 +6418,8 @@ function drawMinimap(){
       ctx.closePath();ctx.fill();ctx.stroke();
       ctx.fillStyle="rgba(255,255,255,.9)";
       ctx.beginPath();ctx.arc(mx(p.x),mz(p.z),2.4,0,6.29);ctx.fill();
+    }else if(u.kind==="monster"){
+      drawMonsterIcon(ctx,u.monsterType||"wolf",mx(p.x),mz(p.z),u.isBoss?15:11.5,u.dead);
     }else if(u.dead){
       return;
     }else if(u.kind==="hero"){
@@ -5377,13 +6439,6 @@ function drawMinimap(){
       ctx.beginPath();ctx.arc(mx(p.x),mz(p.z),3.1,0,6.29);
       ctx.fillStyle=u.team===0?"#93c5fd":"#fda4af";ctx.fill();
       ctx.lineWidth=1;ctx.strokeStyle="rgba(10,16,32,.75)";ctx.stroke();
-    }else if(u.kind==="monster"&&u.isBoss){
-      var bx=mx(p.x),by=mz(p.z);
-      ctx.fillStyle="#facc15";ctx.strokeStyle="#92600a";ctx.lineWidth=1.6;
-      ctx.beginPath();
-      ctx.moveTo(bx-9,by+7);ctx.lineTo(bx-10,by-5);ctx.lineTo(bx-4,by+1);
-      ctx.lineTo(bx,by-9);ctx.lineTo(bx+4,by+1);ctx.lineTo(bx+10,by-5);
-      ctx.lineTo(bx+9,by+7);ctx.closePath();ctx.fill();ctx.stroke();
     }
   });
 }
@@ -5433,7 +6488,10 @@ function drawMinimap(){
     if(d>max){dx=dx/d*max;dy=dy/d*max;}
     setKnob(dx,dy);
     if(match){
-      match.joy.x=dx/max;match.joy.z=dy/max;match.joy.active=true;
+      var sens=(settings.joySens||100)/100;
+      var jx=dx/max*sens,jz=dy/max*sens,jl=Math.hypot(jx,jz);
+      if(jl>1){jx/=jl;jz/=jl;}
+      match.joy.x=jx;match.joy.z=jz;match.joy.active=true;
     }
   }
   joy.addEventListener("pointerdown",function(e){
@@ -5929,6 +6987,7 @@ $("btn-result-lobby").addEventListener("click",function(){
 });
 /* ================= MULAI ================= */
 buildLobbyMenu();
+applySettings();
 renderAccountAvatars();
 if(account){
   /* akun sudah ada: lanjutkan draft/pertandingan yang terputus reload bila
