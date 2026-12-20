@@ -1198,6 +1198,249 @@ body.mm-right .controls-help{top:calc(212px + env(safe-area-inset-top,0px))}
     bottom:calc(128px + var(--bottom-pad))}
   .plate-bars{width:min(158px,30vw)}
 }
+
+/* ---------- pemberitahuan kill berprofil + ultimate terbuka ---------- */
+#kill-banner,#ult-banner{position:absolute;left:50%;transform:translate(-50%,-18px) scale(.94);
+  z-index:16;opacity:0;visibility:hidden;pointer-events:none;text-align:center;
+  transition:opacity .22s,transform .22s,visibility .22s;max-width:94vw}
+#kill-banner{top:calc(66px + env(safe-area-inset-top,0px))}
+#ult-banner{top:16%}
+#kill-banner.show,#ult-banner.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.kb-card{display:flex;align-items:center;gap:12px;padding:9px 18px 9px 10px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(10,23,56,.92),rgba(30,16,52,.92),rgba(56,10,24,.92));
+  border:1.5px solid rgba(245,197,66,.65);box-shadow:0 14px 38px rgba(0,0,0,.55)}
+.kb-card.player-kill{border-color:var(--gold);box-shadow:0 0 34px rgba(245,197,66,.55),0 14px 38px rgba(0,0,0,.55)}
+.kb-card.player-death{border-color:rgba(251,77,109,.8)}
+.kb-side{display:flex;align-items:center;gap:9px;min-width:0}
+.kb-side img,.kb-fallback{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;background:#12265a;
+  border:3px solid var(--blue);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.kb-side.red img,.kb-side.red .kb-fallback{border-color:var(--red)}
+.kb-fallback{display:flex;align-items:center;justify-content:center;color:#fff}
+.kb-fallback svg{width:28px;height:28px}
+.kb-names{text-align:left;min-width:0}
+.kb-names b{display:block;font-size:16px;line-height:1.05;white-space:nowrap}
+.kb-names span{display:block;font-size:12px;font-weight:800;color:var(--muted);line-height:1.1;white-space:nowrap}
+.kb-mid{text-align:center;flex:none;padding:0 2px}
+.kb-mid .kb-label{font-family:"Chakra Petch",sans-serif;font-weight:800;font-size:19px;letter-spacing:.6px;
+  color:var(--gold2);text-shadow:0 2px 10px rgba(245,197,66,.6);line-height:1.05;white-space:nowrap}
+.kb-mid .kb-sub{font-size:12px;font-weight:800;color:#dbe7ff;line-height:1.15;white-space:nowrap}
+.kb-mid .inline-ic{color:var(--gold)}
+.kb-mid .inline-ic svg{width:20px;height:20px}
+.ult-card{display:flex;align-items:center;gap:14px;padding:12px 26px 12px 14px;border-radius:22px;
+  background:radial-gradient(circle at 50% -40%,rgba(245,197,66,.55),transparent 62%),
+  linear-gradient(180deg,rgba(58,38,2,.94),rgba(20,14,40,.94));
+  border:2px solid var(--gold);box-shadow:0 0 46px rgba(245,197,66,.65),0 18px 44px rgba(0,0,0,.6);
+  animation:ultCardGlow .8s ease-in-out infinite alternate}
+@keyframes ultCardGlow{from{box-shadow:0 0 26px rgba(245,197,66,.45),0 18px 44px rgba(0,0,0,.6)}
+  to{box-shadow:0 0 58px rgba(245,197,66,.85),0 18px 44px rgba(0,0,0,.6)}}
+.ult-card img{width:66px;height:66px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);background:#12265a;flex:none}
+.ult-card .ult-text{text-align:left}
+.ult-card .ult-title{font-family:"Chakra Petch",sans-serif;font-size:27px;font-weight:800;letter-spacing:1.5px;
+  color:var(--gold2);line-height:1.02;text-shadow:0 3px 16px rgba(245,197,66,.7);white-space:nowrap}
+.ult-card .ult-sub{font-weight:800;font-size:15px;color:#fff;line-height:1.2}
+.ult-card .ult-sub b{color:var(--gold2)}
+.skill-btn.ult-unlocked{animation:ultUnlockBtn .55s ease-in-out 6;border-color:#fff3c4!important}
+@keyframes ultUnlockBtn{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.5);transform:scale(1)}
+  50%{box-shadow:0 0 44px rgba(245,197,66,1),0 0 0 5px rgba(245,197,66,.45);transform:scale(1.14)}}
+@media (prefers-reduced-motion:reduce){.ult-card,.skill-btn.ult-unlocked{animation:none}}
+
+/* ---------- LANDSCAPE HP (tinggi pendek): semua layar muat, tanpa overlap ---------- */
+html,body{height:100dvh}
+.screen{height:100dvh}
+@media (orientation:landscape) and (max-height:540px){
+  /* --- lobby --- */
+  #screen-lobby{padding:calc(5px + env(safe-area-inset-top,0px)) calc(9px + env(safe-area-inset-right,0px))
+    calc(6px + var(--bottom-pad)) calc(9px + env(safe-area-inset-left,0px))}
+  .kg-btn{font-size:12px;padding:5px 10px;top:calc(5px + env(safe-area-inset-top,0px));
+    left:calc(7px + env(safe-area-inset-left,0px));max-width:44vw;white-space:nowrap;overflow:hidden}
+  .lobby-top{margin:0 0 0 228px;gap:7px}
+  .profile-chip{min-height:38px;padding:3px 10px 3px 4px;border-radius:13px}
+  .profile-chip .ava{width:30px!important;height:30px!important}
+  .profile-chip .pname{font-size:14.5px}.profile-chip .plevel{font-size:10.5px}
+  .xpbar{width:56px;height:5px;margin-top:2px}
+  .cur-chip{padding:4px 9px;font-size:13.5px}
+  .lobby-main{margin-top:4px;gap:9px}
+  .lobby-menu{width:138px;gap:5px}
+  .menu-btn{padding:5px 10px;font-size:13.5px;min-height:32px;border-radius:11px;gap:7px}
+  .menu-btn .mi{width:24px;height:24px;padding:3px;border-radius:8px}
+  .lobby-side{display:none}
+  .lobby-crest{display:none}
+  .lobby-title{font-size:clamp(25px,7.2dvh,38px);margin-top:0}
+  .lobby-tag{font-size:9.5px;letter-spacing:1.8px;margin-top:1px}
+  .lobby-chips{display:none}
+  .rank-panel{margin-top:7px;padding:5px 13px;gap:9px;border-radius:13px}
+  .rank-panel .ric{width:28px;height:28px}
+  .rank-panel .rname{font-size:15.5px}.rank-panel .rpts{font-size:10.5px}
+  .rank-bar{width:110px;height:6px;margin-top:2px}
+  .play-row{margin-top:8px;width:min(440px,100%);gap:9px}
+  .play-btn{font-size:23px;min-height:47px;border-radius:14px}
+  .mode-btn{padding:5px;border-radius:14px}
+  .mode-btn .m-label{font-size:10px}.mode-btn .m-name{font-size:15.5px}.mode-btn .m-tag{font-size:10.5px}
+  .play-flow-hint{display:none}
+  /* --- mencari lawan --- */
+  #screen-matchmaking{padding:calc(38px + env(safe-area-inset-top,0px)) calc(10px + env(safe-area-inset-right,0px))
+    calc(7px + var(--bottom-pad)) calc(10px + env(safe-area-inset-left,0px))}
+  .mm-card{width:min(680px,100%);max-height:100%;padding:8px 16px 9px;border-radius:18px}
+  .mm-radar{width:44px;height:44px;margin:0 auto 2px}
+  .mm-radar::before{inset:11px}.mm-radar::after{inset:20px}
+  .mm-radar .mm-core{width:20px;height:20px}
+  .mm-card h2{font-size:21px}
+  .mm-mode{font-size:11px;margin-top:0}
+  .mm-status{font-size:13px;min-height:17px;margin:2px 0 0}
+  .mm-time{font-size:15px}
+  .mm-teams{gap:10px;margin:6px 0 2px}
+  .mm-team h3{font-size:12px;margin-bottom:5px}
+  .mm-slot{min-height:37px;padding:4px 9px;gap:8px;margin-bottom:5px;border-radius:11px}
+  .mm-slot .ava{width:27px;height:27px}
+  .mm-spinner{width:24px;height:24px}
+  .mm-slot .mm-name{font-size:13.5px}.mm-slot .mm-sub{font-size:11px}
+  .mm-found-banner{font-size:15px;padding:6px 16px;margin-top:5px}
+  .btn-cancel-mm{margin-top:6px;padding:7px 20px;font-size:14px;min-height:36px}
+  /* --- ban / draft --- */
+  .draft-top{padding:calc(3px + env(safe-area-inset-top,0px)) 84px 1px;min-height:0}
+  .draft-title{display:flex;align-items:center;justify-content:center;gap:12px}
+  .draft-title h2{font-size:16.5px;white-space:nowrap}
+  .draft-status{font-size:11.5px;min-height:0;margin:0;max-width:32vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .draft-timer{font-size:18px}
+  .draft-bar{width:104px;height:5px;margin:0}
+  .ban-corner{top:calc(5px + env(safe-area-inset-top,0px));gap:5px}
+  .ban-corner.left{left:calc(7px + env(safe-area-inset-left,0px))}
+  .ban-corner.right{right:calc(7px + env(safe-area-inset-right,0px))}
+  .ban-slot{width:27px;height:27px;border-width:1.5px}
+  .ban-slot::after{font-size:16px}
+  .draft-body{gap:7px;padding:3px calc(7px + env(safe-area-inset-right,0px)) 3px calc(7px + env(safe-area-inset-left,0px))}
+  .team-col{width:clamp(118px,17vw,150px);gap:5px}
+  .team-slot{flex:1 1 0;min-height:0;overflow:hidden;display:grid;
+    grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;
+    column-gap:7px;align-content:center;justify-items:start;text-align:left;
+    padding:3px 8px 3px 5px;border-radius:11px}
+  .team-slot img,.team-slot .slot-ava{width:min(38px,9.5dvh);height:min(38px,9.5dvh);
+    grid-row:1/3;align-self:center}
+  .team-slot .tname{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .team-slot .thero{font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .team-slot .admin-badge{font-size:8.5px;padding:0 5px;letter-spacing:.5px}
+  .draft-center{padding:6px;border-radius:13px}
+  .role-tabs{margin-bottom:5px;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .role-tabs::-webkit-scrollbar{display:none}
+  .role-tab{flex:none;padding:4px 11px;min-height:29px;font-size:12.5px;border-radius:9px}
+  .draft-grid{grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;padding:2px}
+  .draft-hero{padding:3px 1px;gap:2px;border-radius:11px}
+  .draft-hero img{width:min(46px,12dvh);height:min(46px,12dvh);border-width:2.5px}
+  .draft-hero b{font-size:11.5px}
+  .draft-hero span{font-size:9.5px}
+  .draft-hero .ban-x{width:min(46px,12dvh);height:min(46px,12dvh);font-size:34px;top:3px}
+  .draft-hero .taken-tag,.draft-hero .banned-tag,.draft-hero .new-tag{font-size:8.5px;padding:1px 6px}
+  .draft-bottom{flex-direction:row;align-items:center;gap:10px;
+    padding:4px calc(9px + env(safe-area-inset-right,0px)) calc(6px + var(--bottom-pad)) calc(9px + env(safe-area-inset-left,0px))}
+  .draft-chat{flex:1;min-width:0;flex-wrap:nowrap}
+  .chat-bubble{display:none}
+  .chat-log{font-size:12px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .draft-actions{flex:none;width:min(47vw,430px);gap:8px}
+  .btn-suggest{flex:0 0 36%;font-size:13.5px;padding:8px 6px;min-height:41px;border-radius:12px}
+  .btn-lock{font-size:16px;padding:8px 6px;min-height:41px;border-radius:12px}
+  .btn-suggest .inline-ic svg,.btn-lock .inline-ic svg{width:18px;height:18px}
+  /* --- HUD pertandingan --- */
+  #minimap{width:74px;height:74px;top:calc(6px + env(safe-area-inset-top,0px));
+    left:calc(7px + env(safe-area-inset-left,0px));border-radius:11px;border-width:2px}
+  body.mm-right #minimap{left:auto;right:calc(7px + env(safe-area-inset-right,0px))}
+  .hud-top{top:calc(6px + env(safe-area-inset-top,0px));font-size:14.5px;padding:3px 12px;gap:8px}
+  .hud-top .mtime{font-size:13px;min-width:42px}
+  .hud-right{top:calc(6px + env(safe-area-inset-top,0px));
+    right:calc(7px + env(safe-area-inset-right,0px));gap:6px}
+  body.mm-right .hud-right{top:calc(86px + env(safe-area-inset-top,0px))}
+  .hud-chip{font-size:13.5px;padding:4px 10px}
+  .hud-icon-btn{width:37px;height:37px;border-radius:11px}
+  .controls-help{display:none}
+  #objective{top:calc(86px + env(safe-area-inset-top,0px));
+    left:calc(7px + env(safe-area-inset-left,0px));max-width:158px;font-size:10.5px;
+    padding:5px 8px;border-radius:10px;line-height:1.28}
+  #kill-feed{top:calc(40px + env(safe-area-inset-top,0px));font-size:13px;width:58%;
+    background:rgba(7,13,31,.55);border-radius:999px;padding:3px 12px}
+  #kill-banner{top:calc(38px + env(safe-area-inset-top,0px))}
+  .kb-card{gap:9px;padding:6px 14px 6px 8px}
+  .kb-side img,.kb-fallback{width:40px;height:40px;border-width:2.5px}
+  .kb-names b{font-size:13.5px}.kb-names span{font-size:10.5px}
+  .kb-mid .kb-label{font-size:15.5px}.kb-mid .kb-sub{font-size:10.5px}
+  #ult-banner{top:11%}
+  .ult-card{gap:11px;padding:8px 20px 8px 10px;border-radius:17px}
+  .ult-card img{width:50px;height:50px}
+  .ult-card .ult-title{font-size:21px}
+  .ult-card .ult-sub{font-size:12.5px}
+  #joystick{width:98px;height:98px;left:calc(14px + env(safe-area-inset-left,0px));
+    bottom:calc(12px + var(--bottom-pad))}
+  #joy-knob{width:46px;height:46px}
+  .skill-cluster{width:152px;height:152px;right:calc(9px + env(safe-area-inset-right,0px));
+    bottom:calc(8px + var(--bottom-pad))}
+  #btn-attack{width:74px;height:74px}
+  #btn-skill1{right:82px;bottom:4px;width:54px;height:54px}
+  #btn-skill2{right:68px;bottom:64px;width:54px;height:54px}
+  #btn-ult{right:0;bottom:86px;width:62px;height:62px}
+  .skill-btn .sk-name{font-size:8.5px}
+  .skill-btn .sk-key{font-size:10.5px;top:4px;right:8px}
+  body.btn-big .skill-cluster{transform:scale(1.06)}
+  body.btn-big #joystick{transform:scale(1.06)}
+  body.btn-small .skill-cluster{transform:scale(.86)}
+  body.btn-small #joystick{transform:scale(.88)}
+  #btn-recall{right:calc(170px + env(safe-area-inset-right,0px));left:auto;
+    bottom:calc(12px + var(--bottom-pad));width:43px;height:43px}
+  .player-plate{bottom:calc(7px + var(--bottom-pad));padding:4px 11px 4px 5px;border-radius:13px;gap:8px}
+  .player-plate img{width:35px;height:35px}
+  .plate-bars{width:min(178px,29vw)}
+  .plate-name{font-size:12.5px}
+  .hpbar{height:11px}.hpbar span{font-size:10px}.mpbar{height:6px}
+  /* --- akun, panel, hasil --- */
+  #screen-account{padding:calc(40px + env(safe-area-inset-top,0px)) 12px calc(8px + var(--bottom-pad))}
+  .account-card{padding:10px 18px 10px}
+  .game-logo h1{font-size:24px}
+  .account-card h2{font-size:16.5px;margin:5px 0 0}
+  .account-card .sub{font-size:12.5px;margin-bottom:5px}
+  .field-label{margin:6px 0 4px;font-size:11.5px}
+  #acc-name{padding:7px 12px;font-size:16px}
+  .avatar-opt .ava{width:36px!important;height:36px!important}
+  .btn-gold{margin-top:10px;padding:10px;font-size:16.5px}
+  .overlay{padding:8px calc(8px + env(safe-area-inset-right,0px))
+    calc(8px + var(--bottom-pad)) calc(8px + env(safe-area-inset-left,0px))}
+  .sheet{padding:12px 15px;max-height:calc(100dvh - 16px - var(--bottom-pad))}
+  .sheet-head h2{font-size:19px}
+  #hero-preview{width:104px;height:118px}
+  .result-sheet h2{font-size:28px}
+  .pause-btn{padding:10px;font-size:16px;margin-bottom:8px}
+}
+@media (orientation:landscape) and (max-height:420px){
+  .draft-status{display:none}
+  .draft-title{gap:10px}
+  .team-col{width:clamp(108px,16vw,138px)}
+  .team-slot img,.team-slot .slot-ava{width:min(33px,9dvh);height:min(33px,9dvh)}
+  .team-slot .tname{font-size:11.5px}
+  .team-slot .thero{font-size:9.5px}
+  .draft-grid{grid-template-columns:repeat(auto-fill,minmax(51px,1fr))}
+  .draft-hero img{width:min(41px,11.5dvh);height:min(41px,11.5dvh)}
+  .draft-hero .ban-x{width:min(41px,11.5dvh);height:min(41px,11.5dvh);font-size:30px}
+  .btn-suggest,.btn-lock{min-height:38px}
+  .chat-log{display:none}
+  .draft-actions{width:min(62vw,460px);margin:0 auto}
+  #objective{display:none}
+  .mm-radar{display:none}
+  .mm-slot{min-height:34px}
+  .lobby-tag{display:none}
+  .rank-panel{margin-top:5px}
+  .play-btn{min-height:44px;font-size:21px}
+  .menu-btn{min-height:30px;font-size:13px}
+  #minimap{width:66px;height:66px}
+  .skill-cluster{transform:scale(.92);transform-origin:bottom right}
+  body.btn-big .skill-cluster{transform:scale(1)}
+  #joystick{width:90px;height:90px}
+}
+@media (max-width:640px){
+  .kb-card{gap:8px;padding:7px 13px 7px 8px}
+  .kb-side img,.kb-fallback{width:42px;height:42px}
+  .kb-names b{font-size:13px}.kb-names span{font-size:10.5px}
+  .kb-mid .kb-label{font-size:14.5px;white-space:normal}
+  .kb-mid .kb-sub{white-space:normal}
+  .ult-card img{width:52px;height:52px}
+  .ult-card .ult-title{font-size:21px;white-space:normal}
+  .ult-card .ult-sub{font-size:13px}
+}
 </style>
 
 
@@ -1278,6 +1521,8 @@ body.mm-right .controls-help{top:calc(212px + env(safe-area-inset-top,0px))}
       <a class="kg-return kg-link" id="btn-kg-hud" href="https://kevingames.sinteniki.com/"><span class="inline-ic" data-icon="gamepad"></span> Kembali ke Menu Kevin Games</a>
     </div>
     <div id="kill-feed"></div>
+    <div id="kill-banner" aria-live="polite"></div>
+    <div id="ult-banner" aria-live="polite"></div>
     <div id="objective"></div>
     <div id="joystick"><div id="joy-knob"></div></div>
     <button id="btn-recall" title="Recall ke markas (B)" aria-label="Recall ke markas"><span class="inline-ic" data-icon="home"></span></button>
@@ -3969,6 +4214,10 @@ function resizeRenderer(){
   }
 }
 window.addEventListener("resize",resizeRenderer);
+window.addEventListener("orientationchange",function(){
+  setTimeout(resizeRenderer,120);setTimeout(resizeRenderer,420);
+});
+if(window.visualViewport)window.visualViewport.addEventListener("resize",resizeRenderer);
 function dist2d(a,b){var dx=a.x-b.x,dz=a.z-b.z;return Math.hypot(dx,dz);}
 function unitPos(u){return u.group.position;}
 function startMatch(mode,blueSlots,redSlots,resumeData){
@@ -3994,7 +4243,7 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
   scene.add(sun);scene.add(sun.target);
   match={
     mode:mode,scene:scene,camera:camera,sun:sun,running:true,paused:false,over:false,
-    time:0,units:[],projectiles:[],particles:[],rings:[],floaters:[],rains:[],
+    time:0,units:[],projectiles:[],particles:[],rings:[],beams:[],decor:null,floaters:[],rains:[],
     player:null,score:[0,0],firstBlood:false,waveTimer:2,passiveTimer:0,
     kills:0,deaths:0,assists:0,gold:mode.startGold,itemsOwned:[],rewarded:false,nextUid:1,
     playerKillStreak:0,lastPlayerKillAt:-99,
@@ -4069,6 +4318,7 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
     playAnnouncer(["welcome","match-start","destroy-crystal"],{interrupt:true});
   }
   match.ultWasReady=match.player.level>=4;
+  if(!resumeData&&match.player.level>=4){var _m=match;setTimeout(function(){if(match===_m&&!match.over)announceUltUnlock(match.player);},1100);}
   match.lastTs=performance.now();
   startMatchLoop();
   return true;
@@ -4407,6 +4657,101 @@ function buildMap(scene){
     }
     cluster.position.set(cfg[0],0,cfg[1]);scene.add(cluster);
   });
+
+  /* gerbang megah di depan tiap markas */
+  [[BASE_BLUE,"#38bdf8",1],[BASE_RED,"#fb4d6d",-1]].forEach(function(cfg){
+    var base=cfg[0],dir=cfg[2];
+    var gate=new THREE.Group();
+    var stoneM=mat("#7d8ea8",{tex:"stone",accent:cfg[1],seed:"gerbang",ry:3,rough:.8});
+    [-4.6,4.6].forEach(function(off){
+      var pillar=new THREE.Mesh(new THREE.CylinderGeometry(.85,1.1,7.4,9),stoneM);
+      pillar.position.set(off,3.7,0);pillar.castShadow=true;gate.add(pillar);
+      var orb=new THREE.Mesh(new THREE.OctahedronGeometry(.62),
+        mat(cfg[1],{tex:"crystal",accent:"#ffffff",seed:"gerbang-orb",emissive:cfg[1],ei:1}));
+      orb.position.set(off,7.9,0);gate.add(orb);
+    });
+    var beam=new THREE.Mesh(new THREE.BoxGeometry(11.4,.9,1.3),stoneM);
+    beam.position.y=7.15;beam.castShadow=true;gate.add(beam);
+    var crest=new THREE.Mesh(new THREE.OctahedronGeometry(.95),
+      mat("#f5c542",{tex:"crystal",accent:"#ffffff",seed:"gerbang-crest",emissive:"#b97e10",ei:.8}));
+    crest.position.y=8.35;gate.add(crest);
+    gate.position.set(base.x+dir*13.5,0,base.z-dir*13.5);
+    gate.rotation.y=Math.atan2(dir,-dir)+Math.PI/2;
+    scene.add(gate);
+  });
+  /* bendera tim di sepanjang lane tengah */
+  var flagPoles=[],flagBlue=[],flagRed=[];
+  var midLane=LANES[1],midLen=laneLength(midLane);
+  for(var fd=34;fd<midLen-30;fd+=30){
+    var fpt=lanePointAt(midLane,fd);
+    [-1,1].forEach(function(sd){
+      var fx2=fpt.x+(-fpt.dz)*sd*10.4,fz2=fpt.z+(fpt.dx)*sd*10.4;
+      flagPoles.push({x:fx2,z:fz2});
+      (fd<midLen/2?flagBlue:flagRed).push({x:fx2,z:fz2,ang:Math.atan2(fpt.dx,fpt.dz)});
+    });
+  }
+  var poleMesh=new THREE.InstancedMesh(new THREE.CylinderGeometry(.09,.13,4.6,7),
+    mat("#5b4632",{tex:"bark",seed:"tiang-bendera",rough:.9}),flagPoles.length);
+  flagPoles.forEach(function(pt,i){
+    dummy.position.set(pt.x,2.3,pt.z);dummy.scale.set(1,1,1);dummy.rotation.set(0,0,0);
+    dummy.updateMatrix();poleMesh.setMatrixAt(i,dummy.matrix);
+  });
+  poleMesh.castShadow=true;scene.add(poleMesh);
+  [["#2563eb",flagBlue],["#dc2645",flagRed]].forEach(function(cfg){
+    if(!cfg[1].length)return;
+    var flags=new THREE.InstancedMesh(new THREE.ConeGeometry(.85,2.3,4),
+      mat(cfg[0],{tex:"cloth",accent:"#ffffff",seed:"bendera-"+cfg[0],rough:.85,emissive:cfg[0],ei:.18}),cfg[1].length);
+    cfg[1].forEach(function(pt,i){
+      dummy.position.set(pt.x,4.05,pt.z);dummy.scale.set(1,1,.32);
+      dummy.rotation.set(0,pt.ang,-Math.PI/2);dummy.updateMatrix();
+      flags.setMatrixAt(i,dummy.matrix);
+    });
+    scene.add(flags);
+  });
+  /* lingkaran rune bercahaya + kristal kecil di kamp monster */
+  var campRings=[];
+  [[-40,-8,"#a3e635"],[40,8,"#a3e635"],[-8,-42,"#84cc16"],[8,42,"#84cc16"],
+   [24,24,"#f5c542"],[-62,-38,"#fb923c"],[62,38,"#2dd4bf"]].forEach(function(cfg){
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(cfg[2]==="#f5c542"?5.4:3.9,.13,8,40),
+      mat(cfg[2],{tex:"crystal",accent:"#ffffff",seed:"rune-kamp",emissive:cfg[2],ei:.85,transparent:true,opacity:.85}));
+    ring.rotation.x=Math.PI/2;ring.position.set(cfg[0],.1,cfg[1]);ring.castShadow=false;
+    scene.add(ring);campRings.push(ring);
+    for(var ci=0;ci<4;ci++){
+      var ca=ci*Math.PI/2+.4,cr=cfg[2]==="#f5c542"?5.4:3.9;
+      var shard=new THREE.Mesh(new THREE.OctahedronGeometry(.34),
+        mat(cfg[2],{tex:"crystal",accent:"#ffffff",seed:"rune-shard",emissive:cfg[2],ei:.9}));
+      shard.position.set(cfg[0]+Math.cos(ca)*cr,.55,cfg[1]+Math.sin(ca)*cr);
+      shard.castShadow=false;scene.add(shard);
+    }
+  });
+  /* teratai + batu licin di sungai (menjauhi jembatan tengah) */
+  var lilyPts=[];
+  for(var ld=-88;ld<=88;ld+=9){
+    if(Math.abs(ld)<17)continue;
+    var loff=((ld*37)%7)-3;
+    lilyPts.push({x:ld*.7071+loff*.7071,z:-ld*.7071+loff*.7071,s:.75+((ld*13)%5)*.16});
+  }
+  var lilies=new THREE.InstancedMesh(new THREE.CircleGeometry(1.05,12),
+    mat("#2f8f4e",{tex:"leaf",accent:"#86efac",seed:"teratai",rough:.8,emissive:"#14532d",ei:.25}),lilyPts.length);
+  lilyPts.forEach(function(pt,i){
+    dummy.position.set(pt.x,.09,pt.z);dummy.scale.set(pt.s,pt.s,1);
+    dummy.rotation.set(-Math.PI/2,0,i*1.3);dummy.updateMatrix();
+    lilies.setMatrixAt(i,dummy.matrix);
+  });
+  scene.add(lilies);
+  /* kunang-kunang melayang di jungle */
+  var fireflyCount=settings.quality==="low"?26:64;
+  var fireflies=new THREE.Group();
+  var ffGeo=new THREE.SphereGeometry(.13,6,5);
+  var ffMat=new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a"),transparent:true,opacity:.9});
+  for(var ffi=0;ffi<fireflyCount;ffi++){
+    var ff=new THREE.Mesh(ffGeo,ffMat);
+    var fa=rng()*Math.PI*2,fr=18+rng()*72;
+    ff.position.set(Math.cos(fa)*fr,1.1+rng()*2.6,Math.sin(fa)*fr);
+    fireflies.add(ff);
+  }
+  scene.add(fireflies);
+  if(match)match.decor={fireflies:fireflies,campRings:campRings};
   /* dinding batas map */
   var wallMat=mat("#2c4a73",{tex:"stone",accent:"#7dd3fc",seed:"dinding",rx:24,ry:1,rough:.8,emissive:"#1d3a5f",ei:.3});
   [[0,-MAP_HALF-2,MAP_HALF*2+8,3],[0,MAP_HALF+2,MAP_HALF*2+8,3],
@@ -4571,6 +4916,10 @@ function addHero(slot,team,index){
       {tex:"crystal",accent:"#ffffff",seed:"cincin-unit",emissive:u.isPlayer?"#f5c542":team===0?"#0284c7":"#e11d48",ei:.8}));
   teamRing.rotation.x=Math.PI/2;teamRing.position.y=.08;teamRing.castShadow=false;
   group.add(teamRing);
+  var heroAura=new THREE.Mesh(new THREE.TorusGeometry(1.42,.055,8,32),
+    mat(hero.accent,{tex:"crystal",accent:"#ffffff",seed:"aura-hero",emissive:hero.accent,ei:.95,transparent:true,opacity:.85}));
+  heroAura.rotation.x=Math.PI/2;heroAura.position.y=.16;heroAura.castShadow=false;
+  group.add(heroAura);group.userData.aura=heroAura;
   if(u.isPlayer){
     var marker=part(new THREE.ConeGeometry(.34,.62,4),
       mat("#f5c542",{tex:"crystal",accent:"#ffffff",seed:"penanda",emissive:"#f5c542",ei:1}),0,4.75,0,Math.PI);
@@ -4826,6 +5175,11 @@ function addMonster(x,z,hp,atk,name,gold,type){
       emissive:isBoss?"#b97e10":"#4d7c0f",ei:.55,transparent:true,opacity:.8}));
   campRing.rotation.x=Math.PI/2;campRing.position.y=.06/s;campRing.castShadow=false;
   group.add(campRing);
+  var monColor=isBoss?"#f5c542":type==="fox"?"#fb923c":type==="turtle"?"#2dd4bf":type==="golem"?"#a3e635":"#f43f5e";
+  var monAura=new THREE.Mesh(new THREE.TorusGeometry((isBoss?2.5:1.75)/s,.07/s,8,34),
+    mat(monColor,{tex:"crystal",accent:"#ffffff",seed:"aura-monster",emissive:monColor,ei:1,transparent:true,opacity:.9}));
+  monAura.rotation.x=Math.PI/2;monAura.position.y=.2/s;monAura.castShadow=false;
+  group.add(monAura);group.userData.aura=monAura;
   return u;
 }
 var MAX_MINIONS_PER_TEAM=14,MAX_MINIONS_PER_LANE=5;
@@ -4915,6 +5269,66 @@ function impactVfx(x,z,color,big,crit){
   spawnBurst(x,1.5,z,[color,"#ffffff"],crit?18:big?14:7,crit?7:big?6:4,.45,crit?.19:.15);
   if(big||crit)spawnRing(x,z,color,crit?3.4:2.6,.38,1.1);
 }
+
+function spawnBeam(x,z,color,height,radius,life){
+  if(!match)return;
+  if(!match.beams)match.beams=[];
+  if(match.beams.length>24)return;
+  var m=new THREE.Mesh(new THREE.CylinderGeometry(radius||.5,(radius||.5)*1.5,height||5,12,1,true),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(color),transparent:true,opacity:.55,
+      side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+  m.position.set(x,(height||5)/2,z);
+  match.scene.add(m);
+  match.beams.push({mesh:m,life:life||.55,maxLife:life||.55});
+}
+/* efek khas tiap elemen skill (dari ikon skill), makin besar untuk ultimate */
+function elementVfx(u,skill,index){
+  if(!match||!u.hero)return;
+  var p=unitPos(u),big=index===2,mult=big?1.7:1;
+  var ic=skill[2],accent=u.hero.accent;
+  var fx=Math.sin(u.facing),fz=Math.cos(u.facing);
+  if(ic==="flame"){
+    spawnBurst(p.x+fx*1.4,1,p.z+fz*1.4,["#f97316","#fbbf24","#dc2626"],Math.round(26*mult),5.5,.65,.2,4);
+    spawnRing(p.x,p.z,"#f97316",3.6*mult,.5);
+  }else if(ic==="ice"||ic==="frost"){
+    spawnBurst(p.x,2.2,p.z,["#7dd3fc","#e0f2fe","#38bdf8"],Math.round(26*mult),4.5,.7,.19,-7);
+    spawnBeam(p.x,p.z,"#7dd3fc",4.6*mult,.55,.5);
+    spawnRing(p.x,p.z,"#bae6fd",3.8*mult,.55);
+  }else if(ic==="bolt"){
+    spawnBeam(p.x,p.z,"#fde047",7*mult,.34,.42);
+    spawnBurst(p.x,2.6,p.z,["#fde047","#ffffff"],Math.round(22*mult),6.5,.45,.16,0);
+    spawnRing(p.x,p.z,"#facc15",3.4*mult,.45);
+  }else if(ic==="moon"||ic==="star"||ic==="nova"||ic==="sun"){
+    spawnBeam(p.x,p.z,accent,6.4*mult,.6,.6);
+    spawnBurst(p.x,4.6,p.z,[accent,"#ffffff","#fde68a"],Math.round(28*mult),3.2,.85,.18,-5);
+    spawnRing(p.x,p.z,accent,4.2*mult,.65,1.6);
+  }else if(ic==="leaf"||ic==="root"){
+    spawnBurst(p.x,.5,p.z,["#4ade80","#a3e635","#166534"],Math.round(26*mult),4,.85,.18,4.5);
+    spawnRing(p.x,p.z,"#4ade80",4*mult,.65);
+  }else if(ic==="wave"||ic==="trident"){
+    spawnBurst(p.x,.4,p.z,["#38bdf8","#5eead4","#e0f2fe"],Math.round(28*mult),5,.7,.18,5);
+    spawnPulse(p.x,p.z,"#38bdf8",4.4*mult,.6);
+  }else if(ic==="quake"||ic==="axe"){
+    spawnBurst(p.x,.35,p.z,["#d6c491","#a89a80",accent],Math.round(30*mult),6.5,.7,.21,-4);
+    spawnPulse(p.x,p.z,"#f5c542",5.2*mult,.65);
+    if(big)match.shake=Math.max(match.shake,.45);
+  }else if(ic==="shield"){
+    spawnBeam(p.x,p.z,accent,4.2*mult,.95,.65);
+    spawnRing(p.x,p.z,accent,3.2*mult,.6,1.4);
+    spawnBurst(p.x,1.6,p.z,[accent,"#ffffff"],Math.round(18*mult),3.4,.7,.16,3);
+  }else if(ic==="heal"||ic==="blessing"||ic==="music"){
+    spawnBurst(p.x,.5,p.z,["#4ade80","#f9a8d4","#ffffff"],Math.round(26*mult),3,.95,.16,4.5);
+    spawnRing(p.x,p.z,"#4ade80",4.2*mult,.7,1.2);
+    if(big)spawnBeam(p.x,p.z,"#bbf7d0",6,.8,.8);
+  }else if(ic==="dagger"||ic==="spin"||ic==="slash"){
+    spawnRing(p.x,p.z,accent,3.9*mult,.42,1.35);
+    spawnRing(p.x,p.z,"#ffffff",2.9*mult,.36,1.7);
+    spawnBurst(p.x+fx*1.6,1.5,p.z+fz*1.6,[accent,"#ffffff"],Math.round(20*mult),6,.45,.15,0);
+  }else{ /* wind, dash, arrow, rain, lainnya */
+    spawnBurst(p.x+fx*1.2,1.5,p.z+fz*1.2,[accent,"#ffffff"],Math.round(22*mult),6,.5,.15,0);
+    spawnRing(p.x,p.z,accent,3.4*mult,.45,1.2);
+  }
+}
 function spawnFloater(x,y,z,text,cls){
   if(!match||match.floaters.length>16)return;
   var el=document.createElement("div");
@@ -4927,6 +5341,42 @@ function showFeed(text){
   var feed=$("kill-feed");
   feed.textContent=text;feed.classList.add("show");
   if(match)match.feedTimer=3.2;
+}
+
+var killBannerTimer=null,ultBannerTimer=null;
+function kbSideHTML(unit,red){
+  var visual,heroName,playerName;
+  if(unit&&unit.hero){
+    visual=portraitImg(unit.hero);
+    heroName=unit.hero.name+(unit.isPlayer?" (Kamu)":"");
+    playerName=unit.name;
+  }else{
+    visual='<span class="kb-fallback">'+icon(unit&&unit.kind==="monster"?"dragon":"swords","#fff")+"</span>";
+    heroName=unit?unit.name:"Arena";
+    playerName=unit?(unit.kind==="monster"?"Monster Jungle":unit.team===0?"Tim Biru":"Tim Merah"):"";
+  }
+  return '<div class="kb-side'+(red?" red":"")+'">'+visual+
+    '<div class="kb-names"><b>'+esc(heroName)+'</b><span>'+esc(playerName)+"</span></div></div>";
+}
+function showKillBanner(source,target,label,sub){
+  var el=$("kill-banner");
+  var cls=source&&source.isPlayer?" player-kill":target&&target.isPlayer?" player-death":"";
+  el.innerHTML='<div class="kb-card'+cls+'">'+kbSideHTML(source,source&&source.team===1)+
+    '<div class="kb-mid">'+ic("swords")+'<div class="kb-label">'+esc(label)+"</div>"+
+    (sub?'<div class="kb-sub">'+esc(sub)+"</div>":"")+"</div>"+
+    kbSideHTML(target,true)+"</div>";
+  el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+  clearTimeout(killBannerTimer);
+  killBannerTimer=setTimeout(function(){el.classList.remove("show");},3200);
+}
+function showUltBanner(hero){
+  var el=$("ult-banner");
+  el.innerHTML='<div class="ult-card">'+portraitImg(hero)+
+    '<div class="ult-text"><div class="ult-title">ULTIMATE TERBUKA!</div>'+
+    '<div class="ult-sub"><b>'+esc(hero.skills[2][0])+"</b> siap dipakai — tekan tombol emas / U</div></div></div>";
+  el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+  clearTimeout(ultBannerTimer);
+  ultBannerTimer=setTimeout(function(){el.classList.remove("show");},3000);
 }
 function updateObjective(force){
   if(!match)return;
@@ -5043,7 +5493,11 @@ function gainXp(u,amount){
     if(u.isPlayer){
       spawnFloater(p.x,3.6,p.z,"LEVEL UP! Lv "+u.level,"crit");
       sfx(784,.22,"triangle",.09,1175);
-      if(u.level===4)announceUltReady();
+      if(u.level===4)announceUltUnlock(u);
+    }else if(u.level===4){
+      spawnBeam(p.x,p.z,u.hero.accent,7,.8,.8);
+      spawnPulse(p.x,p.z,u.hero.accent,5.5,.8);
+      spawnFloater(p.x,4.2,p.z,"ULTIMATE "+u.hero.name.toUpperCase()+" TERBUKA!","crit");
     }
     need=90+u.level*55;
   }
@@ -5054,6 +5508,30 @@ function announceUltReady(){
   btn.classList.remove("ready-pulse");void btn.offsetWidth;
   btn.classList.add("ready-pulse");
   showFeed("Ultimate siap! Tekan tombol emas / U");
+}
+/* efek khusus saat ultimate pertama kali terbuka di level 4 */
+function announceUltUnlock(u){
+  if(!u||!u.hero)return;
+  playAnnouncer("ultimate-ready",{dedupe:true});
+  showUltBanner(u.hero);
+  var btn=$("btn-ult");
+  btn.classList.remove("locked-ult","ult-unlocked");void btn.offsetWidth;
+  btn.classList.add("ult-unlocked");
+  setTimeout(function(){btn.classList.remove("ult-unlocked");},3400);
+  if(match){
+    match.ultWasReady=true;
+    var p=unitPos(u);
+    spawnBeam(p.x,p.z,"#f5c542",9,1.05,1);
+    spawnBeam(p.x,p.z,u.hero.accent,7.5,.65,1.1);
+    spawnPulse(p.x,p.z,"#f5c542",7,1);
+    spawnPulse(p.x,p.z,u.hero.accent,5,.9);
+    spawnBurst(p.x,.6,p.z,["#f5c542",u.hero.accent,"#ffffff"],52,5.5,1.1,.2,4);
+    match.shake=Math.max(match.shake,.3);
+  }
+  sfx(523,.3,"triangle",.09,784);
+  setTimeout(function(){sfx(784,.3,"triangle",.09,1046);},140);
+  setTimeout(function(){sfx(1046,.45,"triangle",.1,1568);},300);
+  buzz(70);
 }
 function killUnit(source,target){
   target.hp=0;target.dead=true;target.deathT=0;
@@ -5082,27 +5560,36 @@ function killUnit(source,target){
         if(rec&&match.time-rec.at<=8)assistMap[uid]=rec.unit;
       });
     }
+    var playerAssisted=false;
     Object.keys(assistMap).forEach(function(uid){
       var helper=assistMap[uid];
       if(!helper||helper.kind!=="hero"||helper.team===target.team)return;
       if(source&&helper.uid===source.uid)return;
       helper.stats.assists++;
       if(helper.isPlayer){
+        playerAssisted=true;
         match.assists=helper.stats.assists;
         spawnFloater(tp.x,4.1,tp.z,"+ASSIST","gold");
         sfx(1046,.14,"triangle",.06,1568);
       }
     });
     target.recentAttackers={};target.recentHelpers={};
-    if(source&&source.isPlayer){
-      if(match.time-match.lastPlayerKillAt<=8)match.playerKillStreak++;
-      else match.playerKillStreak=1;
-      match.lastPlayerKillAt=match.time;
+    var killStreak=0;
+    if(source&&source.kind==="hero"){
+      if(match.time-(source.lastKillAt===undefined?-99:source.lastKillAt)<=8)
+        source.killStreak=(source.killStreak||0)+1;
+      else source.killStreak=1;
+      source.lastKillAt=match.time;
+      killStreak=source.killStreak;
+      if(source.isPlayer){
+        match.playerKillStreak=killStreak;
+        match.lastPlayerKillAt=match.time;
+      }
       var streakNames={2:"DOUBLE KILL!",3:"TRIPLE KILL!",4:"QUADRA KILL!",5:"PENTA KILL!"};
-      if(streakNames[match.playerKillStreak]){
-        showFeed(streakNames[match.playerKillStreak]+" "+source.name+" mengamuk!");
-        spawnFloater(tp.x,4.8,tp.z,streakNames[match.playerKillStreak],"crit");
+      if(streakNames[killStreak]){
+        spawnFloater(tp.x,4.8,tp.z,streakNames[killStreak],"crit");
         spawnPulse(tp.x,tp.z,"#f5c542",8,.85);
+        spawnBeam(tp.x,tp.z,"#f5c542",7,.7,.7);
       }
     }
     match.score[target.team===0?1:0]++;
@@ -5121,12 +5608,25 @@ function killUnit(source,target){
       spawnFloater(tp.x,3.4,tp.z,"+"+target.goldValue+" gold","gold");
       sfx(1175,.18,"triangle",.09,1568);
     }
+    var streakLabel={2:"DOUBLE KILL!",3:"TRIPLE KILL!",4:"QUADRA KILL!",5:"PENTA KILL!"}[killStreak];
     if(!match.firstBlood){
       match.firstBlood=true;
-      showFeed("DARAH PERTAMA! "+(source?source.name:"?")+" mengalahkan "+target.name+"!");
       playAnnouncer("first-blood",{});
+      showKillBanner(source,target,"FIRST BLOOD!",
+        (source&&source.hero?source.hero.name:source?source.name:"Arena")+" mengalahkan "+target.hero.name+"!");
+    }else if(streakLabel){
+      showKillBanner(source,target,streakLabel,
+        source.hero.name+" ("+source.name+") mengamuk — "+target.hero.name+" tumbang!");
+    }else if(source&&source.isPlayer){
+      showKillBanner(source,target,"KAMU MENGALAHKAN "+target.hero.name.toUpperCase()+"!",
+        "+"+target.goldValue+" gold · Kill "+match.kills);
+    }else if(target.isPlayer){
+      showKillBanner(source,target,"KAMU TUMBANG!",
+        "Dikalahkan "+(source&&source.hero?source.hero.name:source?source.name:"musuh")+" — hidup lagi sebentar lagi");
     }else{
-      showFeed((source?source.name:"Minion")+" mengalahkan "+target.name+"!");
+      showKillBanner(source,target,
+        (source&&source.hero?source.hero.name.toUpperCase():source?source.name.toUpperCase():"MINION")+" MENGALAHKAN "+target.hero.name.toUpperCase(),
+        playerAssisted?"+ASSIST untukmu!":(source?source.name:"")+" mengalahkan "+target.name);
     }
     /* hadiah tim pembunuh di sekitar */
     if(source&&source.team!==2){
@@ -5202,7 +5702,7 @@ function fireProjectile(source,target,opts){
     dx:opts.dx||0,dz:opts.dz||0,speed:opts.speed||30,
     damage:opts.damage||source.atk,color:color,
     pierce:!!opts.pierce,life:opts.life||1.4,hitSet:{},
-    splash:opts.splash||0,stun:opts.stun||0,trailT:0
+    splash:opts.splash||0,stun:opts.stun||0,trailT:0,icon:opts.icon||null,trailFlip:false
   });
   if(source.kind==="cannon"){
     var fx2=Math.sin(source.facing),fz2=Math.cos(source.facing);
@@ -5266,13 +5766,15 @@ function castSkill(u,index){
   /* aura cast: ultimate jauh lebih besar + nama skill melayang */
   spawnPulse(p.x,p.z,color,index===2?6.2:3.4,index===2?.75:.45);
   spawnBurst(p.x,.7,p.z,[color,"#ffffff"],index===2?34:14,index===2?5.5:3.4,.7,.17,4);
+  elementVfx(u,skill,index);
+  if(index===2)spawnBeam(p.x,p.z,color,6.5,.75,.7);
   if(index===2){
     if(u.isPlayer||dist2d(p,unitPos(match.player))<48)
       spawnFloater(p.x,4.3,p.z,skill[0].toUpperCase(),"crit");
     if(u.isPlayer)match.shake=Math.max(match.shake,.38);
   }
   if(kind==="shot"){
-    fireProjectile(u,null,{dx:fx,dz:fz,speed:36,damage:dmg,pierce:true,
+    fireProjectile(u,null,{dx:fx,dz:fz,speed:36,damage:dmg,pierce:true,icon:skill[2],
       size:index===2?.4:.3,color:color,life:.85,y:1.7});
     spawnBurst(p.x+fx,1.7,p.z+fz,[color,"#ffffff"],14,4.5,.42,.16);
     spawnRing(p.x+fx,p.z+fz,color,1.7,.32,1.7);
@@ -5757,6 +6259,11 @@ function animateUnit(u,dt){
     u.marker.position.y=4.75+Math.sin(t*3.4)*.14;
     u.marker.rotation.y=t*2.6;
   }
+  if(u.group.userData.aura){
+    var auraPulse=1+Math.sin(t*3.1+u.walkPhase)*.07;
+    u.group.userData.aura.scale.set(auraPulse,auraPulse,1);
+    u.group.userData.aura.rotation.z=t*(u.kind==="monster"?.9:1.5)+u.walkPhase;
+  }
   /* detail animasi: rune/halo/syal hero, kaki-ekor-kepala hewan */
   if(u.group.userData.runeRing){
     u.group.userData.runeRing.rotation.z=t*1.6+u.walkPhase;
@@ -5897,7 +6404,9 @@ function updateProjectiles(dt){
     pr.trailT-=dt;
     if(pr.trailT<=0){
       pr.trailT=.028;
-      spawnParticles(m.position.x,m.position.y,m.position.z,pr.color,1,.25,.34,.13,0);
+      pr.trailFlip=!pr.trailFlip;
+      spawnParticles(m.position.x,m.position.y,m.position.z,
+        pr.icon&&pr.trailFlip?"#ffffff":pr.color,pr.icon?2:1,.3,.36,pr.icon?.15:.13,0);
     }
     if(pr.life<=0||Math.abs(m.position.x)>MAP_HALF+6||Math.abs(m.position.z)>MAP_HALF+6){
       match.scene.remove(m);match.projectiles.splice(i,1);
@@ -5936,6 +6445,7 @@ function updateFx(dt){
       rain.strikes++;
       var a=Math.random()*Math.PI*2,rr=Math.random()*rain.radius*.82;
       var sx=rain.x+Math.cos(a)*rr,sz=rain.z+Math.sin(a)*rr;
+      spawnBeam(sx,sz,rain.color,6.5,.42,.4);
       spawnBurst(sx,5.5,sz,[rain.color,"#ffffff"],9,1.6,.5,.2,-16);
       spawnRing(sx,sz,rain.color,2.8,.42);
       match.units.slice().forEach(function(o){
@@ -5945,6 +6455,25 @@ function updateFx(dt){
       sfx(392,.14,"triangle",.045,196);
     }
     if(rain.t>=rain.duration)match.rains.splice(i,1);
+  }
+  if(match.beams)for(i=match.beams.length-1;i>=0;i--){
+    var bm=match.beams[i];
+    bm.life-=dt;
+    if(bm.life<=0){match.scene.remove(bm.mesh);match.beams.splice(i,1);continue;}
+    var bt=bm.life/bm.maxLife;
+    bm.mesh.material.opacity=.55*Math.min(1,bt*2.2);
+    bm.mesh.rotation.y+=dt*5;
+    var bs=1+(1-bt)*.55;bm.mesh.scale.set(bs,1,bs);
+  }
+  if(match.decor){
+    if(match.decor.fireflies){
+      match.decor.fireflies.rotation.y+=dt*.022;
+      match.decor.fireflies.position.y=Math.sin(match.time*1.4)*.35;
+    }
+    if(match.decor.campRings)match.decor.campRings.forEach(function(r,ri){
+      var rp=1+Math.sin(match.time*2.2+ri*1.1)*.045;
+      r.scale.set(rp,rp,1);
+    });
   }
   /* angka damage melayang */
   var w=window.innerWidth,h=window.innerHeight;
