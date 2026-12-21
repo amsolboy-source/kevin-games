@@ -326,7 +326,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · ketemu teman online tampilannya sama · <b>v16</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · ketemu teman online tampilannya sama · <b>v17</b></div>
       <button class="mp-lobby-btn" id="btn-multiplayer">
         <b>MULTIPLAYER</b>
         <span id="mp-lobby-sub">Main sama teman pakai kode room. PLAY sudah otomatis cari pemain online; bot tetap mengisi slot kosong.</span>
@@ -5330,6 +5330,16 @@ function ensureRenderer(){
     toast("Grafis sempat terputus. Pertandinganmu tetap tersimpan dan dilanjutkan.");
   });
   renderer3d.domElement.addEventListener("webglcontextrestored",function(){
+    /* konteks grafis kembali: paksa semua geometri/material/texture
+       diunggah ulang supaya dunia benar-benar terlihat lagi,
+       bukan cuma latar biru */
+    if(match&&match.scene)match.scene.traverse(function(o){
+      if(o.geometry)o.geometry.attributes&&Object.keys(o.geometry.attributes)
+        .forEach(function(k){o.geometry.attributes[k].needsUpdate=true;});
+      if(o.material)(Array.isArray(o.material)?o.material:[o.material])
+        .forEach(function(m){m.needsUpdate=true;
+          if(m.map)m.map.needsUpdate=true;});
+    });
     resizeRenderer();
     if(match&&renderer3d)renderer3d.render(match.scene,match.camera);
   });
@@ -5337,9 +5347,10 @@ function ensureRenderer(){
 }
 function resizeRenderer(){
   if(!renderer3d)return;
-  renderer3d.setSize(window.innerWidth,window.innerHeight);
+  var w=Math.max(2,window.innerWidth||2),h=Math.max(2,window.innerHeight||2);
+  renderer3d.setSize(w,h);
   if(match&&match.camera){
-    match.camera.aspect=window.innerWidth/window.innerHeight;
+    match.camera.aspect=w/h;
     match.camera.updateProjectionMatrix();
   }
 }
@@ -5451,9 +5462,9 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
   if(resumeData)applyMatchResume(resumeData);
   /* kamera langsung di hero pemain (base timnya sendiri) sejak frame
      pertama, bukan menunggu frame loop berikutnya */
-  var spawnPos=unitPos(match.player);
-  var camX0=Math.max(-MAP_HALF+16,Math.min(MAP_HALF-16,spawnPos.x));
-  var camZ0=Math.max(-MAP_HALF+12,Math.min(MAP_HALF-20,spawnPos.z));
+  var spawnFocus=cameraFocusFor(match.player);
+  var spawnPos={x:spawnFocus.px,z:spawnFocus.pz};
+  var camX0=spawnFocus.x,camZ0=spawnFocus.z;
   var camH0=settings.cameraDist==="near"?25.5:settings.cameraDist==="far"?37:31;
   var camBack0=settings.cameraDist==="near"?16.5:settings.cameraDist==="far"?24.5:20.5;
   camera.position.set(camX0,camH0,camZ0+camBack0);
@@ -6243,7 +6254,13 @@ function baseUnit(kind,team,group){
     dashT:0,dashDx:0,dashDz:0,dashDamage:0,dashHit:{},
     sideOff:0,laneOffset:0,goalDist:0,stuckT:0,stuckX:0,stuckZ:0,
     stuckChecks:0,marchAssistT:0,sideStepT:0,sideStepDx:0,sideStepDz:0,
-    aiCheckT:0,aiLastX:0,aiLastZ:0,aiWantMove:false,aggro:null,home:null,isBoss:false};
+    aiCheckT:0,aiLastX:0,aiLastZ:0,aiWantMove:false,aggro:null,home:null,isBoss:false,
+    /* posisi terakhir yang valid: kalau suatu perhitungan menghasilkan
+       NaN/Infinity, unit dipulihkan ke sini — bukan hilang dari map,
+       bukan menumpuk di tengah, dan kamera tidak ikut rusak */
+    safeX:isFinite(group.position.x)?group.position.x:0,
+    safeZ:isFinite(group.position.z)?group.position.z:0,
+    netX:undefined,netZ:undefined,netFacing:undefined};
   match.units.push(u);
   match.scene.add(group);
   return u;
@@ -6782,6 +6799,7 @@ function elementVfx(u,skill,index){
   if(!match||!u.hero)return;
   var p=unitPos(u),big=index===2,mult=big?1.7:1;
   var ic=skill[2],accent=u.hero.accent;
+  if(!isFinite(u.facing))u.facing=0;
   var fx=Math.sin(u.facing),fz=Math.cos(u.facing);
   if(ic==="flame"){
     spawnBurst(p.x+fx*1.4,1,p.z+fz*1.4,["#f97316","#fbbf24","#dc2626"],Math.round(26*mult),5.5,.65,.2,4);
@@ -6839,8 +6857,20 @@ function killCamZoom(){
   var k=Math.min(1,Math.max(0,1-match.killZoomT/.55));
   return 1-.15*Math.sin(Math.PI*k);
 }
+function cameraFocusFor(u){
+  /* fokus kamera SELALU angka valid di dalam map: hero sendiri bila
+     posisinya valid, kalau tidak base timnya. Kamera tidak akan pernah
+     NaN (layar biru kosong) gara-gara posisi hero rusak sesaat. */
+  var base=u&&u.team===1?BASE_RED:BASE_BLUE;
+  var p=u?healUnitPos(u):base;
+  var x=isFinite(p.x)?p.x:base.x,z=isFinite(p.z)?p.z:base.z;
+  return{x:Math.max(-MAP_HALF+16,Math.min(MAP_HALF-16,x)),
+         z:Math.max(-MAP_HALF+12,Math.min(MAP_HALF-20,z)),
+         px:x,pz:z};
+}
 function killCamFocus(camX,camZ){
-  if(!match||!match.killZoomT||match.killZoomT<=0||!match.killFocus)
+  if(!match||!match.killZoomT||match.killZoomT<=0||!match.killFocus||
+     !isFinite(match.killFocus.x)||!isFinite(match.killFocus.z))
     return{x:camX,z:camZ};
   var k=Math.min(1,Math.max(0,1-match.killZoomT/.55));
   var amt=.22*Math.sin(Math.PI*k);
@@ -7357,6 +7387,7 @@ function castSkill(u,index){
     var np=unitPos(near);
     u.facing=Math.atan2(np.x-p.x,np.z-p.z);
   }
+  if(!isFinite(u.facing))u.facing=0;
   var fx=Math.sin(u.facing),fz=Math.cos(u.facing);
   if(u.isPlayer)sfx(index===2?523:740,index===2?.4:.16,"triangle",.08,index===2?1046:988);
   /* aura cast: ultimate jauh lebih besar + nama skill melayang */
@@ -7427,10 +7458,11 @@ function castSkill(u,index){
 }
 /* ================= AI & UPDATE UNIT ================= */
 function moveToward(u,tx,tz,dt,speedMult){
-  var p=unitPos(u);
+  var p=healUnitPos(u);
+  if(!isFinite(tx)||!isFinite(tz)||!isFinite(dt)||dt<=0)return true;
   var dx=tx-p.x,dz=tz-p.z;
   var d=Math.hypot(dx,dz);
-  if(d<.15)return true;
+  if(!isFinite(d)||d<.15)return true;
   var mx=dx/d,mz=dz/d;
   /* belok mengelilingi kristal/cannon yang menghalangi jalur */
   for(var i=0;i<match.units.length;i++){
@@ -7448,8 +7480,9 @@ function moveToward(u,tx,tz,dt,speedMult){
       }
     }
   }
-  var sp=u.speed*(speedMult||1)*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
+  var sp=finiteNum(u.speed,4)*(speedMult||1)*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
   var step=Math.min(d,sp*dt);
+  if(!isFinite(step)||!isFinite(mx)||!isFinite(mz))return true;
   p.x+=mx*step;p.z+=mz*step;
   u.facing=Math.atan2(mx,mz);
   u.moving=true;
@@ -7480,10 +7513,28 @@ function updateStuck(u,dt,wantMove){
   }
   return false;
 }
-function clampToMap(u){
+function finiteNum(v,fallback){
+  v=+v;
+  return isFinite(v)?v:(fallback||0);
+}
+function healUnitPos(u){
+  /* posisi tidak valid (NaN/Infinity) dipulihkan ke posisi aman terakhir;
+     posisi valid dicatat sebagai posisi aman berikutnya */
   var p=unitPos(u);
+  if(!isFinite(p.x)||!isFinite(p.z)){
+    p.x=isFinite(u.safeX)?u.safeX:0;
+    p.z=isFinite(u.safeZ)?u.safeZ:0;
+  }else{
+    u.safeX=p.x;u.safeZ=p.z;
+  }
+  if(!isFinite(u.facing))u.facing=0;
+  return p;
+}
+function clampToMap(u){
+  var p=healUnitPos(u);
   p.x=Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,p.x));
   p.z=Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,p.z));
+  u.safeX=p.x;u.safeZ=p.z;
 }
 function updateMinion(u,dt){
   var lane=LANES[u.lane],L=laneLength(lane);
@@ -7784,6 +7835,7 @@ function updatePlayer(dt){
   if(KEYS["KeyD"]||KEYS["ArrowRight"])mx+=1;
   if(KEYS["KeyW"]||KEYS["ArrowUp"])mz-=1;
   if(KEYS["KeyS"]||KEYS["ArrowDown"])mz+=1;
+  mx=finiteNum(mx,0);mz=finiteNum(mz,0);
   if(!match.joy.active){
     var knob=$("joy-knob"),joyEl=$("joystick");
     if(knob&&joyEl){
@@ -7794,10 +7846,10 @@ function updatePlayer(dt){
     }
   }
   var len=Math.hypot(mx,mz);
-  if(len>.12){
+  if(isFinite(len)&&len>.12){
     mx/=Math.max(1,len);mz/=Math.max(1,len);
-    var p=unitPos(u);
-    var sp=u.speed*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
+    var p=healUnitPos(u);
+    var sp=finiteNum(u.speed,4)*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
     p.x+=mx*sp*dt;p.z+=mz*sp*dt;
     u.facing=Math.atan2(mx,mz);
     u.moving=true;
@@ -7850,7 +7902,8 @@ function animateUnit(u,dt){
   var t=match.time,idle=u.idlePhase||0;
   /* arah hadap visual mengejar arah gameplay dengan halus:
      belokan terasa membelok, bukan patah seketika */
-  if(!u._visInit){u.visualFacing=u.facing;u._visInit=true;}
+  if(!isFinite(u.facing))u.facing=0;
+  if(!u._visInit||!isFinite(u.visualFacing)){u.visualFacing=u.facing;u._visInit=true;}
   var prevVis=u.visualFacing;
   var attacking=!u.dead&&(u.animKind==="attack"||u.animKind==="skill"||u.animKind==="ult");
   u.visualFacing=lerpAngle(u.visualFacing,u.facing,
@@ -8140,7 +8193,7 @@ function updateHpBar(u){
   if(!u.hpBar)return;
   u.hpBar.group.visible=!u.dead&&settings.showHp;
   if(u.dead)return;
-  var frac=Math.max(0,u.hp/u.maxHp);
+  var frac=Math.max(0,Math.min(1,finiteNum(u.hp,0)/Math.max(1,finiteNum(u.maxHp,1))));
   u.hpBar.fg.scale.x=Math.max(.001,frac);
   u.hpBar.fg.position.x=-(u.hpBar.width*(1-frac))/2;
   /* bar hantu menyusul turun pelan-pelan setelah kena damage */
@@ -8310,9 +8363,21 @@ function matchLoop(ts){
     return;
   }
   requestAnimationFrame(matchLoop);
-  var dt=Math.min(.1,(ts-match.lastTs)/1000||.016);
+  /* dt tidak boleh negatif (timestamp rAF bisa lebih awal dari
+     performance.now() saat match dibuat di HP lambat) */
+  var dt=Math.max(0,Math.min(.1,(ts-match.lastTs)/1000||.016));
   match.lastTs=ts;
   match.frameCount++;
+  /* tab sempat tertidur/terjeda lama (layar mati, pindah aplikasi,
+     jank berat): jangan langsung menganggap lawan putus — beri
+     kesempatan data yang antre diproses dulu */
+  var wallNow=Date.now();
+  if(match.lastFrameWall&&wallNow-match.lastFrameWall>4000&&
+     typeof mp!=="undefined"&&mp&&mp.inMatch){
+    mp.lastInputAt=wallNow;mp.lastDataAt=wallNow;
+    if(match.mpGuest)mp.lastSnapAt=wallNow;
+  }
+  match.lastFrameWall=wallNow;
   if(renderer3d&&match.frameCount%3===0)renderer3d.shadowMap.needsUpdate=true;
   if(match.paused||match.over){
     if(match.over)updateFx(dt);
@@ -8329,6 +8394,22 @@ function matchLoop(ts){
   if(match.mpGuest){ /* tamu: dunia digerakkan snapshot host, bukan simulasi lokal */
     mpGuestFrame(dt);
     if(!match)return; /* koneksi putus di tengah frame: sudah kembali ke lobby */
+    renderer3d.render(match.scene,match.camera);
+    return;
+  }
+  /* host menunggu tamu selesai memuat pertandingan (maks 9 detik)
+     supaya kedua HP mulai bersamaan dari base masing-masing —
+     tamu tidak tertinggal snapshot antre dan tidak mengira host
+     putus hanya karena HP host lebih lambat memuat map */
+  if(match.mpHost&&match.mpWaitUntil&&Date.now()<match.mpWaitUntil&&
+     typeof mp!=="undefined"&&mp&&mp.inMatch&&!mp.guestStarted){
+    match.units.forEach(function(u){animateUnit(u,dt);updateHpBar(u);});
+    updateFx(dt);
+    var waitFocus=cameraFocusFor(match.player);
+    var waitH=settings.cameraDist==="near"?25.5:settings.cameraDist==="far"?37:31;
+    var waitBack=settings.cameraDist==="near"?16.5:settings.cameraDist==="far"?24.5:20.5;
+    match.camera.position.set(waitFocus.x,waitH,waitFocus.z+waitBack);
+    match.camera.lookAt(waitFocus.x,0,waitFocus.z-3);
     renderer3d.render(match.scene,match.camera);
     return;
   }
@@ -8451,7 +8532,9 @@ function matchLoop(ts){
     animateUnit(u,dt);
     updateHpBar(u);
   });
-  /* pisahkan unit yang bertumpuk + tabrakan struktur */
+  /* pisahkan unit yang bertumpuk + tabrakan struktur; posisi rusak
+     dipulihkan dulu supaya tidak menular ke unit lain */
+  match.units.forEach(function(u){clampToMap(u);});
   separateUnits(dt);
   updateProjectiles(dt);
   updateFx(dt);
@@ -8483,10 +8566,10 @@ function matchLoop(ts){
       spawnParticles(up.x,.25,up.z,"#e0f2fe",u.kind==="hero"?7:4,1.7,.45,.11,-6.5);
     if(u.isPlayer&&u.moving)sfx(520+Math.random()*160,.09,"sine",.018,300);
   });
-  /* kamera mengikuti pemain */
-  var pp=unitPos(match.player);
-  var camX=Math.max(-MAP_HALF+16,Math.min(MAP_HALF-16,pp.x));
-  var camZ=Math.max(-MAP_HALF+12,Math.min(MAP_HALF-20,pp.z));
+  /* kamera mengikuti pemain (fokus selalu valid, tidak pernah NaN) */
+  var camFocus=cameraFocusFor(match.player);
+  var pp={x:camFocus.px,z:camFocus.pz};
+  var camX=camFocus.x,camZ=camFocus.z;
   if(match.shake>0)match.shake-=dt;
   var shakeX=(settings.shake&&match.shake>0)?(Math.random()-.5)*match.shake*1.6:0;
   var shakeZ=(settings.shake&&match.shake>0)?(Math.random()-.5)*match.shake*1.6:0;
@@ -8512,7 +8595,10 @@ function matchLoop(ts){
   if(match.mpHost&&typeof mp!=="undefined"&&mp&&mp.inMatch){
     mp.snapTimer+=dt;
     if(mp.snapTimer>=1/12){mp.snapTimer=0;mpSendSnapshot();}
-    if(mp.lastInputAt&&Date.now()-mp.lastInputAt>20000)
+    /* tamu dianggap putus hanya kalau benar-benar tidak ada kabar
+       apa pun (input/ping) selama 30 detik */
+    var lastHeard=Math.max(mp.lastInputAt||0,mp.lastDataAt||0);
+    if(lastHeard&&Date.now()-lastHeard>30000)
       mpGuestLeftMatch("Koneksi teman terputus — heronya diambil alih bot, pertandingan lanjut!");
   }
   renderer3d.render(match.scene,match.camera);
@@ -8528,17 +8614,18 @@ function separateUnits(dt){
   for(var i=0;i<units.length;i++){
     var a=units[i];
     if(a.dead||a.kind==="cannon"||a.kind==="crystal")continue;
-    var pa=unitPos(a);
+    var pa=healUnitPos(a);
     var pushX=0,pushZ=0;
     for(var j=0;j<units.length;j++){
       if(i===j)continue;
       var b=units[j];
       if(b.dead)continue;
       var pb=unitPos(b);
+      if(!isFinite(pb.x)||!isFinite(pb.z))continue; /* NaN tidak menular */
       var dx=pa.x-pb.x,dz=pa.z-pb.z;
       var d=Math.hypot(dx,dz);
       var min=a.radius+b.radius;
-      if(d>=min)continue;
+      if(!isFinite(d)||d>=min)continue;
       if(d<=0.001){dx=Math.random()-.5;dz=Math.random()-.5;d=Math.hypot(dx,dz)||1;}
       if(b.kind==="cannon"||b.kind==="crystal"){
         /* keluar dari badan struktur + meluncur menyamping mengelilinginya */
@@ -8878,7 +8965,8 @@ function drawMinimap(){
     var rect=joy.getBoundingClientRect();
     var cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
     var dx=e.clientX-cx,dy=e.clientY-cy;
-    var max=rect.width/2-14;
+    var max=Math.max(8,rect.width/2-14);
+    if(!isFinite(dx)||!isFinite(dy))return;
     var d=Math.hypot(dx,dy);
     if(d>max){dx=dx/d*max;dy=dy/d*max;}
     setKnob(dx,dy);
@@ -10553,7 +10641,8 @@ function mpOnData(data){
     mpRender();
     toast("Host gagal memulai pertandingan — tetap terhubung, coba draft lagi ya.");
   }else if(data.t==="started"&&mp.role==="host"){
-    mp.lastInputAt=Date.now();
+    mp.lastInputAt=Date.now();mp.guestStarted=true;
+    if(match&&match.mpHost)showFeed("Teman sudah masuk! Pertandingan dimulai — hancurkan kristal musuh!");
   }else if(data.t==="input"&&mp.role==="host"&&mp.inMatch){
     mp.input.mx=Math.max(-1,Math.min(1,+data.mx||0));
     mp.input.mz=Math.max(-1,Math.min(1,+data.mz||0));
@@ -10837,7 +10926,7 @@ function mpGuestStartDraft(data){
   toast("Draft dimulai melawan "+(mp.peerName||"host")+" — fase ban dulu!");
 }
 function mpStartMatchFromDraft(mode,blue,red){
-  mp.inMatch=true;mp.inDraft=false;mp.searching=false;
+  mp.inMatch=true;mp.inDraft=false;mp.searching=false;mp.guestStarted=false;
   mp.rematchMe=false;mp.rematchPeer=false;mp.finalScore=null;
   clearPlayResume();
   mpSend({t:"start",v:2,modeId:mode.id,
@@ -10874,7 +10963,10 @@ function mpStartMatchFromDraft(mode,blue,red){
       return;
     }
     match.mpHost=true;
-    mp.lastInputAt=Date.now();mp.snapTimer=1;
+    match.mpWaitUntil=Date.now()+9000;
+    mp.lastInputAt=Date.now();mp.lastDataAt=Date.now();mp.snapTimer=1;
+    mp.input={mx:0,mz:0,atk:false};
+    showFeed("Menunggu teman masuk pertandingan… hero kamu sudah siap di base!");
     mpRefreshLobbyBtn();updateMpConnUI();
   },350);
 }
@@ -11093,7 +11185,9 @@ function mpGuestStart(data){
     return;
   }
   match.mpGuest=true;
-  mp.lastSnapAt=Date.now();
+  mp.lastSnapAt=Date.now();mp.lastDataAt=Date.now();
+  mp.gotSnap=false;mp.lastSnapSeq=0;mp.atkHeld=false;
+  mp.guestProj=[];mp.rainFx={};
   updateMpConnUI();
   mp.lastLevel=match.player.level;
   mp.lastShopKey="";
@@ -11118,8 +11212,9 @@ function mpLocalMove(){
   if(KEYS["KeyD"]||KEYS["ArrowRight"])mx+=1;
   if(KEYS["KeyW"]||KEYS["ArrowUp"])mz-=1;
   if(KEYS["KeyS"]||KEYS["ArrowDown"])mz+=1;
+  mx=finiteNum(mx,0);mz=finiteNum(mz,0);
   var len=Math.hypot(mx,mz);
-  if(len>.12){mx/=Math.max(1,len);mz/=Math.max(1,len);}
+  if(isFinite(len)&&len>.12){mx/=Math.max(1,len);mz/=Math.max(1,len);}
   else{mx=0;mz=0;}
   return{mx:mx,mz:mz};
 }
@@ -11133,12 +11228,12 @@ function mpSendInput(){
 function updateRemotePlayer(dt){
   var u=mpRemoteUnit();
   if(!u||u.dead)return;
-  var mx=mp.input.mx,mz=mp.input.mz;
+  var mx=finiteNum(mp.input.mx,0),mz=finiteNum(mp.input.mz,0);
   var len=Math.hypot(mx,mz);
-  if(len>.12){
+  if(isFinite(len)&&len>.12){
     mx/=Math.max(1,len);mz/=Math.max(1,len);
-    var p=unitPos(u);
-    var sp=u.speed*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
+    var p=healUnitPos(u);
+    var sp=finiteNum(u.speed,4)*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
     p.x+=mx*sp*dt;p.z+=mz*sp*dt;
     u.facing=Math.atan2(mx,mz);
     u.moving=true;
@@ -11195,27 +11290,38 @@ function mpRound(v,d){var f=Math.pow(10,d||1);return Math.round(v*f)/f;}
 function mpSnapshot(){
   var remote=mpRemoteUnit();
   var units=match.units.map(function(u){
-    var p=unitPos(u),extra=null;
+    /* posisi disembuhkan sebelum dikirim: snapshot tidak pernah
+       membawa NaN/Infinity ke HP tamu */
+    var p=healUnitPos(u),extra=null;
     if(u.kind==="hero")extra=[u.hero.id,u.stats.kills,u.stats.deaths,u.stats.assists,u.items.slice()];
     else if(u.kind==="monster")extra=u.monsterType||"wolf";
     else if(u.kind==="minion")extra=[u.range>4?1:0,u.lane];
     else if(u.kind==="cannon")extra=u.lane;
-    return[u.uid,u.kind,u.team,mpRound(p.x),mpRound(p.z),mpRound(u.facing,2),
-      Math.ceil(u.hp),u.maxHp,u.dead?1:0,u.moving?1:0,u.animKind,mpRound(u.animT,2),
-      u.level,Math.floor(u.mana),u.maxMana,mpRound(u.respawnT||0),extra];
+    return[u.uid,u.kind,u.team,mpRound(p.x),mpRound(p.z),mpRound(finiteNum(u.facing,0),2),
+      Math.ceil(finiteNum(u.hp,0)),finiteNum(u.maxHp,1),u.dead?1:0,u.moving?1:0,
+      u.animKind||"idle",mpRound(finiteNum(u.animT,0),2),
+      finiteNum(u.level,1),Math.floor(finiteNum(u.mana,0)),finiteNum(u.maxMana,100),
+      mpRound(Math.max(0,finiteNum(u.respawnT,0))),extra];
   });
-  return{t:"snap",time:mpRound(match.time,2),score:match.score.slice(),
+  mp.snapSeq=(mp.snapSeq||0)+1;
+  return{t:"snap",seq:mp.snapSeq,time:mpRound(Math.max(0,finiteNum(match.time,0)),2),
+    score:match.score.slice(),
     firstBlood:!!match.firstBlood,
-    gold:remote?Math.floor(remote.botGold):0,
-    player:remote?{cd:remote.skillCd.map(function(v){return mpRound(Math.max(0,v),2);}),
-      activeCd:remote.activeCd,speed:mpRound(remote.speed,2),atk:Math.round(remote.atk),
+    gold:remote?Math.floor(finiteNum(remote.botGold,0)):0,
+    player:remote?{cd:remote.skillCd.map(function(v){return mpRound(Math.max(0,finiteNum(v,0)),2);}),
+      activeCd:remote.activeCd,speed:mpRound(finiteNum(remote.speed,4),2),
+      atk:Math.round(finiteNum(remote.atk,0)),
       stun:remote.stunT>0?1:0,recall:remote.recallT>0?1:0}:null,
     units:units,
-    projs:match.projectiles.map(function(pr){
-      return[mpRound(pr.mesh.position.x),mpRound(pr.mesh.position.y),
+    projs:match.projectiles.filter(function(pr){
+      return isFinite(pr.mesh.position.x)&&isFinite(pr.mesh.position.z);
+    }).map(function(pr){
+      return[mpRound(pr.mesh.position.x),mpRound(finiteNum(pr.mesh.position.y,1.7)),
         mpRound(pr.mesh.position.z),pr.color,pr.size||.22];
     }),
-    rains:match.rains.map(function(r){return[mpRound(r.x),mpRound(r.z),r.radius,r.color];})};
+    rains:match.rains.filter(function(r){
+      return isFinite(r.x)&&isFinite(r.z);
+    }).map(function(r){return[mpRound(r.x),mpRound(r.z),r.radius,r.color];})};
 }
 function mpSendSnapshot(){
   if(mp.inMatch&&mp.role==="host"&&match&&mp.conn&&mp.conn.open)
@@ -11241,41 +11347,66 @@ function mpCreateGuestMinion(a){
 function mpApplySnapshot(data){
   if(!match||!match.mpGuest||!Array.isArray(data.units))return;
   mp.lastSnapAt=Date.now();
-  match.time=+data.time||match.time;
+  mp.gotSnap=true;
+  /* snapshot lama/antre dari pertandingan sebelumnya diabaikan */
+  if(typeof data.seq==="number"){
+    if(mp.lastSnapSeq&&data.seq<=mp.lastSnapSeq)return;
+    mp.lastSnapSeq=data.seq;
+  }
+  if(isFinite(+data.time)&&+data.time>=0)match.time=+data.time;
   if(Array.isArray(data.score)){
     match.score=[+data.score[0]||0,+data.score[1]||0];
     $("score-blue").textContent=match.score[0];
     $("score-red").textContent=match.score[1];
   }
   match.firstBlood=!!data.firstBlood;
-  match.gold=+data.gold||0;
+  match.gold=Math.max(0,finiteNum(data.gold,match.gold||0));
   var byUid={};
   match.units.forEach(function(u){byUid[u.uid]=u;});
   var seen={};
   data.units.forEach(function(a){
     if(!Array.isArray(a))return;
+    /* posisi snapshot WAJIB angka valid di dalam map; kalau rusak,
+       unit tetap di posisi terakhirnya — tidak ke tengah, tidak NaN */
+    var sx=+a[3],sz=+a[4];
+    var posOk=isFinite(sx)&&isFinite(sz)&&
+      Math.abs(sx)<=MAP_HALF+4&&Math.abs(sz)<=MAP_HALF+4;
     var u=byUid[a[0]];
-    if(!u&&a[1]==="minion"&&!a[8])u=mpCreateGuestMinion(a);
+    if(!u&&a[1]==="minion"&&!a[8]&&posOk)u=mpCreateGuestMinion(a);
     if(!u||u.kind!==a[1])return;
     seen[u.uid]=true;
-    var p=unitPos(u);
-    if(u.netX===undefined||Math.hypot(a[3]-p.x,a[4]-p.z)>22){
-      p.x=a[3];p.z=a[4];u.facing=a[5];
+    var p=healUnitPos(u);
+    if(posOk&&(u.kind==="crystal"||u.kind==="cannon")){
+      /* struktur statis: posisi lokal yang benar, snapshot tidak
+         boleh menggesernya (anti kristal/cannon pindah ke tengah) */
+      if(Math.hypot(sx-p.x,sz-p.z)>2){sx=p.x;sz=p.z;}
     }
-    u.netX=a[3];u.netZ=a[4];u.netFacing=a[5];
-    if(a[6]<u.hp-1&&!a[8])u.flashT=.12;
-    u.hp=a[6];u.maxHp=a[7]||u.maxHp;
+    if(posOk){
+      if(u.netX===undefined||Math.hypot(sx-p.x,sz-p.z)>22){
+        p.x=sx;p.z=sz;
+        if(isFinite(+a[5]))u.facing=+a[5];
+        u.safeX=p.x;u.safeZ=p.z;
+      }
+      u.netX=sx;u.netZ=sz;
+      if(isFinite(+a[5]))u.netFacing=+a[5];
+    }
+    var hp=finiteNum(a[6],u.hp);
+    if(hp<u.hp-1&&!a[8])u.flashT=.12;
+    u.hp=hp;u.maxHp=Math.max(1,finiteNum(a[7],u.maxHp));
     var wasDead=u.dead;
     u.dead=!!a[8];
     if(u.dead&&!wasDead)u.deathT=0;
     if(!u.dead)u.deathT=0;
     if(wasDead&&!u.dead){u.group.rotation.set(0,u.facing,0);u.group.position.y=0;
-      u.moveBlend=0;u.turnLean=0;u.visualFacing=u.facing;}
+      u.moveBlend=0;u.turnLean=0;u.visualFacing=u.facing;
+      if(posOk){p.x=sx;p.z=sz;u.safeX=sx;u.safeZ=sz;}}
     u.moving=!!a[9]&&!u.dead;
-    if(a[10]!==u.animKind||a[11]<u.animT-.05){u.animKind=a[10];u.animT=a[11];}
-    u.level=a[12]||u.level;
-    u.mana=a[13];u.maxMana=a[14]||u.maxMana;
-    u.respawnT=a[15]||0;
+    if(typeof a[10]==="string"&&(a[10]!==u.animKind||finiteNum(a[11],0)<u.animT-.05)){
+      u.animKind=a[10];u.animT=Math.max(0,finiteNum(a[11],0));
+    }
+    u.level=Math.max(1,finiteNum(a[12],u.level));
+    u.mana=finiteNum(a[13],u.mana);u.maxMana=Math.max(1,finiteNum(a[14],u.maxMana));
+    u.respawnT=Math.max(0,finiteNum(a[15],0));
     if(u.kind==="hero"&&Array.isArray(a[16])){
       u.stats.kills=a[16][1]||0;u.stats.deaths=a[16][2]||0;u.stats.assists=a[16][3]||0;
       if(Array.isArray(a[16][4]))u.items=a[16][4].filter(function(id){return !!itemById(id);});
@@ -11292,10 +11423,15 @@ function mpApplySnapshot(data){
   }
   var player=match.player;
   if(player&&data.player){
-    player.skillCd=data.player.cd||player.skillCd;
-    player.activeCd=data.player.activeCd||{};
-    player.speed=data.player.speed||player.speed;
-    player.atk=data.player.atk||player.atk;
+    if(Array.isArray(data.player.cd))
+      player.skillCd=[0,1,2].map(function(i){
+        return Math.max(0,finiteNum(data.player.cd[i],0));
+      });
+    player.activeCd=(data.player.activeCd&&typeof data.player.activeCd==="object")?
+      data.player.activeCd:{};
+    var snapSpeed=finiteNum(data.player.speed,0);
+    if(snapSpeed>=2&&snapSpeed<=14)player.speed=snapSpeed;
+    player.atk=finiteNum(data.player.atk,player.atk);
     player.stunT=data.player.stun?0.2:0;
     player.recallT=data.player.recall?1:0;
     match.kills=player.stats.kills;
@@ -11319,7 +11455,9 @@ function mpApplySnapshot(data){
   }
   match.objectiveDirty=true;
   /* proyektil visual dari host */
-  var projs=Array.isArray(data.projs)?data.projs:[];
+  var projs=(Array.isArray(data.projs)?data.projs:[]).filter(function(pr){
+    return Array.isArray(pr)&&isFinite(+pr[0])&&isFinite(+pr[2]);
+  });
   while(mp.guestProj.length<projs.length){
     var mesh=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),
       new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a")}));
@@ -11344,7 +11482,9 @@ function mpApplySnapshot(data){
     var s=(pr[4]||.22)/.22;
     gp.mesh.scale.setScalar(s);
   });
-  (Array.isArray(data.rains)?data.rains:[]).forEach(function(r){
+  (Array.isArray(data.rains)?data.rains:[]).filter(function(r){
+    return Array.isArray(r)&&isFinite(+r[0])&&isFinite(+r[1]);
+  }).forEach(function(r){
     var key=Math.round(r[0])+","+Math.round(r[1]);
     var now=Date.now();
     if(!mp.rainFx[key]||now-mp.rainFx[key]>450){
@@ -11375,8 +11515,8 @@ function mpGuestFrame(dt){
   if(player&&!player.dead&&player.stunT<=0&&!anyOverlayOpen()){
     var v=mpLocalMove();
     if(Math.hypot(v.mx,v.mz)>.12){
-      var pp=unitPos(player);
-      var sp=player.speed*(player.slowT>0?.55:1);
+      var pp=healUnitPos(player);
+      var sp=finiteNum(player.speed,4)*(player.slowT>0?.55:1);
       pp.x+=v.mx*sp*dt;pp.z+=v.mz*sp*dt;
       player.facing=Math.atan2(v.mx,v.mz);
       player.moving=true;
@@ -11387,13 +11527,15 @@ function mpGuestFrame(dt){
   match.units.forEach(function(u){
     u.animT+=dt;
     if(u.dead)u.deathT=(u.deathT||0)+dt;
-    if(u.netX!==undefined){
-      var p=unitPos(u);
-      var f=u===player?1-Math.exp(-dt*4):lerpF;
-      if(Math.hypot(u.netX-p.x,u.netZ-p.z)>22){p.x=u.netX;p.z=u.netZ;}
+    var p=healUnitPos(u);
+    if(u.netX!==undefined&&isFinite(u.netX)&&isFinite(u.netZ)){
+      var err=Math.hypot(u.netX-p.x,u.netZ-p.z);
+      var f=u===player?(err>4?1-Math.exp(-dt*10):1-Math.exp(-dt*4)):lerpF;
+      if(err>22){p.x=u.netX;p.z=u.netZ;}
       else{p.x+=(u.netX-p.x)*f;p.z+=(u.netZ-p.z)*f;}
-      if(!(u===player&&player.moving))
-        u.facing=lerpAngle(u.facing,u.netFacing!==undefined?u.netFacing:u.facing,
+      u.safeX=p.x;u.safeZ=p.z;
+      if(!(u===player&&player.moving)&&isFinite(u.netFacing))
+        u.facing=lerpAngle(finiteNum(u.facing,0),u.netFacing,
           Math.min(1,dt*12));
     }
     if(u.kind==="crystal"&&!u.dead){
@@ -11423,9 +11565,9 @@ function mpGuestFrame(dt){
   if(match.riverTex)match.riverTex.offset.x=(match.time*.045)%1;
   if(match.riverFoam)match.riverFoam.opacity=.42+Math.sin(match.time*2.2)*.12;
   if(match.decor&&match.decor.clouds)match.decor.clouds.rotation.y=match.time*.0045;
-  var pp2=unitPos(player);
-  var camX=Math.max(-MAP_HALF+16,Math.min(MAP_HALF-16,pp2.x));
-  var camZ=Math.max(-MAP_HALF+12,Math.min(MAP_HALF-20,pp2.z));
+  var camFocus2=cameraFocusFor(player);
+  var pp2={x:camFocus2.px,z:camFocus2.pz};
+  var camX=camFocus2.x,camZ=camFocus2.z;
   if(match.shake>0)match.shake-=dt;
   var shakeX=(settings.shake&&match.shake>0)?(Math.random()-.5)*match.shake*1.6:0;
   var shakeZ=(settings.shake&&match.shake>0)?(Math.random()-.5)*match.shake*1.6:0;
@@ -11448,7 +11590,14 @@ function mpGuestFrame(dt){
   if(match.hudTimer>.08){match.hudTimer=0;updateHud(dt);}
   match.minimapTimer+=dt;
   if(match.minimapTimer>.12){match.minimapTimer=0;drawMinimap();}
-  if(mp.lastSnapAt&&Date.now()-mp.lastSnapAt>20000&&!match.over)
+  /* host dianggap putus hanya kalau snapshot DAN kabar apa pun
+     (ping/data) sama-sama berhenti lama. Sebelum snapshot pertama
+     host boleh lebih lama memuat map (HP lambat) — tamu menunggu
+     di base-nya sendiri, bukan diusir ke lobby. */
+  var snapLimit=mp.gotSnap?25000:60000;
+  if(mp.lastSnapAt&&!match.over&&
+     Date.now()-mp.lastSnapAt>snapLimit&&
+     Date.now()-(mp.lastDataAt||0)>snapLimit)
     mpHostGone("Koneksi ke host terputus (tidak ada kabar dari host). Kamu kembali ke lobby.");
 }
 function mpApplyFx(data){
