@@ -355,7 +355,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain terputus ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · <b>v18</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · <b>v19</b></div>
       <div id="mp-resume-banner" role="alert">
         <div id="mp-resume-text">Pertandingan multiplayer-mu masih berjalan.</div>
         <small id="mp-resume-sub">Sambung lagi sebelum bot mengambil alih hero-mu.</small>
@@ -2369,8 +2369,16 @@ var ACC_KEY="arenaLegenda3D.account.v1", SET_KEY="arenaLegenda3D.settings.v1",
 function loadJSON(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}}
 function saveJSON(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 var account=loadJSON(ACC_KEY);
+function isTouchDevice(){
+  return !!((window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||
+    ("ontouchstart" in window)||(navigator.maxTouchPoints||0)>0);
+}
 function defaultSettings(){
-  return{sound:true,music:true,mode:"casual",quality:"high",
+  /* HP/tablet default kualitas sedang (Phong + resolusi ringan) supaya
+     tidak ngelag; desktop tetap tinggi. Pengguna bisa menaikkan sendiri
+     di Pengaturan, dan adaptive performance tetap menjaga FPS. */
+  return{sound:true,music:true,mode:"casual",
+    quality:isTouchDevice()?"medium":"high",
     musicVol:80,sfxVol:80,announcerVol:95,vibrate:true,shake:true,
     particles:true,buttonSize:"normal",joySens:100,showNames:true,
     showHp:true,minimapSide:"left",cameraDist:"normal",showControls:true};
@@ -2407,13 +2415,20 @@ function applySettings(){
   if(typeof refreshMusicGain==="function")refreshMusicGain(.25);
   if(typeof renderer3d!=="undefined"&&renderer3d)applyGraphicsQuality();
 }
+function qualityPixelRatio(){
+  var q=settings.quality,dpr=window.devicePixelRatio||1;
+  var base=q==="high"?Math.min(dpr,isTouchDevice()?1.25:1.5)
+        :q==="medium"?Math.min(dpr,isTouchDevice()?1:1.15):.85;
+  var lvl=(typeof match!=="undefined"&&match)?(match.perfLevel||0):0;
+  var scale=[1,.85,.7,.58,.5][Math.min(4,lvl)];
+  return Math.max(.5,base*scale);
+}
 function applyGraphicsQuality(){
   if(!renderer3d)return;
   var q=settings.quality;
-  var pr=q==="high"?Math.min(window.devicePixelRatio||1,1.5)
-        :q==="medium"?Math.min(window.devicePixelRatio||1,1.15):1;
-  renderer3d.setPixelRatio(pr);
-  var shadows=q!=="low";
+  renderer3d.setPixelRatio(qualityPixelRatio());
+  var lvl=(typeof match!=="undefined"&&match)?(match.perfLevel||0):0;
+  var shadows=q!=="low"&&lvl<2;
   if(renderer3d.shadowMap.enabled!==shadows){
     renderer3d.shadowMap.enabled=shadows;
     if(match&&match.scene)match.scene.traverse(function(o){
@@ -2575,6 +2590,8 @@ window.addEventListener("popstate",function(){
   }
   if(backTrapArmed){
     backTrapArmed=false;
+    /* back keluar game: semua audio mati sebelum pindah halaman */
+    if(typeof stopAllAudio==="function")stopAllAudio();
     try{history.back();}catch(e){}
   }
 });
@@ -2612,7 +2629,7 @@ function stopAnnouncer(){
 }
 function playAnnouncer(lines,opts){
   opts=opts||{};
-  if(!settings.sound)return;
+  if(!settings.sound||audioHalted())return;
   if(opts.interrupt)stopAnnouncer();
   var list=Array.isArray(lines)?lines:[lines];
   list.forEach(function(line){
@@ -2647,6 +2664,7 @@ function pumpAnnouncer(){
   }catch(e){done();}
 }
 function unlockAudio(){
+  if(audioHalted())return;
   /* Buka kunci audio dari sentuhan pengguna. Dipanggil berulang pada
      setiap interaksi sampai AudioContext benar-benar "running":
      di iOS/Android context bisa tetap suspended/interrupted setelah
@@ -2690,7 +2708,7 @@ function ensureSfx(){
   return sfxCtx;
 }
 function sfx(freq,dur,type,vol,slideTo){
-  if(!settings.sound)return;
+  if(!settings.sound||audioHalted())return;
   ensureSfx();
   if(!sfxCtx||sfxCtx.state!=="running")return;
   try{
@@ -2713,7 +2731,24 @@ function sfx(freq,dur,type,vol,slideTo){
    dipulihkan selama pengaturan musik memang nyala. */
 var music={desired:"lobby",mode:null,gain:null,filter:null,comp:null,delay:null,
   delayGain:null,timer:null,watchTimer:null,step:0,nextTime:0,noiseBuf:null,
-  ducked:false,duckSince:0,factor:1,switchToken:0,lastRepair:0};
+  ducked:false,duckSince:0,factor:1,switchToken:0,lastRepair:0,halted:false};
+/* Audio dihentikan total saat keluar game / halaman disembunyikan.
+   Selama halted, watchdog & interaksi otomatis TIDAK boleh menyalakan
+   lagi musik/announcer/sfx sendiri; hanya sentuhan pengguna berikutnya
+   di dalam game (bukan tombol keluar) yang membuka lagi. */
+function audioHalted(){
+  return !!(music.halted||document.hidden||
+    document.visibilityState==="hidden");
+}
+function stopAllAudio(){
+  music.halted=true;
+  try{stopAnnouncer();}catch(e){}
+  try{stopMusicNow();}catch(e){}
+  if(music.watchTimer){clearInterval(music.watchTimer);music.watchTimer=null;}
+  if(typeof sfxCtx!=="undefined"&&sfxCtx&&sfxCtx.suspend){
+    try{var sp=sfxCtx.suspend();if(sp&&sp.catch)sp.catch(function(){});}catch(e){}
+  }
+}
 function musicAllowed(){return !!(settings.sound&&settings.music);}
 function ensureMusicGraph(){
   ensureSfx();
@@ -2746,7 +2781,7 @@ function musicBaseGain(){
 }
 function refreshMusicGain(fadeSec){
   if(!music.gain||!sfxCtx)return;
-  var target=(musicAllowed()&&music.mode)?
+  var target=(musicAllowed()&&music.mode&&!audioHalted())?
     musicBaseGain()*music.factor*(music.ducked?.42:1):0;
   var t=sfxCtx.currentTime;
   try{
@@ -2922,7 +2957,7 @@ function scheduleMusicStep(step,time){
 }
 function musicStepDur(){return music.mode==="battle"?60/138/2:60/76/2;}
 function musicSchedulerTick(){
-  if(!music.mode||!sfxCtx||!musicAllowed())return;
+  if(audioHalted()||!music.mode||!sfxCtx||!musicAllowed())return;
   if(sfxCtx.state!=="running"){
     music.nextTime=sfxCtx.currentTime+.12;
     if(sfxCtx.resume){
@@ -2948,8 +2983,10 @@ function startMusicScheduler(){
 function musicWatchdog(force){
   /* Penjaga anti-bug musik: selama pengaturan nyala, musik harus jalan.
      Memulihkan context suspended/interrupted, graph yang belum dibuat,
-     scheduler mati, gain nyangkut 0, dan ducking announcer yang macet. */
-  if(!musicAllowed())return false;
+     scheduler mati, gain nyangkut 0, dan ducking announcer yang macet.
+     Tapi kalau audio sengaja dihentikan (keluar game / halaman
+     tersembunyi), watchdog tidak boleh menyalakannya lagi. */
+  if(audioHalted()||!musicAllowed())return false;
   var now=Date.now();
   if(!force&&now-music.lastRepair<700)return false;
   music.lastRepair=now;
@@ -2979,12 +3016,13 @@ function musicWatchdog(force){
   return true;
 }
 function startMusicWatchdog(){
-  if(music.watchTimer)return;
+  if(music.watchTimer||audioHalted())return;
   music.watchTimer=setInterval(function(){musicWatchdog(false);},1600);
 }
 function setMusicMode(mode){
   if(mode!=="lobby"&&mode!=="battle")mode="lobby";
   music.desired=mode;
+  if(audioHalted())return;
   startMusicWatchdog();
   if(!musicAllowed()){refreshMusicGain(.3);return;}
   if(!ensureMusicGraph())return;
@@ -3032,6 +3070,7 @@ function setMusicMode(mode){
 function stopMusicNow(){
   music.switchToken++;
   if(music.timer){clearInterval(music.timer);music.timer=null;}
+  if(music.watchTimer){clearInterval(music.watchTimer);music.watchTimer=null;}
   music.mode=null;music.ducked=false;music.duckSince=0;
   if(music.gain&&sfxCtx){
     try{music.gain.gain.cancelScheduledValues(sfxCtx.currentTime);
@@ -3079,7 +3118,20 @@ function applySoundSetting(){
 }
 /* Musik mulai/dipulihkan pada SETIAP interaksi sampai benar-benar
    berbunyi, bukan hanya sentuhan pertama. */
-function unlockMusicOnce(){
+function unlockMusicOnce(e){
+  /* menyentuh tombol keluar ke Kevin Games: matikan semua audio
+     SEKARANG, jangan malah membuka kunci/menyalakan musik */
+  var t=e&&e.target;
+  if(t&&t.closest&&t.closest(".kg-link")){stopAllAudio();return;}
+  if(document.hidden||document.visibilityState==="hidden")return;
+  /* sentuhan pengguna di dalam game membuka lagi audio yang tadi
+     dihentikan karena halaman disembunyikan / kembali dari bfcache */
+  if(music.halted){
+    music.halted=false;
+    if(sfxCtx&&sfxCtx.resume){
+      try{var rp=sfxCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}catch(err){}
+    }
+  }
   unlockAudio();
   if(musicAllowed()){
     setMusicMode(music.desired);
@@ -3089,14 +3141,18 @@ function unlockMusicOnce(){
 ["pointerdown","touchend","click","keydown"].forEach(function(ev){
   document.addEventListener(ev,unlockMusicOnce,true);
 });
+/* halaman disembunyikan / ditinggalkan: semua musik, announcer, dan
+   sfx berhenti dan tidak menyala lagi sendiri saat kembali —
+   menunggu sentuhan pengguna berikutnya di dalam game */
 document.addEventListener("visibilitychange",function(){
-  if(document.visibilityState==="visible"){
-    unlockAudio();
-    if(musicAllowed()){setMusicMode(music.desired);musicWatchdog(true);}
-  }
+  if(document.visibilityState==="hidden"||document.hidden)stopAllAudio();
 });
-window.addEventListener("pageshow",function(){musicWatchdog(true);});
-window.addEventListener("focus",function(){musicWatchdog(true);});
+window.addEventListener("pagehide",stopAllAudio);
+window.addEventListener("beforeunload",stopAllAudio);
+window.addEventListener("pageshow",function(){
+  /* kembali dari bfcache setelah keluar: tetap diam sampai disentuh */
+  if(music.halted)stopAllAudio();
+});
 startMusicWatchdog();
 /* ================= KEMBALI KE MENU KEVIN GAMES =================
    Tombol berupa tautan <a> sederhana: klik langsung navigasi ke
@@ -3114,8 +3170,7 @@ function prepareLeaveToKevinGames(){
      navigasi tautan dan tanpa konfirmasi yang mengunci layar */
   leavingPlay=true;
   try{clearKeys();}catch(e){}
-  try{stopAnnouncer();}catch(e){}
-  try{stopMusicNow();}catch(e){}
+  try{stopAllAudio();}catch(e){}
   try{
     if(typeof matchmaking!=="undefined"&&matchmaking)clearMatchmakingTimers();
     if(typeof draft!=="undefined"&&draft){
@@ -3629,8 +3684,8 @@ function makeTexture(kind,base,accent,seed,rx,ry){
   var bigTex=(kind==="grass"||kind==="paving"||kind==="stone"||kind==="water"||
     kind==="wood"||kind==="bark"||kind==="leaf"||kind==="rock"||kind==="rune"||
     kind==="sand");
-  var S=settings.quality==="high"?(bigTex?384:256):
-    settings.quality==="medium"?(bigTex?320:224):192;
+  var S=settings.quality==="high"?(bigTex?320:224):
+    settings.quality==="medium"?(bigTex?256:192):160;
   var cv=document.createElement("canvas");cv.width=cv.height=S;
   var x=cv.getContext("2d");
   var rng=mulberry(texHash(key)%2147483647||7);
@@ -3874,7 +3929,7 @@ function makeTexture(kind,base,accent,seed,rx,ry){
   /* anisotropy tinggi + mipmap trilinear: tekstur lantai yang dilihat
      miring dari kamera pertandingan tidak berkedip/pecah (glitch) */
   tex.anisotropy=(typeof renderer3d!=="undefined"&&renderer3d)?
-    Math.min(16,renderer3d.capabilities.getMaxAnisotropy()):16;
+    Math.min(isTouchDevice()?4:8,renderer3d.capabilities.getMaxAnisotropy()):4;
   tex.generateMipmaps=true;
   tex.minFilter=THREE.LinearMipmapLinearFilter;
   tex.magFilter=THREE.LinearFilter;
@@ -5746,8 +5801,8 @@ function applyMatchResume(data){
 }
 function ensureRenderer(){
   if(renderer3d)return renderer3d;
-  renderer3d=new THREE.WebGLRenderer({antialias:settings.quality!=="low",powerPreference:"high-performance"});
-  renderer3d.setPixelRatio(settings.quality==="high"?Math.min(window.devicePixelRatio||1,1.5):settings.quality==="medium"?Math.min(window.devicePixelRatio||1,1.15):1);
+  renderer3d=new THREE.WebGLRenderer({antialias:settings.quality==="high"&&!isTouchDevice(),powerPreference:"high-performance"});
+  renderer3d.setPixelRatio(qualityPixelRatio());
   renderer3d.shadowMap.enabled=settings.quality!=="low";
   renderer3d.shadowMap.type=THREE.PCFShadowMap;
   renderer3d.shadowMap.autoUpdate=false; /* shadow diperbarui berkala di matchLoop */
@@ -5853,7 +5908,7 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
   sun.position.set(45,80,25);sun.castShadow=true;
   var rim=new THREE.DirectionalLight(0x93c5fd,.42);
   rim.position.set(-55,42,-45);scene.add(rim);
-  var shadowSize=settings.quality==="high"?1024:settings.quality==="medium"?768:512;
+  var shadowSize=settings.quality==="high"?(isTouchDevice()?768:1024):settings.quality==="medium"?640:512;
   sun.shadow.mapSize.set(shadowSize,shadowSize);
   sun.shadow.camera.left=-50;sun.shadow.camera.right=50;
   sun.shadow.camera.top=50;sun.shadow.camera.bottom=-50;
@@ -5874,6 +5929,19 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
     perfEma:16,perfT:0,perfLevel:0,perfGoodT:0
   };
   buildMap(scene);
+  /* dekorasi map itu statis: matriksnya dihitung sekali saja, tidak
+     tiap frame. Yang memang bergerak (kunang-kunang, awan, cincin
+     kamp, banner) dikecualikan supaya tetap beranimasi. */
+  scene.traverse(function(o){o.matrixAutoUpdate=false;o.updateMatrix();});
+  if(match.decor){
+    [match.decor.fireflies,match.decor.clouds].forEach(function(o){
+      if(o)o.matrixAutoUpdate=true;
+    });
+    (match.decor.campRings||[]).forEach(function(o){o.matrixAutoUpdate=true;});
+    (match.decor.banners||[]).forEach(function(b){
+      if(b&&b.mesh)b.mesh.matrixAutoUpdate=true;
+    });
+  }
   /* kristal */
   match.crystals=[
     addStructure(0,"crystal",BASE_BLUE.x,BASE_BLUE.z,4200),
@@ -7278,14 +7346,24 @@ function spawnMinionWave(){
 }
 /* ================= VFX ================= */
 function spawnParticles(x,y,z,color,count,speed,life,size,gravity){
-  if(match&&match.perfLevel>=2)count=Math.max(1,Math.ceil((count||10)*.45));
   if(!match||!settings.particles)return;
+  if(match.perfLevel>=3)count=Math.max(1,Math.ceil((count||10)*.3));
+  else if(match.perfLevel>=2)count=Math.max(1,Math.ceil((count||10)*.45));
+  else if(match.perfLevel>=1)count=Math.max(1,Math.ceil((count||10)*.7));
   if(settings.quality==="low")count=Math.ceil((count||10)*.45);
   count=count||10;speed=speed||5;life=life||.55;size=size||.16;
+  var cap=match.perfLevel>=3?55:match.perfLevel>=2?90:150;
+  if(!match.particlePool)match.particlePool=[];
   for(var i=0;i<count;i++){
-    if(match.particles.length>170)break;
-    var m=new THREE.Mesh(particleGeo(),new THREE.MeshBasicMaterial({
-      color:new THREE.Color(color),transparent:true,opacity:.95}));
+    if(match.particles.length>=cap)break;
+    /* mesh+material partikel dipakai ulang dari pool: tidak ada
+       alokasi objek/material baru per partikel (sumber jank & GC) */
+    var m=match.particlePool.pop();
+    if(!m)m=new THREE.Mesh(particleGeo(),new THREE.MeshBasicMaterial({
+      transparent:true,opacity:.95}));
+    m.material.color.set(color);
+    m.material.opacity=.95;
+    m.visible=true;
     m.position.set(x,y,z);
     var a=Math.random()*Math.PI*2,up=Math.random()*.9+.25;
     match.scene.add(m);
@@ -8558,6 +8636,20 @@ function waveCape(cape,t,move,phase){
   if(cape.userData.trim)
     cape.userData.trim.position.z=-.015-amp*(.65+.35*Math.sin(t*freq+phase-4.5));
 }
+function animateUnitCulled(u,dt){
+  /* unit jauh di luar pandangan kamera: animasi + HP bar cukup
+     selang-seling frame (dt digandakan supaya kecepatan sama),
+     menghemat banyak kerja CPU per frame di HP */
+  var pl=match&&match.player;
+  if(pl&&u!==pl&&!u.isRemote){
+    var pp=unitPos(pl),up=unitPos(u);
+    var dx=up.x-pp.x,dz=up.z-pp.z;
+    if(dx*dx+dz*dz>6400&&((match.frameCount+(u.uid||0))%2===1))return;
+    if(dx*dx+dz*dz>6400)dt*=2;
+  }
+  animateUnit(u,dt);
+  updateHpBar(u);
+}
 function animateUnit(u,dt){
   var parts=u.group.userData.parts;
   var p=unitPos(u);
@@ -9025,7 +9117,12 @@ function updateFx(dt){
   for(i=match.particles.length-1;i>=0;i--){
     var p=match.particles[i];
     p.life-=dt;
-    if(p.life<=0){match.scene.remove(p.mesh);match.particles.splice(i,1);continue;}
+    if(p.life<=0){
+      match.scene.remove(p.mesh);
+      if(!match.particlePool)match.particlePool=[];
+      if(match.particlePool.length<160)match.particlePool.push(p.mesh);
+      match.particles.splice(i,1);continue;
+    }
     p.vy+=p.gravity*dt;
     p.mesh.position.x+=p.vx*dt;
     p.mesh.position.y=Math.max(.08,p.mesh.position.y+p.vy*dt);
@@ -9114,7 +9211,8 @@ function updateFx(dt){
     var f=match.floaters[i];
     f.life-=dt;f.y+=dt*1.7;
     if(f.life<=0){f.el.remove();match.floaters.splice(i,1);continue;}
-    var v=new THREE.Vector3(f.x,f.y,f.z).project(match.camera);
+    if(!match._floaterV)match._floaterV=new THREE.Vector3();
+    var v=match._floaterV.set(f.x,f.y,f.z).project(match.camera);
     if(v.z>1){f.el.style.display="none";continue;}
     f.el.style.display="";
     f.el.style.left=((v.x*.5+.5)*w)+"px";
@@ -9181,26 +9279,26 @@ function matchLoop(ts){
   /* dt tidak boleh negatif (timestamp rAF bisa lebih awal dari
      performance.now() saat match dibuat di HP lambat) */
   var frameMs=Math.max(1,ts-match.lastTs||16);
-  var dt=Math.max(0,Math.min(.1,frameMs/1000||.016));
+  var dt=Math.max(0,Math.min(.05,frameMs/1000||.016));
   match.lastTs=ts;
   match.frameCount++;
   /* adaptive performance: HP lambat otomatis menurunkan resolusi
      render, frekuensi shadow, dan partikel agar pertandingan tetap
      lancar; perangkat kuat tetap kualitas penuh */
-  match.perfEma=match.perfEma*.94+Math.min(120,frameMs)*.06;
+  match.perfEma=match.perfEma*.92+Math.min(120,frameMs)*.08;
   match.perfT+=Math.min(2,frameMs/1000);
-  if(match.perfT>2.2){
+  if(match.perfT>1.1){
     match.perfT=0;
-    if(match.perfEma>31&&match.perfLevel<3){
+    if(match.perfEma>27&&match.perfLevel<4){
+      /* FPS rendah: turunkan resolusi render bertahap; mulai level 2
+         bayangan dimatikan (applyGraphicsQuality), partikel & minimap
+         ikut diringankan di tempatnya masing-masing */
       match.perfLevel++;
-      if(renderer3d){
-        var curPr=renderer3d.getPixelRatio?renderer3d.getPixelRatio():1;
-        renderer3d.setPixelRatio(Math.max(.72,curPr*.82));
-        resizeRenderer();
-      }
-    }else if(match.perfEma<17&&match.perfLevel>0){
-      match.perfGoodT+=2.2;
-      if(match.perfGoodT>6){
+      match.perfGoodT=0;
+      if(renderer3d)applyGraphicsQuality();
+    }else if(match.perfEma<16.5&&match.perfLevel>0){
+      match.perfGoodT+=1.1;
+      if(match.perfGoodT>8){
         match.perfGoodT=0;match.perfLevel--;
         if(renderer3d)applyGraphicsQuality();
       }
@@ -9216,7 +9314,9 @@ function matchLoop(ts){
     if(match.mpGuest)mp.lastSnapAt=wallNow;
   }
   match.lastFrameWall=wallNow;
-  if(renderer3d&&match.frameCount%(3+(match.perfLevel||0)*2)===0)renderer3d.shadowMap.needsUpdate=true;
+  if(renderer3d&&renderer3d.shadowMap.enabled&&
+     match.frameCount%(match.perfLevel>=1?6:3)===0)
+    renderer3d.shadowMap.needsUpdate=true;
   if(match.paused||match.over){
     if(match.over){
       var coreSlow=match.coreFx&&match.coreFx.t>.55&&match.coreFx.t<1.5;
@@ -9269,7 +9369,7 @@ function matchLoop(ts){
   match.time+=dt;
   matchWatchdog(dt);
   match.resumeTimer+=dt;
-  if(match.resumeTimer>=2){match.resumeTimer=0;savePlayResume();}
+  if(match.resumeTimer>=4){match.resumeTimer=0;savePlayResume();}
   /* gelombang minion + gold/XP pasif */
   match.waveTimer-=dt;
   if(match.waveTimer<=0){
@@ -9383,8 +9483,7 @@ function matchLoop(ts){
         u.group.userData.beam.material.opacity=.13+Math.sin(match.time*2.2)*.05;
     }
     clampToMap(u);
-    animateUnit(u,dt);
-    updateHpBar(u);
+    animateUnitCulled(u,dt);
   });
   /* pisahkan unit yang bertumpuk + tabrakan struktur; posisi rusak
      dipulihkan dulu supaya tidak menular ke unit lain */
@@ -9443,13 +9542,17 @@ function matchLoop(ts){
   if(match.objectiveTimer>.35){match.objectiveTimer=0;
     if(match.objectiveDirty){match.objectiveDirty=false;updateObjective();}}
   match.hudTimer+=dt;
-  if(match.hudTimer>.08){match.hudTimer=0;updateHud(dt);}
+  if(match.hudTimer>(match.perfLevel>=2?.14:.09)){match.hudTimer=0;updateHud(dt);}
   match.minimapTimer+=dt;
-  if(match.minimapTimer>.12){match.minimapTimer=0;drawMinimap();}
+  if(match.minimapTimer>(match.perfLevel>=2?.3:.16)){match.minimapTimer=0;drawMinimap();}
   if(typeof mp!=="undefined"&&mp&&mp.inMatch){
     if(match.mpHost&&mp.connected){
       mp.snapTimer+=dt;
-      if(mp.snapTimer>=1/12){mp.snapTimer=0;mpSendSnapshot();}
+      /* snapshot 10x/detik (8x saat HP host berat): cukup halus dengan
+         interpolasi tamu, jauh lebih ringan daripada 12x snapshot besar */
+      if(mp.snapTimer>=(match.perfLevel>=2?1/8:1/10)){
+        mp.snapTimer=0;mpSendSnapshot();
+      }
     }
     mpConnectionWatchdog();
     mpDisconnectTick(dt);
@@ -9477,9 +9580,10 @@ function separateUnits(dt){
       var pb=unitPos(b);
       if(!isFinite(pb.x)||!isFinite(pb.z))continue; /* NaN tidak menular */
       var dx=pa.x-pb.x,dz=pa.z-pb.z;
-      var d=Math.hypot(dx,dz);
       var min=a.radius+b.radius;
-      if(!isFinite(d)||d>=min)continue;
+      var d2=dx*dx+dz*dz;
+      if(!isFinite(d2)||d2>=min*min)continue;
+      var d=Math.sqrt(d2);
       if(d<=0.001){dx=Math.random()-.5;dz=Math.random()-.5;d=Math.hypot(dx,dz)||1;}
       if(b.kind==="cannon"||b.kind==="crystal"){
         /* keluar dari badan struktur + meluncur menyamping mengelilinginya */
@@ -9527,6 +9631,7 @@ function respawnUnit(u){
 }
 /* ================= HUD & INPUT ================= */
 function setupSkillButtons(){
+  _hudEls=null; /* tombol skill dibuat ulang: cache HUD harus segar */
   renderActiveButtons();
   var hero=match.player.hero;
   var atk=$("btn-attack");
@@ -9539,24 +9644,41 @@ function setupSkillButtons(){
     btn.title=skill[0]+" — "+skill[6];
   });
 }
+var _hudEls=null;
+function hudEls(){
+  if(_hudEls)return _hudEls;
+  _hudEls={time:$("match-time"),gold:$("hud-gold"),level:$("plate-level"),
+    hp:$("plate-hp"),hpText:$("plate-hp-text"),mp:$("plate-mp"),
+    skills:[["btn-skill1",0],["btn-skill2",1],["btn-ult",2]].map(function(cfg){
+      var btn=$(cfg[0]);
+      return{btn:btn,i:cfg[1],veil:btn?btn.querySelector(".cd-veil"):null};
+    })};
+  return _hudEls;
+}
+function setTextIfChanged(el,text){
+  if(el&&el._lastText!==text){el._lastText=text;el.textContent=text;}
+}
 function updateHud(dt){
   var u=match.player;
   if(!u)return;
+  var els=hudEls();
   var mm=Math.floor(match.time/60),ss=Math.floor(match.time%60);
-  $("match-time").textContent=(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss;
-  $("hud-gold").textContent=Math.floor(match.gold);
-  $("plate-level").textContent="Lv "+u.level;
+  setTextIfChanged(els.time,(mm<10?"0":"")+mm+":"+(ss<10?"0":"")+ss);
+  setTextIfChanged(els.gold,String(Math.floor(match.gold)));
+  setTextIfChanged(els.level,"Lv "+u.level);
   var hpFrac=Math.max(0,u.hp/u.maxHp);
-  $("plate-hp").style.width=(hpFrac*100)+"%";
-  $("plate-hp").style.background=hpFrac<.28?"linear-gradient(90deg,#dc2626,#fb7185)":"linear-gradient(90deg,#22c55e,#4ade80)";
-  $("plate-hp-text").textContent=Math.ceil(u.hp)+" / "+u.maxHp;
-  $("plate-mp").style.width=(u.mana/u.maxMana*100)+"%";
-  [["btn-skill1",0],["btn-skill2",1],["btn-ult",2]].forEach(function(cfg){
-    var btn=$(cfg[0]),i=cfg[1];
-    var veil=btn.querySelector(".cd-veil");
+  els.hp.style.width=(hpFrac*100)+"%";
+  var hpBg=hpFrac<.28?"linear-gradient(90deg,#dc2626,#fb7185)":"linear-gradient(90deg,#22c55e,#4ade80)";
+  if(els.hp._lastBg!==hpBg){els.hp._lastBg=hpBg;els.hp.style.background=hpBg;}
+  setTextIfChanged(els.hpText,Math.ceil(u.hp)+" / "+u.maxHp);
+  els.mp.style.width=(u.mana/u.maxMana*100)+"%";
+  els.skills.forEach(function(cfg){
+    var btn=cfg.btn,i=cfg.i;
+    if(!btn)return;
+    var veil=cfg.veil;
     if(u.skillCd[i]>0){
       btn.classList.add("on-cd");
-      if(veil)veil.textContent=Math.ceil(u.skillCd[i]);
+      if(veil)setTextIfChanged(veil,String(Math.ceil(u.skillCd[i])));
     }else btn.classList.remove("on-cd");
     btn.classList.toggle("no-mana",u.mana<u.hero.skills[i][5]);
     if(i===2)btn.classList.toggle("locked-ult",u.level<4);
@@ -9725,7 +9847,9 @@ function drawMonsterIcon(ctx,type,x,y,r,dead){
   ctx.restore();
 }
 function drawMinimap(){
-  var canvas=$("minimap"),ctx=canvas.getContext("2d");
+  if(!match._mmCanvas){match._mmCanvas=$("minimap");
+    match._mmCtx=match._mmCanvas.getContext("2d");}
+  var canvas=match._mmCanvas,ctx=match._mmCtx;
   var W=canvas.width;
   function mx(x){return (x+MAP_HALF)/(MAP_HALF*2)*W;}
   function mz(z){return (z+MAP_HALF)/(MAP_HALF*2)*W;}
@@ -9831,6 +9955,7 @@ function drawMinimap(){
       var jx=dx/max*sens,jz=dy/max*sens,jl=Math.hypot(jx,jz);
       if(jl>1){jx/=jl;jz/=jl;}
       match.joy.x=jx;match.joy.z=jz;match.joy.active=true;
+      if(match.mpGuest&&typeof mp!=="undefined"&&mp)mpSendInput();
     }
   }
   joy.addEventListener("pointerdown",function(e){
@@ -9844,7 +9969,8 @@ function drawMinimap(){
   function end(e){
     if(e.pointerId!==pointerId)return;
     pointerId=null;setKnob(0,0);
-    if(match){match.joy.x=0;match.joy.z=0;match.joy.active=false;}
+    if(match){match.joy.x=0;match.joy.z=0;match.joy.active=false;
+      if(match.mpGuest&&typeof mp!=="undefined"&&mp)mpSendInput(true);}
   }
   joy.addEventListener("pointerup",end);
   joy.addEventListener("pointercancel",end);
@@ -11060,7 +11186,8 @@ var mp={active:false,role:null,peer:null,conn:null,pendingConn:null,code:"",queu
   matchId:null,resumeToken:null,hostPeerId:"",queueSlot:0,modeId:null,
   slotsBlue:null,slotsRed:null,disconnect:null,reconnectTimer:null,
   reconnectHelloTimer:null,lastResumeSave:0,guestStarted:false,snapSeq:0,
-  gotSnap:false,lastSnapSeq:0};
+  gotSnap:false,lastSnapSeq:0,pendingSnap:null,lastInputSentAt:0,
+  lastInputKey:"",connErrorAt:0};
 function mpSend(obj){
   if(mp.conn&&mp.conn.open){try{mp.conn.send(obj);}catch(e){}}
 }
@@ -11105,7 +11232,7 @@ function mpRememberSlots(mode,blue,red){
 }
 function mpFullState(){
   if(!match)return null;
-  var state=mpSnapshot();
+  var state=mpSnapshot(true);
   state.full=true;
   state.modeId=match.mode.id;
   state.blue=mpSlotData(mp.slotsBlue||[]);
@@ -11282,6 +11409,34 @@ function mpBeginDisconnect(reason,startedAt){
   if(mp.disconnect.deadline<=now)mpBotTakeover();
   return true;
 }
+function mpSignalBack(){
+  /* Lawan mengirim sinyal apa pun (input/ping/snapshot/dll) di koneksi
+     yang sama: dia MASIH main, mungkin hanya ngelag. Hitung mundur
+     keluar langsung dibatalkan, banner hilang, kendali hero kembali
+     ke orangnya — tidak boleh lanjut sampai diganti bot. */
+  if(!mp.disconnect||!mp.disconnect.active)return false;
+  if(!match||match.over||!mp.inMatch)return false;
+  mp.connected=true;
+  mp.lastInputAt=Date.now();mp.lastDataAt=Date.now();
+  if(mp.role==="guest"){
+    mp.lastSnapAt=Date.now();
+    if(match.mpLocalTakeover){
+      /* tadi sempat lanjut simulasi lokal: kembali jadi tamu,
+         snapshot host berikutnya menyelaraskan dunia lagi */
+      match.mpGuest=true;match.mpLocalTakeover=false;
+      mp.gotSnap=false;mp.lastSnapSeq=0;mp.pendingSnap=null;
+      if(mp.inputTimer)clearInterval(mp.inputTimer);
+      mp.inputTimer=setInterval(mpSendInput,100);
+      mpSendInput(true);
+    }
+  }
+  mpClearDisconnect(true);
+  var msg=(mp.peerName||"Teman")+" masih main — koneksinya kembali, kendali hero tetap di orangnya!";
+  showFeed(msg);toast(msg);
+  sfx(880,.16,"triangle",.08,1318);
+  updateMpConnUI();
+  return true;
+}
 function mpClearDisconnect(reconnected){
   var remote=mpRemoteUnit();
   if(remote){
@@ -11379,16 +11534,22 @@ function mpDisconnectTick(dt){
       "#fda4af",1,1.1,.55,.13,2.5);
 }
 function mpConnectionWatchdog(){
+  /* Vonis "keluar" HANYA kalau benar-benar diam total tanpa sinyal
+     apa pun dalam waktu lama (input/ping/snapshot semua berhenti),
+     koneksi tertutup, atau keluar eksplisit. HP ngelag/frame lambat
+     sesaat tidak boleh divonis keluar: batas diamnya 15 detik, dan
+     sinyal apa pun yang datang lagi membatalkan hitung mundurnya
+     (mpSignalBack). */
   if(!match||match.over||!mp.inMatch||!mp.connected)return;
   var now=Date.now();
   if(mp.role==="host"){
     var lastHeard=Math.max(mp.lastInputAt||0,mp.lastDataAt||0);
-    var limit=mp.guestStarted?6000:14000;
+    var limit=mp.guestStarted?15000:20000;
     if(lastHeard&&now-lastHeard>limit)
       mpBeginDisconnect("tidak ada kabar dari tamu",now);
   }else if(mp.role==="guest"&&match.mpGuest){
     var lastSnap=Math.max(mp.lastSnapAt||0,mp.lastDataAt||0);
-    var snapLimit=mp.gotSnap?6000:20000;
+    var snapLimit=mp.gotSnap?15000:25000;
     if(lastSnap&&now-lastSnap>snapLimit)
       mpBeginDisconnect("tidak ada kabar dari host",now);
   }
@@ -11446,7 +11607,7 @@ function mpSaveResumeSession(force){
   if(!account||!mp.inMatch||!match||match.over||!mp.matchId||!mp.resumeToken)
     return;
   var now=Date.now();
-  if(!force&&now-(mp.lastResumeSave||0)<2000)return;
+  if(!force&&now-(mp.lastResumeSave||0)<5000)return;
   mp.lastResumeSave=now;
   try{
     saveJSON(MP_RESUME_KEY,{v:1,matchId:mp.matchId,token:mp.resumeToken,
@@ -11760,7 +11921,19 @@ function mpSetupConn(conn){
     if(mp.conn===conn||mp.pendingConn===conn)mpOnData(data,conn);
   });
   conn.on("close",function(){mpOnConnClose(conn);});
-  conn.on("error",function(){mpOnConnClose(conn);});
+  conn.on("error",function(){
+    /* error sesaat (mis. ICE hiccup saat HP ngelag) bukan bukti
+       pemain keluar. Di tengah pertandingan cukup catat + ping;
+       yang memvonis hanya close sungguhan, leave eksplisit, atau
+       diam total lama (watchdog). Di luar pertandingan perilaku
+       lama tetap dipakai. */
+    if(mp.inMatch&&match&&!match.over&&mp.conn===conn){
+      mp.connErrorAt=Date.now();
+      if(conn.open)mpSend({t:"ping",at:Date.now()});
+      return;
+    }
+    mpOnConnClose(conn);
+  });
 }
 function mpHostAccept(conn){
   if(mp.inMatch&&match&&!match.over&&
@@ -12082,6 +12255,14 @@ function cancelPlaySearch(){
 function mpOnData(data,conn){
   if(!data||typeof data!=="object"||typeof data.t!=="string")return;
   mp.lastDataAt=Date.now();
+  /* masih ada sinyal dari lawan = masih main (mungkin ngelag):
+     batalkan hitung mundur keluar sebelum memproses datanya.
+     Pengecualian: "leave" eksplisit dan hello-resume (divalidasi
+     token di cabangnya sendiri). */
+  if(mp.disconnect&&mp.disconnect.active&&mp.inMatch&&match&&!match.over&&
+     data.t!=="leave"&&!(data.t==="hello"&&data.resume)&&
+     data.t!=="resumeReject")
+    mpSignalBack();
   if(data.t==="hello"&&mp.role==="host"&&data.resume){
     var resumeOk=!!(mp.inMatch&&match&&!match.over&&mp.matchId&&
       data.matchId===mp.matchId&&data.token===mp.resumeToken&&
@@ -12192,7 +12373,7 @@ function mpOnData(data,conn){
       match.mpGuest=true;
       mp.gotSnap=true;mp.lastSnapAt=Date.now();mp.lastDataAt=Date.now();
       if(mp.inputTimer)clearInterval(mp.inputTimer);
-      mp.inputTimer=setInterval(mpSendInput,50);
+      mp.inputTimer=setInterval(mpSendInput,100);
       mpSend({t:"started"});
       mpSendInput();
       mpSaveResumeSession(true);
@@ -12343,7 +12524,12 @@ function mpOnData(data,conn){
     mp.lastInputAt=Date.now();
     mpRemoteAction(data);
   }else if(data.t==="snap"&&mp.role==="guest"&&mp.inMatch){
-    mpApplySnapshot(data);
+    /* jangan proses antrean snapshot basi satu-satu (itu membuat
+       tamu makin tertinggal saat ngelag): simpan hanya yang terbaru,
+       diterapkan sekali per frame di mpGuestFrame */
+    mp.lastSnapAt=Date.now();mp.gotSnap=true;
+    if(!mp.pendingSnap||(data.seq||0)>=(mp.pendingSnap.seq||0))
+      mp.pendingSnap=data;
   }else if(data.t==="fx"&&mp.role==="guest"&&mp.inMatch){
     mpApplyFx(data);
   }else if(data.t==="feed"&&mp.role==="guest"&&mp.inMatch){
@@ -12738,7 +12924,7 @@ function mpDraftCancelledLocal(){
 function mpDraftWatchdog(){
   if(!draft||!draft.online||draft.isHost||draft.finished)return;
   updateMpConnUI();
-  if(mp.lastDataAt&&Date.now()-mp.lastDataAt>15000)
+  if(mp.lastDataAt&&Date.now()-mp.lastDataAt>30000)
     mpDraftHostGone("Koneksi ke host terputus saat draft. Kamu kembali ke lobby — tekan PLAY untuk cari lawan lagi, kalau nggak ada digantikan bot.");
 }
 function mpDraftWaitTimeout(){
@@ -12769,7 +12955,7 @@ function mpPingStop(){
   if(mp.pingTimer){clearInterval(mp.pingTimer);mp.pingTimer=null;}
 }
 function mpConnText(){
-  var stale=mp.lastDataAt&&Date.now()-mp.lastDataAt>6000;
+  var stale=mp.lastDataAt&&Date.now()-mp.lastDataAt>9000;
   if(stale)return{cls:"bad",text:"Koneksi lemah — menyambung ulang…"};
   if(mp.pingMs===null||mp.pingMs===undefined)
     return{cls:"warn",text:"Terhubung — mengukur ping…"};
@@ -12917,7 +13103,7 @@ function mpGuestStart(data){
   mp.lastLevel=match.player.level;
   mp.lastShopKey="";
   if(mp.inputTimer)clearInterval(mp.inputTimer);
-  mp.inputTimer=setInterval(mpSendInput,50);
+  mp.inputTimer=setInterval(mpSendInput,100);
   mpSend({t:"started"});
   mpSendInput();
   mpRefreshLobbyBtn();
@@ -12943,17 +13129,33 @@ function mpLocalMove(){
   else{mx=0;mz=0;}
   return{mx:mx,mz:mz};
 }
-function mpSendInput(){
+function mpSendInput(force){
   if(!mp.inMatch||mp.role!=="guest"||!match||match.over)return;
   var v=mpLocalMove();
   var atk=mp.atkHeld||!!KEYS["KeyJ"];
   if(anyOverlayOpen()){v={mx:0,mz:0};atk=false;}
-  mpSend({t:"input",mx:Math.round(v.mx*100)/100,mz:Math.round(v.mz*100)/100,atk:atk});
+  var mx=Math.round(v.mx*100)/100,mz=Math.round(v.mz*100)/100;
+  var key=mx+","+mz+","+(atk?1:0);
+  var now=Date.now();
+  /* Input yang sama tidak dikirim berulang-ulang membanjiri antrean
+     koneksi reliable (itu yang membuat gerakan tamu telat saat lag):
+     kirim hanya kalau berubah, atau heartbeat tiap 300ms sebagai
+     tanda masih main. Perubahan dibatasi maks ~30x/detik. */
+  if(!force){
+    if(key===mp.lastInputKey&&now-(mp.lastInputSentAt||0)<300)return;
+    if(key!==mp.lastInputKey&&now-(mp.lastInputSentAt||0)<33)return;
+  }
+  mp.lastInputKey=key;mp.lastInputSentAt=now;
+  mpSend({t:"input",mx:mx,mz:mz,atk:atk});
 }
 function updateRemotePlayer(dt){
   var u=mpRemoteUnit();
   if(!u||u.dead||u.disconnected)return;
-  var mx=finiteNum(mp.input.mx,0),mz=finiteNum(mp.input.mz,0);
+  /* input terakhir sudah basi (tamu ngelag): hero berhenti di tempat,
+     tidak lari terus ke satu arah dan tidak divonis keluar */
+  var inputFresh=Date.now()-(mp.lastInputAt||0)<1500;
+  var mx=inputFresh?finiteNum(mp.input.mx,0):0,
+      mz=inputFresh?finiteNum(mp.input.mz,0):0;
   var len=Math.hypot(mx,mz);
   if(isFinite(len)&&len>.12){
     mx/=Math.max(1,len);mz/=Math.max(1,len);
@@ -12964,7 +13166,7 @@ function updateRemotePlayer(dt){
     u.moving=true;
     u.recallT=0;
   }
-  if(mp.input.atk){
+  if(inputFresh&&mp.input.atk){
     var target=nearestEnemy(u,Math.max(u.range+2.5,7),
       ["hero","minion","monster","cannon","crystal"]);
     if(target)basicAttack(u,target);
@@ -13012,13 +13214,26 @@ function mpRemoteAction(data){
   }
 }
 function mpRound(v,d){var f=Math.pow(10,d||1);return Math.round(v*f)/f;}
-function mpSnapshot(){
+function mpSnapshot(fullExtra){
+  /* Snapshot ramping: data hero yang jarang berubah (item, cooldown,
+     statistik turunan) hanya dikirim 1 dari 5 snapshot (~2x/detik)
+     atau saat full state untuk resume. Posisi/HP selalu dikirim.
+     Snapshot kecil = antrean koneksi tidak menumpuk saat HP ngelag,
+     gerakan tamu tidak telat berlapis-lapis. */
+  mp.snapSeq=(mp.snapSeq||0)+1;
+  var seq=mp.snapSeq;
+  var rich=!!fullExtra||seq%5===1;
   var remote=mpRemoteUnit();
   var units=match.units.map(function(u){
     /* posisi disembuhkan sebelum dikirim: snapshot tidak pernah
        membawa NaN/Infinity ke HP tamu */
     var p=healUnitPos(u),extra=null;
-    if(u.kind==="hero")extra=[u.hero.id,u.stats.kills,u.stats.deaths,u.stats.assists,
+    if(u.kind==="hero"&&!rich)extra=[u.hero.id,u.stats.kills,u.stats.deaths,
+      u.stats.assists,null,Math.floor(finiteNum(u.botGold,0)),null,null,
+      u.lane,u.laneOffset||0,mpRound(finiteNum(u.goalDist,0)),
+      Math.floor(finiteNum(u.xp,0)),u.accountRank||0,u.name,
+      u.disconnected?1:0,u.botTakeover?1:0];
+    else if(u.kind==="hero")extra=[u.hero.id,u.stats.kills,u.stats.deaths,u.stats.assists,
       u.items.slice(),Math.floor(finiteNum(u.botGold,0)),
       u.skillCd.map(function(v){return mpRound(Math.max(0,finiteNum(v,0)),2);}),
       u.activeCd||{},u.lane,u.laneOffset||0,mpRound(finiteNum(u.goalDist,0)),
@@ -13041,9 +13256,7 @@ function mpSnapshot(){
       finiteNum(u.atk,0),u.goldValue||0,u.xpValue||0,u.name,u.isBoss?1:0,
       mpRound(Math.max(0,finiteNum(u.respawnT,0)))];
     else if(u.kind==="minion")extra=[u.range>4?1:0,u.lane,
-      mpRound(finiteNum(u.laneDist,0)),mpRound(finiteNum(u.sideOff,0),2),
-      finiteNum(u.atk,0),mpRound(finiteNum(u.speed,4.65),2),
-      u.goldValue||0,u.xpValue||0];
+      mpRound(finiteNum(u.laneDist,0)),mpRound(finiteNum(u.sideOff,0),2)];
     else if(u.kind==="cannon")extra=[u.lane];
     else if(u.kind==="crystal")extra=[u.team];
     return[u.uid,u.kind,u.team,mpRound(p.x),mpRound(p.z),mpRound(finiteNum(u.facing,0),2),
@@ -13052,8 +13265,7 @@ function mpSnapshot(){
       finiteNum(u.level,1),Math.floor(finiteNum(u.mana,0)),finiteNum(u.maxMana,100),
       mpRound(Math.max(0,finiteNum(u.respawnT,0))),extra];
   });
-  mp.snapSeq=(mp.snapSeq||0)+1;
-  return{t:"snap",seq:mp.snapSeq,matchId:mp.matchId||null,
+  return{t:"snap",seq:seq,matchId:mp.matchId||null,
     time:mpRound(Math.max(0,finiteNum(match.time,0)),2),
     score:match.score.slice(),
     firstBlood:!!match.firstBlood,
@@ -13330,10 +13542,16 @@ function mpApplySnapshot(data){
   }
 }
 function mpGuestFrame(dt){
+  if(mp.pendingSnap){
+    var pending=mp.pendingSnap;mp.pendingSnap=null;
+    mpApplySnapshot(pending);
+    if(!match)return;
+  }
   match.time+=dt;
   matchWatchdog(dt);
   var player=match.player;
   /* prediksi gerak hero sendiri supaya terasa responsif, snapshot mengoreksi */
+  if(player)player.moving=false;
   if(player&&!player.dead&&player.stunT<=0&&!anyOverlayOpen()){
     var v=mpLocalMove();
     if(Math.hypot(v.mx,v.mz)>.12){
@@ -13352,7 +13570,16 @@ function mpGuestFrame(dt){
     var p=healUnitPos(u);
     if(u.netX!==undefined&&isFinite(u.netX)&&isFinite(u.netZ)){
       var err=Math.hypot(u.netX-p.x,u.netZ-p.z);
-      var f=u===player?(err>4?1-Math.exp(-dt*10):1-Math.exp(-dt*4)):lerpF;
+      /* hero sendiri: selama pemain menggerakkan joystick, prediksi
+         lokal dipercaya — koreksi snapshot yang telat tidak boleh
+         menarik hero mundur sampai terasa tidak bisa gerak. Koreksi
+         hanya halus kalau selisihnya besar, atau saat diam. */
+      var f;
+      if(u===player){
+        if(player.moving&&err<2.6)f=0;
+        else if(err>5)f=1-Math.exp(-dt*9);
+        else f=1-Math.exp(-dt*(player.moving?2.2:8));
+      }else f=lerpF;
       if(err>22){p.x=u.netX;p.z=u.netZ;}
       else{p.x+=(u.netX-p.x)*f;p.z+=(u.netZ-p.z)*f;}
       u.safeX=p.x;u.safeZ=p.z;
@@ -13367,8 +13594,7 @@ function mpGuestFrame(dt){
       if(u.group.userData.halo2)u.group.userData.halo2.rotation.z-=dt*.9;
       if(u.group.userData.orbit)u.group.userData.orbit.rotation.y-=dt*1.15;
     }
-    animateUnit(u,dt);
-    updateHpBar(u);
+    animateUnitCulled(u,dt);
   });
   if(player){
     for(var s=0;s<3;s++)if(player.skillCd[s]>0)player.skillCd[s]-=dt;
@@ -13409,9 +13635,9 @@ function mpGuestFrame(dt){
   if(match.objectiveTimer>.35){match.objectiveTimer=0;
     if(match.objectiveDirty){match.objectiveDirty=false;updateObjective();}}
   match.hudTimer+=dt;
-  if(match.hudTimer>.08){match.hudTimer=0;updateHud(dt);}
+  if(match.hudTimer>(match.perfLevel>=2?.14:.09)){match.hudTimer=0;updateHud(dt);}
   match.minimapTimer+=dt;
-  if(match.minimapTimer>.12){match.minimapTimer=0;drawMinimap();}
+  if(match.minimapTimer>(match.perfLevel>=2?.3:.16)){match.minimapTimer=0;drawMinimap();}
   /* host dianggap putus hanya kalau snapshot DAN kabar apa pun
      (ping/data) sama-sama berhenti lama. Sebelum snapshot pertama
      host boleh lebih lama memuat map (HP lambat) — tamu menunggu
@@ -13512,8 +13738,10 @@ $("btn-mp-copy").addEventListener("click",function(){
   }
 });
 window.addEventListener("pagehide",function(){
+  /* pindah aplikasi / layar mati BUKAN keluar eksplisit: jangan kirim
+     "leave". Simpan sesi supaya bisa sambung lagi; lawan hanya
+     memvonis keluar kalau diam total lama / koneksi benar-benar tutup. */
   mpSaveResumeSession(true);
-  if(mp.active&&mp.conn&&mp.conn.open)mpSend({t:"leave"});
 });
 
 window.addEventListener("error",function(){
