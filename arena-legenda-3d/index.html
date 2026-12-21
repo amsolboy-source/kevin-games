@@ -226,6 +226,35 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
   padding:11px 20px;border-radius:999px;transition:transform .3s,opacity .3s,visibility .3s;pointer-events:none;max-width:92vw;text-align:center;
   box-shadow:0 12px 34px rgba(0,0,0,.5)}
 .toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+#disconnect-banner{position:absolute;top:calc(104px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,-18px);
+  z-index:28;max-width:min(680px,94vw);padding:10px 18px;border-radius:16px;text-align:center;pointer-events:none;
+  background:linear-gradient(180deg,rgba(69,10,10,.94),rgba(30,10,28,.94));border:1.5px solid #fb7185;color:#fff;
+  font-weight:900;font-size:16px;line-height:1.3;box-shadow:0 14px 38px rgba(0,0,0,.55);opacity:0;visibility:hidden;
+  transition:opacity .25s,transform .25s,visibility .25s}
+#disconnect-banner.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+#disconnect-banner b{color:#fde68a}#disconnect-banner .dc-count{font-family:"Chakra Petch",sans-serif;font-size:22px;color:#fda4af}
+#disconnect-banner small{display:block;color:#fecdd3;font-size:12.5px;font-weight:800;margin-top:2px}
+#core-banner{position:absolute;top:18%;left:50%;transform:translate(-50%,-50%) scale(.92);z-index:34;width:min(760px,94vw);
+  text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility .3s}
+#core-banner.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
+#core-banner .core-kicker{font-family:"Chakra Petch",sans-serif;font-weight:900;letter-spacing:3px;font-size:14px;color:#fde68a;
+  text-shadow:0 2px 12px #000}
+#core-banner .core-title{font-family:"Chakra Petch",sans-serif;font-weight:900;font-size:clamp(34px,7vw,68px);line-height:1.02;
+  color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 34px rgba(0,0,0,.75)}
+#core-banner .core-sub{font-weight:900;font-size:clamp(15px,2.6vw,21px);color:#e0f2fe;text-shadow:0 2px 10px #000}
+#mp-resume-banner{display:none;width:min(560px,94vw);margin:10px auto 0;padding:12px 14px;border-radius:16px;
+  background:linear-gradient(180deg,rgba(69,10,10,.96),rgba(20,16,48,.96));border:1.5px solid #fb7185;color:#fff;
+  box-shadow:0 14px 36px rgba(0,0,0,.5);text-align:center;font-weight:900;line-height:1.35}
+#mp-resume-banner.show{display:block}
+#mp-resume-banner b{color:#fde68a}#mp-resume-banner small{display:block;color:#fecdd3;font-weight:800;margin:3px 0 9px}
+#btn-mp-resume{border:0;border-radius:999px;padding:11px 22px;background:linear-gradient(180deg,#fde68a,#f59e0b);
+  color:#451a03;font-weight:900;font-size:16px;box-shadow:0 8px 22px rgba(245,158,11,.4);cursor:pointer}
+.result-winner{font-family:"Chakra Petch",sans-serif;font-weight:900;letter-spacing:1.6px;font-size:18px;color:var(--gold2);margin-top:2px}
+@media (max-height:520px) and (orientation:landscape){
+  #disconnect-banner{top:calc(52px + env(safe-area-inset-top,0px));font-size:13px;padding:7px 12px;max-width:72vw}
+  #disconnect-banner .dc-count{font-size:17px}#disconnect-banner small{font-size:11px}
+  #core-banner{top:24%}#core-banner .core-title{font-size:clamp(28px,6vw,44px)}
+}
 </style>
 </head>
 <body>
@@ -326,7 +355,12 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · ketemu teman online tampilannya sama · <b>v17</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain terputus ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · <b>v18</b></div>
+      <div id="mp-resume-banner" role="alert">
+        <div id="mp-resume-text">Pertandingan multiplayer-mu masih berjalan.</div>
+        <small id="mp-resume-sub">Sambung lagi sebelum bot mengambil alih hero-mu.</small>
+        <button id="btn-mp-resume" type="button">SAMBUNG LAGI KE PERTANDINGAN</button>
+      </div>
       <button class="mp-lobby-btn" id="btn-multiplayer">
         <b>MULTIPLAYER</b>
         <span id="mp-lobby-sub">Main sama teman pakai kode room. PLAY sudah otomatis cari pemain online; bot tetap mengisi slot kosong.</span>
@@ -1851,6 +1885,8 @@ html,body{height:100dvh}
     <div id="kill-banner" aria-live="polite"></div>
     <div id="ult-banner" aria-live="polite"></div>
     <div id="objective"></div>
+    <div id="disconnect-banner" role="alert" aria-live="polite"></div>
+    <div id="core-banner" aria-live="polite"><div class="core-kicker">KRISTAL INTI</div><div class="core-title" id="core-title">HANCUR!</div><div class="core-sub" id="core-sub"></div></div>
     <div id="joystick"><div id="joy-knob"></div></div>
     <button id="btn-recall" title="Recall ke markas (B)" aria-label="Recall ke markas"><span class="inline-ic" data-icon="home"></span></button>
     <div class="player-plate">
@@ -1879,7 +1915,7 @@ html,body{height:100dvh}
 <div class="overlay" id="pause-overlay" style="z-index:70">
   <div class="sheet pause-sheet" style="width:min(400px,100%)">
     <h2><span class="inline-ic" data-icon="pause"></span> Jeda</h2>
-    <p id="pause-mp-note" style="display:none">Multiplayer: pertandingan tetap berjalan saat jeda / toko dibuka.</p>
+    <p id="pause-mp-note" style="display:none">Multiplayer: pertandingan tetap berjalan saat jeda / toko dibuka. Kalau pemain terputus, heronya bertahan dan ditunggu 20 detik; lewat dari itu bot mengambil alih dengan nama akun & rank pemainnya.</p>
     <button class="pause-btn primary" id="btn-resume"><span class="inline-ic" data-icon="play"></span> Lanjutkan Bermain</button>
     <button class="pause-btn" id="btn-pause-sound"></button>
     <button class="pause-btn" id="btn-pause-music"></button>
@@ -1894,6 +1930,7 @@ html,body{height:100dvh}
   <div class="sheet result-sheet" style="width:min(780px,100%)">
     <div class="r-icon" id="result-icon"></div>
     <h2 id="result-title" class="win">KEMENANGAN!</h2>
+    <div class="result-winner" id="result-winner"></div>
     <p id="result-sub" style="color:var(--muted);font-weight:700;margin:4px 0 0"></p>
     <div id="mvp-spotlight"></div>
     <div class="mvp-board-head">
@@ -2373,8 +2410,8 @@ function applySettings(){
 function applyGraphicsQuality(){
   if(!renderer3d)return;
   var q=settings.quality;
-  var pr=q==="high"?Math.min(window.devicePixelRatio||1,1.75)
-        :q==="medium"?Math.min(window.devicePixelRatio||1,1.25):1;
+  var pr=q==="high"?Math.min(window.devicePixelRatio||1,1.5)
+        :q==="medium"?Math.min(window.devicePixelRatio||1,1.15):1;
   renderer3d.setPixelRatio(pr);
   var shadows=q!=="low";
   if(renderer3d.shadowMap.enabled!==shadows){
@@ -2423,7 +2460,10 @@ function newAccount(name,avatarId){
     ownedAvatars:["es","api","petir","daun"],history:[],missionsClaimed:[],createdAt:Date.now()};
 }
 /* simpan lagi saat tab disembunyikan/ditutup: progres tidak hilang */
-function persistAll(){saveAccount();saveSettings();savePlayResume();}
+function persistAll(){
+  saveAccount();saveSettings();savePlayResume();
+  if(typeof mpSaveResumeSession==="function")mpSaveResumeSession(true);
+}
 window.addEventListener("pagehide",persistAll);
 window.addEventListener("beforeunload",persistAll);
 document.addEventListener("visibilitychange",function(){
@@ -2588,47 +2628,92 @@ function pumpAnnouncer(){
   var a=new Audio(ANN_CLIPS[line]);
   a.volume=Math.max(0,Math.min(1,(settings.announcerVol||0)/100));annCurrent=a;
   duckMusic(true); /* musik mengecil saat announcer bicara, tidak bertumpuk */
-  var done=function(){if(annCurrent===a)annCurrent=null;annPlaying=false;
+  var finished=false;
+  var done=function(){
+    if(finished)return;finished=true;
+    if(annCurrent===a)annCurrent=null;
+    annPlaying=false;
     if(!annQueue.length)duckMusic(false);
-    setTimeout(pumpAnnouncer,140);};
+    setTimeout(pumpAnnouncer,140);
+  };
   a.addEventListener("ended",done);
   a.addEventListener("error",done);
-  var p=a.play();
-  if(p&&p.catch)p.catch(done);
+  /* penjaga: klip yang macet/tidak memicu ended tidak boleh membuat
+     musik ter-duck selamanya */
+  setTimeout(done,12000);
+  try{
+    var pr=a.play();
+    if(pr&&pr.catch)pr.catch(done);
+  }catch(e){done();}
 }
 function unlockAudio(){
-  /* buka kunci audio dari sentuhan pengguna (tombol PLAY) */
-  try{
-    var a=new Audio(ANN_CLIPS["welcome"]||"");
-    a.muted=true;var p=a.play();if(p&&p.catch)p.catch(function(){});
-    setTimeout(function(){try{a.pause();}catch(e){}},60);
-  }catch(e){}
+  /* Buka kunci audio dari sentuhan pengguna. Dipanggil berulang pada
+     setiap interaksi sampai AudioContext benar-benar "running":
+     di iOS/Android context bisa tetap suspended/interrupted setelah
+     sentuhan pertama, pindah aplikasi, atau announcer, dan dulu musik
+     tidak pernah dicoba lagi karena ditandai sudah terbuka sekali. */
   ensureSfx();
+  if(sfxCtx&&sfxCtx.state!=="running"&&sfxCtx.resume){
+    try{
+      var rp=sfxCtx.resume();
+      if(rp&&rp.then)rp.then(function(){musicWatchdog(true);}).catch(function(){});
+    }catch(e){}
+  }
+  if(sfxCtx&&sfxCtx.state==="running"&&!unlockAudio._warmed){
+    unlockAudio._warmed=true;
+    try{ /* bunyi senyap 1 frame: membuka jalur output di iOS */
+      var o=sfxCtx.createOscillator(),g=sfxCtx.createGain();
+      g.gain.value=.0001;o.connect(g);g.connect(sfxCtx.destination);
+      o.start();o.stop(sfxCtx.currentTime+.03);
+    }catch(e){}
+  }
+  if(typeof musicWatchdog==="function")musicWatchdog(true);
 }
 /* efek suara ringan via WebAudio */
 var sfxCtx=null;
 function ensureSfx(){
-  if(sfxCtx){if(sfxCtx.state==="suspended")sfxCtx.resume().catch(function(){});return;}
-  try{var C=window.AudioContext||window.webkitAudioContext;if(C)sfxCtx=new C();}catch(e){}
+  if(sfxCtx){
+    if(sfxCtx.state!=="running"&&sfxCtx.resume){
+      try{var rp=sfxCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}catch(e){}
+    }
+    return sfxCtx;
+  }
+  try{
+    var C=window.AudioContext||window.webkitAudioContext;
+    if(C){
+      sfxCtx=new C();
+      if(sfxCtx.addEventListener)sfxCtx.addEventListener("statechange",function(){
+        if(sfxCtx.state==="running"&&typeof musicWatchdog==="function")musicWatchdog(true);
+      });
+    }
+  }catch(e){}
+  return sfxCtx;
 }
 function sfx(freq,dur,type,vol,slideTo){
-  if(!settings.sound||!sfxCtx||sfxCtx.state!=="running")return;
+  if(!settings.sound)return;
+  ensureSfx();
+  if(!sfxCtx||sfxCtx.state!=="running")return;
   try{
     var o=sfxCtx.createOscillator(),g=sfxCtx.createGain(),t=sfxCtx.currentTime;
     o.type=type||"sine";o.frequency.setValueAtTime(freq,t);
-    if(slideTo)o.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
-    g.gain.setValueAtTime((vol||.08)*((settings.sfxVol||0)/80),t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),t+dur);
+    var level=Math.max(.0001,(vol||.08)*Math.max(0,(settings.sfxVol||0))/80);
+    g.gain.setValueAtTime(level,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g);g.connect(sfxCtx.destination);o.start(t);o.stop(t+dur+.02);
   }catch(e){}
 }
 
 /* ================= MUSIK PROSEDURAL (WebAudio, tanpa file luar) =================
-   Lobby/draft: lagu santai (pad + arpeggio lembut).
-   Pertandingan: lagu perang (bass menghentak, drum taiko, ostinato).
-   Mulai setelah interaksi pertama, mengikuti pengaturan suara & musik,
-   transisi halus, dan mengecil (ducking) saat announcer bicara. */
-var music={desired:"lobby",mode:null,gain:null,filter:null,timer:null,step:0,
-  nextTime:0,noiseBuf:null,ducked:false,factor:1,switchToken:0};
+   Lobby/draft: piano lembut + pad hangat + harpa + bass + brush.
+   Pertandingan: taiko, bass menghentak, ostinato senar, brass, melodi
+   heroik, dan fill drum. Musik diperbaiki sendiri oleh watchdog:
+   AudioContext yang suspended/interrupted, scheduler yang berhenti,
+   gain yang nyangkut di 0, atau ducking announcer yang macet akan
+   dipulihkan selama pengaturan musik memang nyala. */
+var music={desired:"lobby",mode:null,gain:null,filter:null,comp:null,delay:null,
+  delayGain:null,timer:null,watchTimer:null,step:0,nextTime:0,noiseBuf:null,
+  ducked:false,duckSince:0,factor:1,switchToken:0,lastRepair:0};
 function musicAllowed(){return !!(settings.sound&&settings.music);}
 function ensureMusicGraph(){
   ensureSfx();
@@ -2636,129 +2721,289 @@ function ensureMusicGraph(){
   if(!music.gain){
     try{
       music.filter=sfxCtx.createBiquadFilter();
-      music.filter.type="lowpass";music.filter.frequency.value=5200;
+      music.filter.type="lowpass";music.filter.frequency.value=7200;
+      music.filter.Q.value=.35;
+      music.comp=sfxCtx.createDynamicsCompressor();
+      music.comp.threshold.value=-18;music.comp.knee.value=18;
+      music.comp.ratio.value=5;music.comp.attack.value=.004;
+      music.comp.release.value=.18;
       music.gain=sfxCtx.createGain();music.gain.gain.value=0;
-      music.filter.connect(music.gain);music.gain.connect(sfxCtx.destination);
+      music.filter.connect(music.comp);music.comp.connect(music.gain);
+      music.gain.connect(sfxCtx.destination);
+      /* gema ruang konser ringan untuk pad/melodi */
+      music.delay=sfxCtx.createDelay(1);music.delay.delayTime.value=.27;
+      var fb=sfxCtx.createGain();fb.gain.value=.24;
+      music.delayGain=sfxCtx.createGain();music.delayGain.gain.value=.16;
+      music.delay.connect(fb);fb.connect(music.delay);
+      music.delay.connect(music.delayGain);music.delayGain.connect(music.filter);
     }catch(e){return false;}
   }
   return true;
 }
-function musicBaseGain(){return (music.mode==="battle"?.92:.8)*((settings.musicVol||0)/80);}
+function musicBaseGain(){
+  var vol=Math.max(0,Math.min(150,+settings.musicVol||0))/80;
+  return (music.mode==="battle"?1.02:.94)*vol;
+}
 function refreshMusicGain(fadeSec){
   if(!music.gain||!sfxCtx)return;
-  var target=(musicAllowed()&&music.mode)?musicBaseGain()*music.factor*(music.ducked?.32:1):0;
+  var target=(musicAllowed()&&music.mode)?
+    musicBaseGain()*music.factor*(music.ducked?.42:1):0;
   var t=sfxCtx.currentTime;
   try{
     music.gain.gain.cancelScheduledValues(t);
-    music.gain.gain.setValueAtTime(music.gain.gain.value,t);
-    music.gain.gain.linearRampToValueAtTime(Math.max(.0001,target),t+(fadeSec||.45));
+    music.gain.gain.setValueAtTime(Math.max(.0001,music.gain.gain.value),t);
+    music.gain.gain.linearRampToValueAtTime(Math.max(.0001,target),
+      t+(fadeSec||.45));
     if(target===0)music.gain.gain.setValueAtTime(0,t+(fadeSec||.45)+.02);
   }catch(e){}
 }
 function duckMusic(on){
-  if(music.ducked===!!on)return;
-  music.ducked=!!on;refreshMusicGain(.25);
+  on=!!on;
+  if(music.ducked===on)return;
+  music.ducked=on;
+  music.duckSince=on?Date.now():0;
+  refreshMusicGain(.25);
 }
 function setMusicFactor(f){music.factor=f;refreshMusicGain(.35);}
-function musicTone(freq,time,dur,type,vol,slideTo,attack){
-  if(!sfxCtx||!music.filter)return;
+function musicPan(node,pan){
+  if(!pan||!sfxCtx.createStereoPanner)return node;
+  try{
+    var p=sfxCtx.createStereoPanner();p.pan.value=Math.max(-.8,Math.min(.8,pan));
+    node.connect(p);return p;
+  }catch(e){return node;}
+}
+function musicTone(freq,time,dur,type,vol,slideTo,attack,pan,echo){
+  if(!sfxCtx||!music.filter||!isFinite(freq)||freq<=0)return;
   try{
     var o=sfxCtx.createOscillator(),g=sfxCtx.createGain();
     o.type=type||"sine";o.frequency.setValueAtTime(freq,time);
     if(slideTo)o.frequency.exponentialRampToValueAtTime(Math.max(20,slideTo),time+dur);
-    var a=attack||.012;
+    var a=Math.min(dur*.45,attack||.012);
     g.gain.setValueAtTime(.0001,time);
     g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol),time+a);
     g.gain.exponentialRampToValueAtTime(.0001,time+dur);
-    o.connect(g);g.connect(music.filter);
-    o.start(time);o.stop(time+dur+.05);
+    o.connect(g);
+    var out=musicPan(g,pan||0);
+    out.connect(music.filter);
+    if(echo&&music.delay)out.connect(music.delay);
+    o.start(time);o.stop(time+dur+.06);
   }catch(e){}
 }
-function musicNoise(time,dur,vol,filterFreq,type){
+function musicNote(freq,time,dur,type,vol,attack,pan,echo){
+  /* nada + harmonik lembut: piano/senar/brass terasa lebih hidup */
+  musicTone(freq,time,dur,type,vol,null,attack,pan,echo);
+  musicTone(freq*2,time,dur*.72,"sine",vol*.28,null,(attack||.012)*.8,pan,echo);
+  if(type==="sawtooth"||type==="square")
+    musicTone(freq*3,time,dur*.42,"sine",vol*.1,null,.01,pan,false);
+}
+function musicNoise(time,dur,vol,filterFreq,type,pan){
   if(!sfxCtx||!music.filter)return;
   try{
     if(!music.noiseBuf){
       var len=Math.floor(sfxCtx.sampleRate*.5);
       music.noiseBuf=sfxCtx.createBuffer(1,len,sfxCtx.sampleRate);
-      var d=music.noiseBuf.getChannelData(0);
-      for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+      var d=music.noiseBuf.getChannelData(0),last=0;
+      for(var i=0;i<len;i++){
+        var white=Math.random()*2-1;
+        last=(last+.035*white)/1.035;
+        d[i]=(white*.72+last*2.1)*.62;
+      }
     }
     var src=sfxCtx.createBufferSource();src.buffer=music.noiseBuf;src.loop=true;
-    var f=sfxCtx.createBiquadFilter();f.type=type||"highpass";f.frequency.value=filterFreq||6000;
+    src.playbackRate.value=.92+Math.random()*.16;
+    var f=sfxCtx.createBiquadFilter();f.type=type||"highpass";
+    f.frequency.value=filterFreq||6000;f.Q.value=.7;
     var g=sfxCtx.createGain();
-    g.gain.setValueAtTime(vol,time);
+    g.gain.setValueAtTime(Math.max(.0001,vol),time);
     g.gain.exponentialRampToValueAtTime(.0001,time+dur);
-    src.connect(f);f.connect(g);g.connect(music.filter);
+    src.connect(f);f.connect(g);
+    musicPan(g,pan||0).connect(music.filter);
     src.start(time);src.stop(time+dur+.05);
   }catch(e){}
 }
 var LOBBY_CHORDS=[
-  [110,164.81,261.63,392],      /* Am7 */
-  [87.31,174.61,261.63,329.63], /* Fmaj7 */
-  [130.81,196,261.63,493.88],   /* Cmaj7 */
-  [98,196,293.66,329.63]        /* G6 */
+  [110,164.81,261.63,329.63,392],      /* Am7 */
+  [87.31,174.61,261.63,329.63,440],    /* Fmaj7 */
+  [130.81,196,246.94,329.63,392],      /* Cmaj7 */
+  [98,146.83,246.94,293.66,392],       /* Gadd9 */
+  [110,164.81,220,261.63,329.63],      /* Am */
+  [73.42,146.83,220,293.66,349.23],    /* Dm7 */
+  [87.31,130.81,174.61,261.63,349.23], /* F */
+  [82.41,164.81,246.94,329.63,415.3]   /* E7 */
 ];
-var BATTLE_ROOTS=[73.42,73.42,58.27,55]; /* Dm Dm Bb A */
+var LOBBY_MELODY=[
+  [659.25,0,587.33,523.25,0,493.88,523.25,0],
+  [440,0,523.25,659.25,0,587.33,523.25,0],
+  [783.99,0,659.25,587.33,0,523.25,587.33,0],
+  [587.33,0,493.88,587.33,783.99,0,659.25,587.33],
+  [659.25,0,783.99,659.25,0,587.33,523.25,0],
+  [587.33,0,698.46,587.33,0,523.25,440,0],
+  [523.25,0,440,349.23,0,440,523.25,0],
+  [493.88,0,415.3,493.88,659.25,0,587.33,493.88]
+];
+var BATTLE_ROOTS=[73.42,73.42,58.27,55,73.42,65.41,58.27,55]; /* Dm Dm Bb A Dm C Bb A */
 var BATTLE_CHORDS=[
-  [146.83,174.61,220],[146.83,174.61,220],
-  [116.54,146.83,174.61],[110,138.59,164.81]
+  [146.83,174.61,220,293.66],[146.83,174.61,220,349.23],
+  [116.54,146.83,174.61,233.08],[110,138.59,164.81,220],
+  [146.83,174.61,220,293.66],[130.81,164.81,196,261.63],
+  [116.54,146.83,174.61,233.08],[110,138.59,164.81,220]
+];
+var BATTLE_MELODY=[
+  [587.33,0,698.46,0,880,0,698.46,587.33],
+  [523.25,0,587.33,698.46,0,587.33,523.25,440],
+  [466.16,0,587.33,0,698.46,0,587.33,466.16],
+  [440,0,554.37,659.25,0,880,0,659.25],
+  [587.33,0,880,0,698.46,587.33,0,523.25],
+  [659.25,0,783.99,0,1046.5,0,783.99,659.25],
+  [698.46,0,587.33,466.16,0,587.33,698.46,0],
+  [880,0,659.25,554.37,440,0,554.37,659.25]
 ];
 function scheduleMusicStep(step,time){
-  var bar=Math.floor(step/8)%4,beat=step%8;
+  var bar=Math.floor(step/8)%8,beat=step%8;
   if(music.mode==="lobby"){
     var chord=LOBBY_CHORDS[bar],stepDur=60/76/2;
     if(beat===0){
-      chord.forEach(function(f){musicTone(f,time,stepDur*8.4,"triangle",.026,null,.5);});
-      musicTone(chord[0]/2,time,stepDur*7,"sine",.05,null,.08);
+      chord.forEach(function(f,i){
+        musicNote(f,time,stepDur*8.6,i<2?"triangle":"sine",
+          i<2?.04:.03,.55,(i-2)*.16,true);
+      });
+      musicTone(chord[0]/2,time,stepDur*7.4,"sine",.075,null,.07,0,false);
+      musicNoise(time,.5,.012,900,"lowpass",-.25); /* brush lembut */
     }
-    if(beat===4)musicTone(chord[0]/2,time,stepDur*3.4,"sine",.035,null,.06);
-    var arp=[0,1,2,3,2,1,2,3][beat];
-    musicTone(chord[arp]*2,time,stepDur*1.7,"sine",.034,null,.02);
-    if(beat%2===0)musicTone(chord[(arp+2)%4]*2,time+stepDur*.5,stepDur,"sine",.014,null,.02);
+    if(beat===4){
+      musicTone(chord[0]/2,time,stepDur*3.5,"sine",.052,null,.06,.1,false);
+      musicNoise(time,.34,.009,1100,"lowpass",.25);
+    }
+    var arp=[0,2,4,3,1,3,4,2][beat];
+    musicNote(chord[arp]*2,time,stepDur*1.85,"triangle",.045,.018,
+      beat%2?.28:-.28,true);
+    if(beat%2===0)
+      musicNote(chord[(arp+2)%chord.length]*2,time+stepDur*.5,
+        stepDur*1.1,"sine",.02,.02,beat%4?.42:-.42,true);
+    var mel=LOBBY_MELODY[bar][beat];
+    if(mel)musicNote(mel,time,stepDur*1.65,"triangle",.052,.025,0,true);
+    if(beat===6)musicTone(chord[1],time,stepDur*1.8,"sine",.03,null,.08,-.15,true);
   }else if(music.mode==="battle"){
     var root=BATTLE_ROOTS[bar],bchord=BATTLE_CHORDS[bar];
-    /* bass menghentak tiap ketuk */
-    musicTone(root,time,.19,"sawtooth",beat%2===0?.075:.052,root*.94,.008);
-    musicTone(root*2,time,.12,"square",.016,null,.006);
-    /* drum taiko */
+    /* bass menghentak + sub */
+    musicTone(root,time,.2,"sawtooth",beat%2===0?.105:.072,root*.94,.008,0,false);
+    musicTone(root/2,time,.22,"sine",beat%2===0?.09:.055,null,.006,0,false);
+    musicTone(root*2,time,.13,"square",.024,null,.006,beat%2?.18:-.18,false);
+    /* taiko + snare perang + hihat/shaker */
     if(beat===0||beat===3||beat===4||beat===6)
-      musicTone(148,time,.34,"sine",beat===0?.17:.12,52,.006);
-    if(beat%2===1)musicNoise(time,.05,.014,7000,"highpass");
-    if(beat===7)musicNoise(time,.16,.03,1800,"bandpass");
-    /* ostinato senar */
-    var pat=[0,1,2,1,0,2,1,2][beat];
-    musicTone(bchord[pat]*2,time,.17,"sawtooth",.017,null,.01);
-    /* tiupan brass di awal bar */
-    if(beat===0)bchord.forEach(function(f){musicTone(f*2,time,.62,"square",.02,null,.05);});
-    if(bar===3&&beat===4)musicTone(220,time,.5,"square",.026,233.08,.04);
+      musicTone(154,time,.36,"sine",beat===0?.22:.155,50,.006,0,false);
+    if(beat===2||beat===6)musicNoise(time,.14,.055,1900,"bandpass",0);
+    if(beat%2===1)musicNoise(time,.045,.022,7600,"highpass",beat===3?.35:-.35);
+    if(beat===7){
+      musicNoise(time,.17,.04,1600,"bandpass",.2);
+      musicTone(196,time,.16,"sine",.09,98,.006,-.2,false);
+    }
+    if(bar===7&&beat>=4){ /* fill menuju putaran berikut */
+      musicTone(110+(beat-4)*36,time,.18,"sine",.11,58,.005,(beat-5.5)*.22,false);
+      musicNoise(time,.07,.026,2600,"bandpass",(beat-5.5)*.25);
+    }
+    /* ostinato senar kiri-kanan */
+    var pat=[0,1,2,3,2,1,2,3][beat];
+    musicNote(bchord[pat]*2,time,.18,"sawtooth",.026,.01,
+      beat%2?.34:-.34,false);
+    musicNote(bchord[(pat+2)%4]*2,time+.055,.13,"triangle",.014,.01,
+      beat%2?-.3:.3,true);
+    /* brass di awal bar + jawaban di tengah */
+    if(beat===0)bchord.forEach(function(f,i){
+      musicNote(f*2,time,.66,"square",.028,.055,(i-1.5)*.18,true);
+    });
+    if(beat===4)bchord.slice(1).forEach(function(f,i){
+      musicNote(f*2,time,.42,"square",.02,.04,(i-1)*.2,true);
+    });
+    var bmel=BATTLE_MELODY[bar][beat];
+    if(bmel)musicNote(bmel,time,.34,"triangle",.045,.018,0,true);
+    if(bar===3&&beat===4)musicNote(220,time,.52,"square",.034,.04,0,true);
   }
 }
 function musicStepDur(){return music.mode==="battle"?60/138/2:60/76/2;}
 function musicSchedulerTick(){
-  if(!music.mode||!sfxCtx)return;
+  if(!music.mode||!sfxCtx||!musicAllowed())return;
   if(sfxCtx.state!=="running"){
     music.nextTime=sfxCtx.currentTime+.12;
-    if(sfxCtx.resume)sfxCtx.resume().catch(function(){});
+    if(sfxCtx.resume){
+      try{var rp=sfxCtx.resume();if(rp&&rp.catch)rp.catch(function(){});}catch(e){}
+    }
     return;
   }
-  if(music.nextTime<sfxCtx.currentTime)music.nextTime=sfxCtx.currentTime+.06;
-  while(music.nextTime<sfxCtx.currentTime+.22){
+  if(music.nextTime<sfxCtx.currentTime-.02)
+    music.nextTime=sfxCtx.currentTime+.05;
+  var horizon=sfxCtx.currentTime+.38;
+  var guard=0;
+  while(music.nextTime<horizon&&guard++<8){
     scheduleMusicStep(music.step,music.nextTime);
     music.nextTime+=musicStepDur();
-    music.step=(music.step+1)%32;
+    music.step=(music.step+1)%64;
   }
 }
 function startMusicScheduler(){
   if(music.timer)return;
-  music.timer=setInterval(musicSchedulerTick,90);
+  music.timer=setInterval(musicSchedulerTick,55);
   musicSchedulerTick();
+}
+function musicWatchdog(force){
+  /* Penjaga anti-bug musik: selama pengaturan nyala, musik harus jalan.
+     Memulihkan context suspended/interrupted, graph yang belum dibuat,
+     scheduler mati, gain nyangkut 0, dan ducking announcer yang macet. */
+  if(!musicAllowed())return false;
+  var now=Date.now();
+  if(!force&&now-music.lastRepair<700)return false;
+  music.lastRepair=now;
+  if(music.ducked&&music.duckSince&&now-music.duckSince>14000&&!annPlaying)
+    duckMusic(false);
+  if(!ensureMusicGraph())return false;
+  if(sfxCtx.state!=="running"){
+    if(sfxCtx.resume){
+      try{
+        var rp=sfxCtx.resume();
+        if(rp&&rp.then)rp.then(function(){musicWatchdog(true);}).catch(function(){});
+      }catch(e){}
+    }
+    return false;
+  }
+  if(!music.mode){
+    setMusicMode(music.desired||"lobby");
+    return true;
+  }
+  startMusicScheduler();
+  if(music.gain&&music.gain.gain.value<.01&&music.factor>0)
+    refreshMusicGain(.35);
+  if(music.nextTime<sfxCtx.currentTime-.25){
+    music.nextTime=sfxCtx.currentTime+.06;
+    musicSchedulerTick();
+  }
+  return true;
+}
+function startMusicWatchdog(){
+  if(music.watchTimer)return;
+  music.watchTimer=setInterval(function(){musicWatchdog(false);},1600);
 }
 function setMusicMode(mode){
   if(mode!=="lobby"&&mode!=="battle")mode="lobby";
   music.desired=mode;
+  startMusicWatchdog();
   if(!musicAllowed()){refreshMusicGain(.3);return;}
   if(!ensureMusicGraph())return;
-  if(music.mode===mode){startMusicScheduler();refreshMusicGain(.5);return;}
+  if(sfxCtx.state!=="running"){
+    /* jangan tandai gagal permanen: watchdog + sentuhan berikutnya
+       akan memulai lagu yang diinginkan begitu context running */
+    if(sfxCtx.resume){
+      try{
+        var rp=sfxCtx.resume();
+        if(rp&&rp.then)rp.then(function(){setMusicMode(music.desired);}).catch(function(){});
+      }catch(e){}
+    }
+    if(!music.mode)music.mode=mode;
+    startMusicScheduler();
+    return;
+  }
+  if(music.mode===mode){
+    startMusicScheduler();refreshMusicGain(.5);musicWatchdog(true);return;
+  }
   var token=++music.switchToken;
   if(!music.mode){
     music.mode=mode;music.step=0;
@@ -2767,48 +3012,56 @@ function setMusicMode(mode){
     return;
   }
   /* transisi halus: kecilkan dulu, ganti lagu, besarkan lagi */
-  refreshMusicGain(.3);
   if(music.gain){
     var t=sfxCtx.currentTime;
     try{
       music.gain.gain.cancelScheduledValues(t);
-      music.gain.gain.setValueAtTime(music.gain.gain.value,t);
-      music.gain.gain.linearRampToValueAtTime(.0001,t+.32);
+      music.gain.gain.setValueAtTime(Math.max(.0001,music.gain.gain.value),t);
+      music.gain.gain.linearRampToValueAtTime(.0001,t+.3);
     }catch(e){}
   }
   setTimeout(function(){
-    if(token!==music.switchToken||!musicAllowed())return;
-    if(!ensureMusicGraph())return;
+    if(token!==music.switchToken)return;
     music.mode=music.desired;music.step=0;
+    if(!musicAllowed()){refreshMusicGain(.2);return;}
+    if(!ensureMusicGraph())return;
     music.nextTime=sfxCtx.currentTime+.06;
-    startMusicScheduler();refreshMusicGain(.7);
-  },340);
+    startMusicScheduler();refreshMusicGain(.7);musicWatchdog(true);
+  },320);
 }
 function stopMusicNow(){
   music.switchToken++;
   if(music.timer){clearInterval(music.timer);music.timer=null;}
-  music.mode=null;music.ducked=false;
+  music.mode=null;music.ducked=false;music.duckSince=0;
   if(music.gain&&sfxCtx){
     try{music.gain.gain.cancelScheduledValues(sfxCtx.currentTime);
       music.gain.gain.setValueAtTime(0,sfxCtx.currentTime);}catch(e){}
   }
 }
 function refreshMusicButtons(){
+  var on=musicAllowed();
   var lobbyBtn=$("btn-music-lobby");
   if(lobbyBtn){
-    lobbyBtn.classList.toggle("off",!settings.music);
-    lobbyBtn.innerHTML=ic(settings.music?"music":"mute")+
-      '<span id="music-lobby-label">'+(settings.music?"Musik":"Musik Mati")+"</span>";
+    lobbyBtn.classList.toggle("off",!on);
+    lobbyBtn.innerHTML=ic(on?"music":"mute")+
+      '<span id="music-lobby-label">'+(on?"Musik":"Musik Mati")+"</span>";
   }
   var pauseBtn=$("btn-pause-music");
-  if(pauseBtn)pauseBtn.innerHTML=ic(settings.music?"music":"mute")+
-    (settings.music?" Musik: Nyala":" Musik: Mati");
+  if(pauseBtn)pauseBtn.innerHTML=ic(on?"music":"mute")+
+    (on?" Musik: Nyala":" Musik: Mati");
 }
 function toggleMusic(){
-  settings.music=!settings.music;saveSettings();refreshMusicButtons();
-  if(settings.music){
+  var turnOn=!musicAllowed();
+  settings.music=turnOn;
+  if(turnOn){
+    settings.sound=true; /* tombol Musik tidak boleh "nyala" tapi dibungkam suara utama */
+    if(!settings.musicVol||settings.musicVol<15)settings.musicVol=80;
+  }
+  saveSettings();refreshMusicButtons();
+  if(turnOn){
     unlockAudio();
     setMusicMode(music.desired||(match&&!match.over?"battle":"lobby"));
+    musicWatchdog(true);
     toast("Musik dinyalakan.");
   }else{
     refreshMusicGain(.25);
@@ -2817,18 +3070,34 @@ function toggleMusic(){
 }
 function applySoundSetting(){
   if(!settings.sound){stopAnnouncer();refreshMusicGain(.25);}
-  else{unlockAudio();setMusicMode(music.desired);}
+  else{
+    if(settings.music&&(!settings.musicVol||settings.musicVol<15))
+      settings.musicVol=80;
+    unlockAudio();setMusicMode(music.desired);musicWatchdog(true);
+  }
   refreshMusicButtons();
 }
-/* musik mulai setelah interaksi pertama (aturan browser) */
-var musicUnlocked=false;
+/* Musik mulai/dipulihkan pada SETIAP interaksi sampai benar-benar
+   berbunyi, bukan hanya sentuhan pertama. */
 function unlockMusicOnce(){
-  if(musicUnlocked)return;musicUnlocked=true;
-  ensureSfx();
-  if(musicAllowed())setMusicMode(music.desired);
+  unlockAudio();
+  if(musicAllowed()){
+    setMusicMode(music.desired);
+    musicWatchdog(true);
+  }
 }
-document.addEventListener("pointerdown",unlockMusicOnce,true);
-document.addEventListener("keydown",unlockMusicOnce,true);
+["pointerdown","touchend","click","keydown"].forEach(function(ev){
+  document.addEventListener(ev,unlockMusicOnce,true);
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="visible"){
+    unlockAudio();
+    if(musicAllowed()){setMusicMode(music.desired);musicWatchdog(true);}
+  }
+});
+window.addEventListener("pageshow",function(){musicWatchdog(true);});
+window.addEventListener("focus",function(){musicWatchdog(true);});
+startMusicWatchdog();
 /* ================= KEMBALI KE MENU KEVIN GAMES =================
    Tombol berupa tautan <a> sederhana: klik langsung navigasi ke
    halaman utama https://kevingames.sinteniki.com/ (di situs Kevin Games
@@ -2972,6 +3241,7 @@ function refreshLobby(){
   var menuMisi=$("menu-misi");
   if(menuMisi)menuMisi.classList.toggle("has-dot",claimableMissions().length>0);
   if(typeof mpRefreshLobbyBtn==="function")mpRefreshLobbyBtn();
+  if(typeof mpRefreshResumeBanner==="function")mpRefreshResumeBanner();
 }
 function enterLobby(){
   if(playSession.active&&explicitExitId!==playSession.id){
@@ -3278,8 +3548,15 @@ function bindSettings(body){
       sw.classList.toggle("on",settings[key]);
       if(key==="sound"){applySoundSetting();if(settings.sound)sfx(880,.1,"sine",.06);}
       if(key==="music"){
+        if(settings.music){
+          settings.sound=true;
+          if(!settings.musicVol||settings.musicVol<15)settings.musicVol=80;
+          saveSettings();
+          var sndSw=body.querySelector('[data-set-toggle="sound"]');
+          if(sndSw)sndSw.classList.add("on");
+        }
         refreshMusicButtons();
-        if(settings.music){unlockAudio();setMusicMode(music.desired||"lobby");}
+        if(settings.music){unlockAudio();setMusicMode(music.desired||"lobby");musicWatchdog(true);}
         else refreshMusicGain(.25);
       }
       if(key==="vibrate"&&settings.vibrate)buzz(40);
@@ -3302,6 +3579,7 @@ function bindSettings(body){
     var unit=key==="joySens"?"%":"%";
     inp.addEventListener("input",function(){
       settings[key]=+inp.value;saveSettings();applySettings();
+      if(key==="musicVol"&&settings.music&&settings.sound)musicWatchdog(true);
       var val=body.querySelector('[data-range-val="'+key+'"]');
       if(val)val.textContent=inp.value+unit;
     });
@@ -3348,7 +3626,12 @@ function texHash(str){var h=2166136261;for(var i=0;i<String(str).length;i++){h^=
 function makeTexture(kind,base,accent,seed,rx,ry){
   var key=[kind,base,accent,seed||"",rx||1,ry||1].join("|");
   if(_texCache[key])return _texCache[key];
-  var S=256,cv=document.createElement("canvas");cv.width=cv.height=S;
+  var bigTex=(kind==="grass"||kind==="paving"||kind==="stone"||kind==="water"||
+    kind==="wood"||kind==="bark"||kind==="leaf"||kind==="rock"||kind==="rune"||
+    kind==="sand");
+  var S=settings.quality==="high"?(bigTex?384:256):
+    settings.quality==="medium"?(bigTex?320:224):192;
+  var cv=document.createElement("canvas");cv.width=cv.height=S;
   var x=cv.getContext("2d");
   var rng=mulberry(texHash(key)%2147483647||7);
   var dark=shadeHex(base,-46),darker=shadeHex(base,-78),light=shadeHex(base,44),lighter=shadeHex(base,84);
@@ -3394,7 +3677,7 @@ function makeTexture(kind,base,accent,seed,rx,ry){
     for(var ly=0;ly<=S;ly+=bh){x.beginPath();x.moveTo(0,ly);x.lineTo(S,ly);x.stroke();}
     speckle(420,[dark,light,"#ffffff"],.7,2,.28);crack(7,darker);
   }else if(kind==="sand"){
-    speckle(1500,[dark,light,lighter],.6,2,.55);
+    speckle(850,[dark,light,lighter],.6,2,.55);
     x.strokeStyle=dark;x.globalAlpha=.3;x.lineWidth=2;
     for(var wy=14;wy<S;wy+=30){x.beginPath();for(var wx=0;wx<=S;wx+=8)x.lineTo(wx,wy+Math.sin(wx/22+wy)*3.4);x.stroke();}
     x.globalAlpha=1;
@@ -3427,8 +3710,8 @@ function makeTexture(kind,base,accent,seed,rx,ry){
     }
     if(kind==="bark")crack(16,darker);
   }else if(kind==="leaf"){
-    speckle(260,[dark,darker],4,11,.5);
-    for(var li=0;li<340;li++){
+    speckle(190,[dark,darker],4,11,.5);
+    for(var li=0;li<220;li++){
       x.save();x.translate(rng()*S,rng()*S);x.rotate(rng()*6.29);
       x.fillStyle=[base,light,dark,accent||light][Math.floor(rng()*4)];
       x.globalAlpha=.75+rng()*.25;
@@ -3470,9 +3753,9 @@ function makeTexture(kind,base,accent,seed,rx,ry){
         if(vi===0)x.moveTo(vx,vy);else x.lineTo(vx,vy);}
       x.closePath();x.fill();x.strokeStyle=darker;x.globalAlpha=.5;x.stroke();
     }
-    x.globalAlpha=1;speckle(300,[dark,light],.7,2,.4);crack(9,darker);
+    x.globalAlpha=1;speckle(210,[dark,light],.7,2,.4);crack(9,darker);
   }else if(kind==="skin"){
-    speckle(520,[dark,light],.6,1.8,.32);
+    speckle(330,[dark,light],.6,1.8,.32);
     x.strokeStyle=dark;x.globalAlpha=.16;x.lineWidth=1.2;
     for(var hi=0;hi<26;hi++){var hx=rng()*S,hy=rng()*S;
       x.beginPath();x.moveTo(hx,hy);x.quadraticCurveTo(hx+16,hy+6,hx+34,hy+(rng()-.5)*12);x.stroke();}
@@ -3489,7 +3772,7 @@ function makeTexture(kind,base,accent,seed,rx,ry){
     var fg=x.createLinearGradient(0,0,0,S);
     fg.addColorStop(0,light);fg.addColorStop(.55,base);fg.addColorStop(1,dark);
     x.fillStyle=fg;x.fillRect(0,0,S,S);
-    for(var fi=0;fi<900;fi++){
+    for(var fi=0;fi<520;fi++){
       x.strokeStyle=[dark,darker,light,accent||light][Math.floor(rng()*4)];
       x.globalAlpha=.4+rng()*.5;x.lineWidth=1.2+rng()*1.6;
       var fx=rng()*S,fy=rng()*S,fl=9+rng()*17;
@@ -3518,7 +3801,7 @@ function makeTexture(kind,base,accent,seed,rx,ry){
         x.fillStyle="rgba(0,0,0,.3)";x.fillRect(rx3+2,ry2+58,60,4);
       }
     }
-    speckle(260,[dark,light],.7,2,.3);crack(6,darker);
+    speckle(190,[dark,light],.7,2,.3);crack(6,darker);
     x.strokeStyle=accent||light;x.lineWidth=3.4;x.lineCap="round";
     x.shadowColor=accent||light;x.shadowBlur=7;
     for(var gi2=0;gi2<7;gi2++){
@@ -3571,8 +3854,19 @@ function makeTexture(kind,base,accent,seed,rx,ry){
         }
       }
     }
-    x.globalAlpha=1;speckle(220,[dark,"#ffffff"],.6,1.6,.22);
+    x.globalAlpha=1;speckle(160,[dark,"#ffffff"],.6,1.6,.22);
   }
+  /* detail mikro di atas semua tekstur: serat/butiran halus supaya
+     permukaan tidak terlihat rata/blur dari dekat, tetap bisa diulang */
+  x.globalAlpha=1;
+  for(var mi2=0;mi2<Math.min(340,S*.85);mi2++){
+    var mx3=rng()*S,my3=rng()*S,ml=2+rng()*7,ma=rng()*6.29;
+    x.strokeStyle=rng()<.5?"rgba(255,255,255,.16)":"rgba(0,0,0,.18)";
+    x.lineWidth=rng()<.82?1:1.7;
+    x.beginPath();x.moveTo(mx3,my3);
+    x.lineTo(mx3+Math.cos(ma)*ml,my3+Math.sin(ma)*ml);x.stroke();
+  }
+  speckle(Math.min(190,Math.round(S*.45)),[dark,light,"#ffffff"],.45,1.15,.16);
   var tex=new THREE.CanvasTexture(cv);
   tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
   tex.repeat.set(rx||1,ry||1);
@@ -3580,7 +3874,7 @@ function makeTexture(kind,base,accent,seed,rx,ry){
   /* anisotropy tinggi + mipmap trilinear: tekstur lantai yang dilihat
      miring dari kamera pertandingan tidak berkedip/pecah (glitch) */
   tex.anisotropy=(typeof renderer3d!=="undefined"&&renderer3d)?
-    Math.min(8,renderer3d.capabilities.getMaxAnisotropy()):8;
+    Math.min(16,renderer3d.capabilities.getMaxAnisotropy()):16;
   tex.generateMipmaps=true;
   tex.minFilter=THREE.LinearMipmapLinearFilter;
   tex.magFilter=THREE.LinearFilter;
@@ -3589,12 +3883,47 @@ function makeTexture(kind,base,accent,seed,rx,ry){
 }
 function mat(color,opts){
   opts=opts||{};
-  /* Lambert jauh lebih ringan dari Standard di iPad/software WebGL,
-     tekstur prosedural + emissive tetap tampil penuh */
-  var m=new THREE.MeshLambertMaterial({color:new THREE.Color(opts.tex?"#ffffff":color),
-    emissive:new THREE.Color(opts.emissive||"#000000"),emissiveIntensity:opts.ei||0,
-    transparent:!!opts.transparent,opacity:opts.opacity!==undefined?opts.opacity:1});
-  if(opts.tex)m.map=makeTexture(opts.tex,color,opts.accent,opts.seed,opts.rx,opts.ry);
+  /* Material fisik ringan (Standard) di kualitas sedang/tinggi:
+     roughness, metalness, dan bump dari tekstur prosedural membuat
+     logam, batu, kayu, kain, kulit, dan kristal terbaca berbeda.
+     Kualitas rendah memakai Lambert agar HP lama tetap lancar. */
+  var tex=opts.tex?makeTexture(opts.tex,color,opts.accent,opts.seed,opts.rx,opts.ry):null;
+  var params={color:new THREE.Color(opts.tex?"#ffffff":color),
+    emissive:new THREE.Color(opts.emissive||"#000000"),
+    emissiveIntensity:opts.ei||0,
+    transparent:!!opts.transparent,
+    opacity:opts.opacity!==undefined?opts.opacity:1};
+  var m;
+  if(settings.quality==="low"){
+    m=new THREE.MeshLambertMaterial(params);
+  }else if(settings.quality==="medium"){
+    params.shininess=opts.tex==="metal"||opts.tex==="crystal"?72:18;
+    params.specular=new THREE.Color(opts.tex==="metal"?"#cbd5e1":"#334155");
+    if(opts.flat||opts.tex==="crystal"||opts.tex==="rock")params.flatShading=true;
+    m=new THREE.MeshPhongMaterial(params);
+    if(tex){
+      m.bumpMap=tex;
+      m.bumpScale=opts.bump!==undefined?opts.bump:.035;
+    }
+  }else{
+    params.roughness=opts.rough!==undefined?opts.rough:
+      (opts.tex==="metal"||opts.tex==="crystal"?.32:
+       opts.tex==="skin"?.58:opts.tex==="cloth"?.86:.78);
+    params.metalness=opts.metal!==undefined?opts.metal:
+      (opts.tex==="metal"?.72:opts.tex==="crystal"?.18:0);
+    params.envMapIntensity=.55;
+    if(opts.flat||opts.tex==="crystal"||opts.tex==="rock")params.flatShading=true;
+    m=new THREE.MeshStandardMaterial(params);
+    if(tex){
+      m.bumpMap=tex;
+      m.bumpScale=opts.bump!==undefined?opts.bump:
+        (opts.tex==="paving"||opts.tex==="stone"||opts.tex==="rock"||
+         opts.tex==="bark"||opts.tex==="rune"?.055:
+         opts.tex==="grass"||opts.tex==="leaf"||opts.tex==="fur"?.04:.025);
+    }
+  }
+  if(tex)m.map=tex;
+  if(opts.depthWrite!==undefined)m.depthWrite=opts.depthWrite;
   if(opts.poly!==undefined){
     m.polygonOffset=true;
     m.polygonOffsetFactor=opts.poly;
@@ -3606,7 +3935,9 @@ function part(geo,material,x,y,z,rx,ry,rz){
   var m=new THREE.Mesh(geo,material);
   m.position.set(x||0,y||0,z||0);
   if(rx)m.rotation.x=rx;if(ry)m.rotation.y=ry;if(rz)m.rotation.z=rz;
-  m.castShadow=true;
+  if(geo&&geo.computeBoundingSphere&&!geo.boundingSphere)geo.computeBoundingSphere();
+  var partR=geo&&geo.boundingSphere?geo.boundingSphere.radius:1;
+  m.castShadow=partR>.17;m.receiveShadow=true;
   return m;
 }
 /* Model hero detail: proporsi per peran, armor, senjata, jubah, mata bercahaya.
@@ -3941,6 +4272,35 @@ function buildHeroModel(hero,team){
       emissive:hero.accent,ei:1,transparent:true,opacity:.9}),0,.38,0,Math.PI/2.6);
   weaponRing.castShadow=false;weapon.add(weaponRing);
   g.userData.weaponRing=weaponRing;
+  /* detail anatomi & armor tambahan agar siluet tidak seperti boneka:
+     leher, rahang, sendi bahu/siku/pinggul, jari, sol sepatu, rivet */
+  var neck=part(new THREE.CylinderGeometry(.11,.14,.24,9),skin,0,1.94*tall,0);
+  var jaw=part(new THREE.SphereGeometry(.17,10,8),skin,0,-.17,.08);
+  jaw.scale.set(.82,.62,.82);head.add(jaw);body.add(neck);
+  [-1,1].forEach(function(sd){
+    var shoulderJoint=part(new THREE.SphereGeometry(.14*bulk,10,8),main,sd*.43*bulk,1.72*tall,0);
+    var hipJoint=part(new THREE.SphereGeometry(.15*bulk,10,8),dark,sd*.21*bulk,.99*tall,0);
+    shoulderJoint.castShadow=hipJoint.castShadow=false;
+    body.add(shoulderJoint,hipJoint);
+  });
+  [armL,armR].forEach(function(armG){
+    for(var fi3=-1;fi3<=1;fi3++){
+      var finger=part(new THREE.CylinderGeometry(.018,.022,.11,5),skin,fi3*.045,-.99,.035,.35,0,fi3*.12);
+      finger.castShadow=false;armG.add(finger);
+    }
+    var thumb=part(new THREE.CylinderGeometry(.018,.022,.09,5),skin,.075,-.93,.045,.2,0,-.55);
+    thumb.castShadow=false;armG.add(thumb);
+  });
+  [legL,legR].forEach(function(legG){
+    var sole=part(new THREE.BoxGeometry(.22*bulk,.045,.38),dark,0,-.985,.07);
+    var heel=part(new THREE.BoxGeometry(.2*bulk,.09,.12),accent,0,-.96,-.1);
+    sole.castShadow=heel.castShadow=false;legG.add(sole,heel);
+  });
+  for(var rv2=0;rv2<6;rv2++){
+    var rivetH=part(new THREE.SphereGeometry(.026,7,6),steel,
+      Math.cos(rv2/6*6.29)*.27*bulk,1.43*tall+Math.sin(rv2/6*6.29)*.2,.31);
+    rivetH.castShadow=false;body.add(rivetH);
+  }
   g.userData.parts={armR:armR,armL:armL,legL:legL,legR:legR,body:body,head:head,weapon:weapon,cape:cape,shards:shards,baseRing:baseRing};
   g.scale.setScalar(1.12);
   return g;
@@ -4022,6 +4382,25 @@ function buildMinionModel(team,ranged){
     armR.add(part(new THREE.SphereGeometry(.05,7,6),accent,0,-.4,0));
     var shieldRim=part(new THREE.TorusGeometry(.3,.035,7,18),accent,0,-.5,.13);
     armL.add(shieldRim);
+  }
+  /* leher, rahang, jari, sol, dan rivet armor minion */
+  body.add(part(new THREE.CylinderGeometry(.09,.11,.18,8),skin,0,1.14,0));
+  var mJaw=part(new THREE.SphereGeometry(.14,9,7),skin,0,1.2,.07);
+  mJaw.scale.set(.85,.62,.82);body.add(mJaw);
+  [armL,armR].forEach(function(armG){
+    for(var mf=-1;mf<=1;mf++){
+      var mFinger=part(new THREE.CylinderGeometry(.014,.017,.08,5),skin,mf*.035,-.56,.03,.3,0,mf*.12);
+      mFinger.castShadow=false;armG.add(mFinger);
+    }
+  });
+  [legL,legR].forEach(function(legG){
+    var mSole=part(new THREE.BoxGeometry(.17,.04,.3),woodM,0,-.535,.06);
+    mSole.castShadow=false;legG.add(mSole);
+  });
+  for(var mrv=0;mrv<5;mrv++){
+    var mRivet=part(new THREE.SphereGeometry(.022,6,5),steel,
+      Math.cos(mrv/5*6.29)*.21,.86+Math.sin(mrv/5*6.29)*.16,.28);
+    mRivet.castShadow=false;body.add(mRivet);
   }
   g.userData.parts={armR:armR,armL:armL,legL:legL,legR:legR,body:body,head:body,weapon:armR,shards:null,baseRing:ring,flag:flag};
   g.traverse(function(o){if(o.isMesh)o.castShadow=false;});
@@ -4106,6 +4485,26 @@ function buildCannonModel(team){
     mat("#fdba74",{emissive:"#ea580c",ei:1.5,transparent:true,opacity:.95}),0,.32,1.6);
   muzzleGlow.scale.set(1,1,.45);muzzleGlow.castShadow=false;head.add(muzzleGlow);
   g.userData.muzzleGlow=muzzleGlow;
+  /* mulut laras gelap, baut alas, pelat samping, dan bidikan kristal */
+  var bore=part(new THREE.CylinderGeometry(.19,.19,.08,14),
+    mat("#111827",{tex:"metal",seed:"mulut-laras",rough:.45,metal:.5}),0,.32,1.66,.45);
+  bore.castShadow=false;head.add(bore);
+  for(var cb=0;cb<10;cb++){
+    var cba=cb/10*Math.PI*2;
+    var bolt=part(new THREE.CylinderGeometry(.055,.055,.09,6),steel,
+      Math.cos(cba)*1.72,.36,Math.sin(cba)*1.72);
+    bolt.castShadow=false;g.add(bolt);
+  }
+  [-1,1].forEach(function(side){
+    var sidePlate=part(new THREE.BoxGeometry(.1,.72,1.05),darkStone,side*1.02,1.55,0,0,0,side*.08);
+    var sideTrim=part(new THREE.BoxGeometry(.12,.1,1.1),brass,side*1.04,1.94,0);
+    g.add(sidePlate,sideTrim);
+  });
+  var sight=part(new THREE.OctahedronGeometry(.13),
+    mat(team===0?"#38bdf8":"#fb4d6d",{tex:"crystal",accent:"#ffffff",
+      seed:"bidikan-cannon",emissive:team===0?"#0284c7":"#e11d48",ei:1.1}),0,.98,.55);
+  sight.castShadow=false;head.add(sight);
+  g.userData.sight=sight;g.userData.recoil=0;
   g.userData.head=head;g.userData.core=core;
   return g;
 }
@@ -4168,7 +4567,30 @@ function buildCrystalModel(team){
       Math.cos(eca)*3.85,.62,Math.sin(eca)*3.85,0,0,Math.cos(eca)*.25);
     edgeCrystal.scale.set(.7,1.5,.7);g.add(edgeCrystal);
   }
-  g.userData.crystal=crystal;g.userData.halo=halo;g.userData.orbit=orbit;
+  /* retakan bercahaya: muncul saat HP kristal rendah, meledak saat hancur */
+  var crackGroup=new THREE.Group();
+  var crackMat=new THREE.MeshBasicMaterial({color:new THREE.Color("#ffffff"),
+    transparent:true,opacity:.92,depthWrite:false});
+  for(var ck=0;ck<9;ck++){
+    var ca2=ck/9*Math.PI*2+.35;
+    var crack=part(new THREE.BoxGeometry(.045,1.15-(ck%3)*.22,.045),crackMat,
+      Math.cos(ca2)*.72,(ck%3-1)*.55,Math.sin(ca2)*.72,
+      Math.sin(ca2)*.55,ca2,Math.cos(ca2)*.55);
+    crack.castShadow=false;crack.receiveShadow=false;crackGroup.add(crack);
+    var crack2=part(new THREE.BoxGeometry(.035,.62,.035),crackMat,
+      Math.cos(ca2+.5)*.82,(ck%2?.35:-.4),Math.sin(ca2+.5)*.82,
+      Math.cos(ca2)*.7,ca2+.5,Math.sin(ca2)*.7);
+    crack2.castShadow=false;crack2.receiveShadow=false;crackGroup.add(crack2);
+  }
+  crackGroup.visible=false;crystal.add(crackGroup);
+  var shardMeshes=[];
+  crystal.traverse(function(o){
+    if(o.isMesh&&o!==main&&o!==innerCore&&o!==halo&&o!==halo2&&o!==beam)
+      shardMeshes.push(o);
+  });
+  g.userData.crystal=crystal;g.userData.mainCrystal=main;
+  g.userData.shardMeshes=shardMeshes;g.userData.crackGroup=crackGroup;
+  g.userData.halo=halo;g.userData.orbit=orbit;
   g.userData.innerCore=innerCore;g.userData.halo2=halo2;g.userData.beam=beam;
   return g;
 }
@@ -4177,6 +4599,8 @@ function renderPortraits(){
   if(!window.THREE||Object.keys(portraits).length)return;
   try{
     var renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
+    renderer.outputEncoding=THREE.sRGBEncoding;
+    if(THREE.ACESFilmicToneMapping!==undefined)renderer.toneMapping=THREE.ACESFilmicToneMapping;
     renderer.setSize(200,200);
     var scene=new THREE.Scene();
     var camera=new THREE.PerspectiveCamera(34,1,.1,50);
@@ -4203,6 +4627,8 @@ function startHeroPreview(hero){
   try{
     if(!heroPreview.renderer){
       heroPreview.renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
+      heroPreview.renderer.outputEncoding=THREE.sRGBEncoding;
+      if(THREE.ACESFilmicToneMapping!==undefined)heroPreview.renderer.toneMapping=THREE.ACESFilmicToneMapping;
       heroPreview.renderer.setSize(300,340,false);
       heroPreview.scene=new THREE.Scene();
       heroPreview.camera=new THREE.PerspectiveCamera(36,300/340,.1,50);
@@ -5086,9 +5512,11 @@ var CANNON_DAMAGE=122;
 var MINION_ATTACK_COOLDOWN=2;   /* tepat 2 detik per serangan */
 var BASE_BLUE={x:-84,z:84},BASE_RED={x:84,z:-84};
 var LANES=[
- {name:"Atas",pts:[{x:-84,z:84},{x:-84,z:-84},{x:84,z:-84}]},
+ /* lane atas & bawah menyusuri pinggiran map (tepi jalan di ±99,
+    dinding batas di ±102), lane tengah diagonal menghubungkan base */
+ {name:"Atas",pts:[{x:-84,z:84},{x:-90,z:90},{x:-90,z:-90},{x:90,z:-90},{x:84,z:-84}]},
  {name:"Tengah",pts:[{x:-84,z:84},{x:0,z:0},{x:84,z:-84}]},
- {name:"Bawah",pts:[{x:-84,z:84},{x:84,z:84},{x:84,z:-84}]}
+ {name:"Bawah",pts:[{x:-84,z:84},{x:-90,z:90},{x:90,z:90},{x:90,z:-90},{x:84,z:-84}]}
 ];
 function laneLength(lane){
   var L=0;
@@ -5318,12 +5746,17 @@ function applyMatchResume(data){
 }
 function ensureRenderer(){
   if(renderer3d)return renderer3d;
-  renderer3d=new THREE.WebGLRenderer({antialias:false,powerPreference:"high-performance"});
-  renderer3d.setPixelRatio(settings.quality==="high"?Math.min(window.devicePixelRatio||1,1.75):settings.quality==="medium"?Math.min(window.devicePixelRatio||1,1.25):1);
+  renderer3d=new THREE.WebGLRenderer({antialias:settings.quality!=="low",powerPreference:"high-performance"});
+  renderer3d.setPixelRatio(settings.quality==="high"?Math.min(window.devicePixelRatio||1,1.5):settings.quality==="medium"?Math.min(window.devicePixelRatio||1,1.15):1);
   renderer3d.shadowMap.enabled=settings.quality!=="low";
   renderer3d.shadowMap.type=THREE.PCFShadowMap;
   renderer3d.shadowMap.autoUpdate=false; /* shadow diperbarui berkala di matchLoop */
   renderer3d.outputEncoding=THREE.sRGBEncoding;
+  if(THREE.ACESFilmicToneMapping!==undefined){
+    renderer3d.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer3d.toneMappingExposure=1.08;
+  }
+  renderer3d.shadowMap.radius=2;
   $("game-wrap").appendChild(renderer3d.domElement);
   renderer3d.domElement.addEventListener("webglcontextlost",function(e){
     e.preventDefault();savePlayResume();
@@ -5396,13 +5829,31 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
   renderPortraits();
   ensureRenderer();resizeRenderer();
   var scene=new THREE.Scene();
-  scene.background=new THREE.Color("#6ea8dd");
-  scene.fog=new THREE.Fog("#9fc3ea",95,230);
-  var camera=new THREE.PerspectiveCamera(52,window.innerWidth/window.innerHeight,1.2,300);
-  scene.add(new THREE.HemisphereLight(0xeaf4ff,0x2d5a34,.95));
-  var sun=new THREE.DirectionalLight(0xfff2d8,1.35);
+  scene.background=new THREE.Color("#79b4e6");
+  scene.fog=new THREE.Fog("#a8cbed",105,255);
+  var camera=new THREE.PerspectiveCamera(52,window.innerWidth/window.innerHeight,1.2,340);
+  /* kubah langit gradasi + matahari lembut di kejauhan */
+  var skyGeo=new THREE.SphereGeometry(300,24,14);
+  var skyCols=[],skyPos=skyGeo.attributes.position;
+  var skyTop=new THREE.Color("#3d7dc4"),skyMid=new THREE.Color("#8fc3ee"),
+      skyLow=new THREE.Color("#e8f3df");
+  for(var ski=0;ski<skyPos.count;ski++){
+    var skyY=skyPos.getY(ski)/300;
+    var skyC=skyY>.18?skyMid.clone().lerp(skyTop,Math.min(1,(skyY-.18)/.82)):
+      skyLow.clone().lerp(skyMid,Math.max(0,(skyY+.35)/.53));
+    skyCols.push(skyC.r,skyC.g,skyC.b);
+  }
+  skyGeo.setAttribute("color",new THREE.Float32BufferAttribute(skyCols,3));
+  var sky=new THREE.Mesh(skyGeo,new THREE.MeshBasicMaterial({
+    vertexColors:true,side:THREE.BackSide,depthWrite:false,fog:false}));
+  sky.renderOrder=-10;scene.add(sky);
+  scene.add(new THREE.HemisphereLight(0xeaf4ff,0x2d5a34,.82));
+  scene.add(new THREE.AmbientLight(0xdbeafe,.22));
+  var sun=new THREE.DirectionalLight(0xfff0d0,1.42);
   sun.position.set(45,80,25);sun.castShadow=true;
-  var shadowSize=768;
+  var rim=new THREE.DirectionalLight(0x93c5fd,.42);
+  rim.position.set(-55,42,-45);scene.add(rim);
+  var shadowSize=settings.quality==="high"?1024:settings.quality==="medium"?768:512;
   sun.shadow.mapSize.set(shadowSize,shadowSize);
   sun.shadow.camera.left=-50;sun.shadow.camera.right=50;
   sun.shadow.camera.top=50;sun.shadow.camera.bottom=-50;
@@ -5416,9 +5867,11 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
     playerKillStreak:0,lastPlayerKillAt:-99,
     activeLanes:mode.lanes===1?[1]:[0,1,2],crystalOpen:[true,true], /* kristal inti TANPA perisai: selalu bisa diserang */
     joy:{x:0,z:0,active:false},keys:KEYS,lastTs:0,shake:0,ultWasReady:false,
-    delayedFx:[],killZoomT:0,slowmoT:0,killFocus:null,
+    delayedFx:[],telegraphs:[],arcs:[],cracks:[],coreFx:null,
+    disconnectUnit:null,watchdogT:0,killZoomT:0,slowmoT:0,killFocus:null,
     feedTimer:0,objectiveTimer:0,objectiveDirty:true,hudTimer:0,minimapTimer:0,
-    resumeTimer:0,loopActive:false,resumed:!!resumeData,frameCount:0
+    resumeTimer:0,loopActive:false,resumed:!!resumeData,frameCount:0,
+    perfEma:16,perfT:0,perfLevel:0,perfGoodT:0
   };
   buildMap(scene);
   /* kristal */
@@ -5426,6 +5879,13 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
     addStructure(0,"crystal",BASE_BLUE.x,BASE_BLUE.z,4200),
     addStructure(1,"crystal",BASE_RED.x,BASE_RED.z,4200)
   ];
+  /* cahaya inti kristal (hanya 2 point light, aman untuk HP) */
+  match.crystals.forEach(function(cry,ci){
+    var cp=unitPos(cry);
+    var glow=new THREE.PointLight(ci===0?0x38bdf8:0xfb4d6d,.85,34,1.6);
+    glow.position.set(cp.x,5.2,cp.z);scene.add(glow);
+    cry.group.userData.glowLight=glow;
+  });
   /* cannon kecil tepat di tengah jalan setiap lane */
   match.activeLanes.forEach(function(li){
     var lane=LANES[li],L=laneLength(lane);
@@ -5484,6 +5944,8 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
   $("result-overlay").classList.remove("open");
   $("pause-overlay").classList.remove("open");
   $("panel-overlay").classList.remove("open");
+  hideCoreBanner();
+  if(typeof mpHideDisconnectBanner==="function")mpHideDisconnectBanner();
   showScreen("screen-game");
   armBackTrap();
   setMusicFactor(1);
@@ -5567,8 +6029,8 @@ function buildMap(scene){
   riverBank.rotation.x=-Math.PI/2;riverBank.rotation.z=-Math.PI/4;
   floorLayer(riverBank,.04,2);
   /* jalan lane lebar 18 unit */
-  var roadMat=mat("#948b7a",{tex:"paving",accent:"#e8e0c8",seed:"jalan",rx:3,ry:8,rough:.95,poly:-2});
-  function roadMatFor(len){return mat("#948b7a",{tex:"paving",accent:"#e8e0c8",seed:"jalan",rx:3,ry:Math.max(4,Math.round(len/6)),rough:.95,poly:-3});}
+  var roadMat=mat("#857a69",{tex:"paving",accent:"#e8e0c8",seed:"jalan",rx:3,ry:8,rough:.95,poly:-2});
+  function roadMatFor(len){return mat("#857a69",{tex:"paving",accent:"#e8e0c8",seed:"jalan",rx:3,ry:Math.max(4,Math.round(len/6)),rough:.95,poly:-3});}
   function roadEdgeFor(len){return mat("#6a6257",{tex:"stone",accent:"#a89a80",seed:"tepi-jalan",rx:3,ry:Math.max(4,Math.round(len/7)),rough:.95,poly:-1});}
   var dashPts=[];
   LANES.forEach(function(lane){
@@ -5635,6 +6097,30 @@ function buildMap(scene){
     cobbleDummy.updateMatrix();cobbles.setMatrixAt(i,cobbleDummy.matrix);
   });
   cobbles.receiveShadow=true;scene.add(cobbles);
+  /* batu trotoar di kedua sisi semua lane: tepi jalan terbaca jelas,
+     termasuk lane atas/bawah yang menyusuri pinggiran map */
+  var curbPts=[];
+  LANES.forEach(function(lane){
+    var L2=laneLength(lane);
+    for(var cd=4;cd<L2-3;cd+=4.4){
+      var cp2=lanePointAt(lane,cd);
+      [-1,1].forEach(function(sd){
+        curbPts.push({x:cp2.x+(-cp2.dz)*sd*(LANE_WIDTH/2+.75),
+          z:cp2.z+(cp2.dx)*sd*(LANE_WIDTH/2+.75),
+          ang:Math.atan2(cp2.dx,cp2.dz)});
+      });
+    }
+  });
+  var curbs=new THREE.InstancedMesh(new THREE.BoxGeometry(1.05,.34,3.7),
+    mat("#6a6257",{tex:"stone",accent:"#d8cfba",seed:"trotoar-lane",rough:.95}),
+    curbPts.length);
+  curbPts.forEach(function(pt,i){
+    cobbleDummy.position.set(pt.x,.17,pt.z);
+    cobbleDummy.rotation.set(0,pt.ang,0);
+    cobbleDummy.scale.set(1,1,1);cobbleDummy.updateMatrix();
+    curbs.setMatrixAt(i,cobbleDummy.matrix);
+  });
+  curbs.receiveShadow=true;curbs.castShadow=false;scene.add(curbs);
   /* jembatan batu di tengah map, di atas sungai, searah lane tengah */
   var bridge=new THREE.Group();
   bridge.rotation.y=Math.atan2(1,-1);
@@ -5764,16 +6250,16 @@ function buildMap(scene){
   var roots=new THREE.InstancedMesh(new THREE.ConeGeometry(.62,.55,8),
     mat("#54371f",{tex:"bark",seed:"akar",rough:1}),N);
   var leafMat=mat("#2c7a38",{tex:"leaf",accent:"#4ade80",seed:"daun-pohon",rx:3,ry:3,rough:.95});
-  var canopyLow=new THREE.InstancedMesh(new THREE.SphereGeometry(1.75,11,9),leafMat,N);
-  var canopyMid=new THREE.InstancedMesh(new THREE.SphereGeometry(1.35,11,9),
+  var canopyLow=new THREE.InstancedMesh(new THREE.SphereGeometry(1.75,15,12),leafMat,N);
+  var canopyMid=new THREE.InstancedMesh(new THREE.SphereGeometry(1.35,15,12),
     mat("#359544",{tex:"leaf",accent:"#86efac",seed:"daun-pohon-2",rx:3,ry:3,rough:.95}),N);
-  var canopyTop=new THREE.InstancedMesh(new THREE.SphereGeometry(.92,10,8),
+  var canopyTop=new THREE.InstancedMesh(new THREE.SphereGeometry(.92,14,11),
     mat("#43a854",{tex:"leaf",accent:"#bbf7d0",seed:"daun-pohon-3",rx:2,ry:2,rough:.95}),N);
   var pineMat=mat("#1e5c33",{tex:"leaf",accent:"#34d399",seed:"daun-pinus",rx:3,ry:3,rough:.95});
-  var pineLow=new THREE.InstancedMesh(new THREE.ConeGeometry(1.65,2.1,10),pineMat,N);
-  var pineMid=new THREE.InstancedMesh(new THREE.ConeGeometry(1.25,1.9,10),
+  var pineLow=new THREE.InstancedMesh(new THREE.ConeGeometry(1.65,2.1,14),pineMat,N);
+  var pineMid=new THREE.InstancedMesh(new THREE.ConeGeometry(1.25,1.9,14),
     mat("#256b3c",{tex:"leaf",accent:"#6ee7b7",seed:"daun-pinus-2",rx:3,ry:3,rough:.95}),N);
-  var pineTop=new THREE.InstancedMesh(new THREE.ConeGeometry(.82,1.7,9),
+  var pineTop=new THREE.InstancedMesh(new THREE.ConeGeometry(.82,1.7,13),
     mat("#2f7d45",{tex:"leaf",accent:"#a7f3d0",seed:"daun-pinus-3",rx:2,ry:2,rough:.95}),N);
   var blossom=new THREE.InstancedMesh(new THREE.SphereGeometry(1.6,11,9),
     mat("#e88bb4",{tex:"leaf",accent:"#fbcfe8",seed:"sakura",rx:3,ry:3,rough:.9,emissive:"#9d4a70",ei:.18}),N);
@@ -5819,7 +6305,10 @@ function buildMap(scene){
     treeColor.setHSL(.29+p.hue*.06,.38,.76+p.hue*.2);
     canopyLow.setColorAt(i,treeColor);
     canopyMid.setColorAt(i,treeColor);
+    canopyTop.setColorAt(i,treeColor);
     pineLow.setColorAt(i,treeColor);
+    pineMid.setColorAt(i,treeColor);
+    pineTop.setColorAt(i,treeColor);
     /* buah / bunga kecil menggantung di kanopi */
     for(var fi=0;fi<3;fi++){
       var fa=rot+fi*2.2;
@@ -5828,7 +6317,7 @@ function buildMap(scene){
         p.x+Math.cos(fa)*1.45*p.s,(3.1+fi*.55)*p.s,p.z+Math.sin(fa)*1.45*p.s,p.s);
     }
   });
-  [canopyLow,canopyMid,pineLow].forEach(function(m){
+  [canopyLow,canopyMid,canopyTop,pineLow,pineMid,pineTop].forEach(function(m){
     if(m.instanceColor)m.instanceColor.needsUpdate=true;
   });
   trunks.castShadow=true;
@@ -6161,6 +6650,23 @@ function buildMap(scene){
         emissive:"#f5a623",ei:1.1}));
     towerOrb.position.set(tx2,10.45,tz2);scene.add(towerOrb);
   });
+  /* pegunungan & hutan jauh di luar dinding: horizon tidak kosong */
+  var farRng=mulberry(24680);
+  for(var fm=0;fm<18;fm++){
+    var fma=fm/18*Math.PI*2+farRng()*.12;
+    var fmr=150+farRng()*42;
+    var mountain=new THREE.Mesh(
+      new THREE.ConeGeometry(20+farRng()*18,24+farRng()*26,7),
+      mat(fm%2?"#4a6b8a":"#3d5f7d",{tex:"rock",accent:"#dbeafe",
+        seed:"gunung-jauh",rough:1,flat:true}));
+    mountain.position.set(Math.cos(fma)*fmr,8,Math.sin(fma)*fmr);
+    mountain.rotation.y=farRng()*3;scene.add(mountain);
+    var snow=new THREE.Mesh(new THREE.ConeGeometry(7+farRng()*5,9+farRng()*7,7),
+      mat("#f8fafc",{tex:"crystal",accent:"#ffffff",seed:"salju",rough:.55}));
+    snow.position.set(mountain.position.x,8+mountain.geometry.parameters.height*.36,
+      mountain.position.z);
+    snow.rotation.y=mountain.rotation.y;scene.add(snow);
+  }
   /* awan */
   var cloudGroup=new THREE.Group();scene.add(cloudGroup);
   for(var c=0;c<8;c++){
@@ -6236,6 +6742,29 @@ function makeNamePlate(mainText,subText,color,scale){
   sp.renderOrder=23;
   return sp;
 }
+function heroPlateSub(u){
+  var sub=u.name||"";
+  if(u.accountRank)sub+=" · Rank "+rankOf(u.accountRank).cur.name;
+  if(u.disconnected)sub+=" · TERPUTUS";
+  else if(u.botTakeover)sub+=" · Bot pengganti";
+  else if(u.isPlayer)sub+=" (Kamu)";
+  else if(u.isRemote)sub+=" (Teman)";
+  return sub;
+}
+function updateHeroNamePlate(u){
+  if(!u||u.kind!=="hero"||!u.group)return;
+  var old=u.namePlate;
+  var plate=makeNamePlate(u.hero.name,heroPlateSub(u),
+    u.disconnected?"#fda4af":u.isPlayer?"#ffe9a8":u.isRemote||u.botTakeover?"#e9d5ff":
+      u.team===0?"#bae6fd":"#fecdd3",3.1);
+  plate.position.y=4.05;
+  if(old){
+    u.group.remove(old);
+    if(old.material){if(old.material.map)old.material.map.dispose();old.material.dispose();}
+  }
+  u.namePlate=plate;
+  u.group.add(plate);
+}
 function baseUnit(kind,team,group){
   var u={kind:kind,team:team,group:group,hp:1,maxHp:1,atk:0,def:0,speed:0,range:2,
     atkSpeed:1,atkCd:0,dead:false,stunT:0,slowT:0,buffT:0,animT:0,animKind:"idle",
@@ -6296,6 +6825,8 @@ function addHero(slot,team,index){
   group.position.set(pos.x,0,pos.z);
   var u=baseUnit("hero",team,group);
   u.hero=hero;u.name=slot.name;u.isPlayer=!!slot.isPlayer;u.isRemote=!!slot.isRemote;
+  u.accountRank=Math.max(0,+slot.rank||0);u.avatar=slot.avatar||"es";
+  u.disconnected=false;u.botTakeover=!!slot.botTakeover;
   u.botGold=match.mode.startGold;
   var power=team===0?match.mode.allyPower:match.mode.botPower;
   if(u.isPlayer)power=1;
@@ -6322,10 +6853,7 @@ function addHero(slot,team,index){
   if(u.level>1)applyLevelStats(u,u.level-1);
   u.hpBar=makeHpBar(2.5,3.35);
   group.add(u.hpBar.group);
-  u.namePlate=makeNamePlate(hero.name,u.name+(u.isPlayer?" (Kamu)":u.isRemote?" (Teman)":""),
-    u.isPlayer?"#ffe9a8":u.isRemote?"#e9d5ff":team===0?"#bae6fd":"#fecdd3",3.1);
-  u.namePlate.position.y=4.05;
-  group.add(u.namePlate);
+  updateHeroNamePlate(u);
   var teamRing=new THREE.Mesh(new THREE.TorusGeometry(u.isPlayer||u.isRemote?1.22:1.05,.09,8,28),
     mat(u.isPlayer?"#f5c542":u.isRemote?"#c084fc":team===0?"#38bdf8":"#fb4d6d",
       {tex:"crystal",accent:"#ffffff",seed:"cincin-unit",emissive:u.isPlayer?"#f5c542":u.isRemote?"#a855f7":team===0?"#0284c7":"#e11d48",ei:.8}));
@@ -6657,6 +7185,20 @@ function buildMonsterModel(type){
       wingFin.scale.z=.38;body.add(wingFin);
     }
   }
+  /* sendi kaki, pelat dada, dan kilau mata monster */
+  legs.forEach(function(lg){
+    var joint=part(new THREE.SphereGeometry(.13,8,7),darkM,0,-.42,.03);
+    joint.castShadow=false;lg.add(joint);
+  });
+  if(head){
+    [-1,1].forEach(function(sd){
+      var eyeShine=part(new THREE.SphereGeometry(.018,6,5),
+        mat("#ffffff",{emissive:"#ffffff",ei:1.4}),sd*.16,.16,.43);
+      eyeShine.castShadow=false;head.add(eyeShine);
+    });
+  }
+  var chestGem2=part(new THREE.OctahedronGeometry(.1),gemM,0,type==="golem"?1.45:1.02,type==="turtle"?.95:1.02);
+  chestGem2.castShadow=false;body.add(chestGem2);
   g.userData.parts={body:body,head:head,tail:tail,legs:legs,arms:arms,
     armR:arms[1]||null,armL:arms[0]||null,legL:legs[0]||null,legR:legs[1]||null,shards:null};
   return g;
@@ -6736,6 +7278,7 @@ function spawnMinionWave(){
 }
 /* ================= VFX ================= */
 function spawnParticles(x,y,z,color,count,speed,life,size,gravity){
+  if(match&&match.perfLevel>=2)count=Math.max(1,Math.ceil((count||10)*.45));
   if(!match||!settings.particles)return;
   if(settings.quality==="low")count=Math.ceil((count||10)*.45);
   count=count||10;speed=speed||5;life=life||.55;size=size||.16;
@@ -6783,6 +7326,80 @@ function impactVfx(x,z,color,big,crit){
   if(big||crit)spawnRing(x,z,color,crit?3.4:2.6,.38,1.1);
 }
 
+function spawnTelegraph(x,z,color,radius,life,kind,angle){
+  if(!match)return;
+  if(!match.telegraphs)match.telegraphs=[];
+  if(match.telegraphs.length>26)return;
+  radius=radius||5;life=life||.55;
+  var group=new THREE.Group();
+  var fillGeo,edgeGeo;
+  if(kind==="cone"){
+    fillGeo=new THREE.CircleGeometry(radius,28,-.42,.84);
+    edgeGeo=new THREE.RingGeometry(radius*.92,radius,28,1,-.42,.84);
+  }else if(kind==="line"){
+    fillGeo=new THREE.PlaneGeometry(2.6,radius);
+    edgeGeo=new THREE.PlaneGeometry(3,radius);
+  }else{
+    fillGeo=new THREE.CircleGeometry(radius,40);
+    edgeGeo=new THREE.RingGeometry(radius*.9,radius,40);
+  }
+  var fill=new THREE.Mesh(fillGeo,new THREE.MeshBasicMaterial({
+    color:new THREE.Color(color),transparent:true,opacity:.2,
+    side:THREE.DoubleSide,depthWrite:false}));
+  var edge=new THREE.Mesh(edgeGeo,new THREE.MeshBasicMaterial({
+    color:new THREE.Color("#ffffff"),transparent:true,opacity:.88,
+    side:THREE.DoubleSide,depthWrite:false}));
+  fill.rotation.x=edge.rotation.x=-Math.PI/2;
+  fill.position.y=.16;edge.position.y=.19;
+  fill.renderOrder=10;edge.renderOrder=11;
+  group.add(fill,edge);
+  if(kind==="line"){
+    var fx=Math.sin(angle||0),fz=Math.cos(angle||0);
+    group.position.set(x+fx*radius/2,0,z+fz*radius/2);
+    group.rotation.y=angle||0;
+  }else{
+    group.position.set(x,0,z);
+    if(kind==="cone")group.rotation.y=(angle||0)-Math.PI/2;
+  }
+  match.scene.add(group);
+  match.telegraphs.push({mesh:group,fill:fill,edge:edge,life:life,maxLife:life});
+}
+function spawnSlashArc(u,color,radius){
+  if(!match||!u)return;
+  if(!match.arcs)match.arcs=[];
+  if(match.arcs.length>24)return;
+  var p=unitPos(u);
+  var m=new THREE.Mesh(new THREE.RingGeometry((radius||2.6)*.58,radius||2.6,24,1,-.75,1.5),
+    new THREE.MeshBasicMaterial({color:new THREE.Color(color),transparent:true,
+      opacity:.92,side:THREE.DoubleSide,depthWrite:false,
+      blending:THREE.AdditiveBlending}));
+  m.rotation.x=-Math.PI/2.35;
+  m.rotation.z=-(u.facing||0)+Math.PI/2;
+  m.position.set(p.x,1.45,p.z);m.renderOrder=12;
+  match.scene.add(m);
+  match.arcs.push({mesh:m,life:.28,maxLife:.28,spin:(u.animT||0)%.4<.2?1:-1});
+}
+function spawnGroundCracks(x,z,color,radius){
+  if(!match)return;
+  if(!match.cracks)match.cracks=[];
+  if(match.cracks.length>18)return;
+  var group=new THREE.Group();
+  var crackMat=new THREE.MeshBasicMaterial({color:new THREE.Color(color),
+    transparent:true,opacity:.85,depthWrite:false});
+  for(var i=0;i<9;i++){
+    var a=i/9*Math.PI*2+Math.random()*.35;
+    var len=(radius||5)*(.45+Math.random()*.5);
+    var seg=new THREE.Mesh(new THREE.BoxGeometry(.09,.025,len),crackMat);
+    seg.position.set(Math.sin(a)*len/2,.14,Math.cos(a)*len/2);
+    seg.rotation.y=a;seg.renderOrder=9;group.add(seg);
+    var branch=new THREE.Mesh(new THREE.BoxGeometry(.06,.025,len*.45),crackMat);
+    branch.position.set(Math.sin(a+.5)*len*.62,.145,Math.cos(a+.5)*len*.62);
+    branch.rotation.y=a+.75;branch.renderOrder=9;group.add(branch);
+  }
+  group.position.set(x,0,z);
+  match.scene.add(group);
+  match.cracks.push({mesh:group,mat:crackMat,life:1.15,maxLife:1.15});
+}
 function spawnBeam(x,z,color,height,radius,life){
   if(!match)return;
   if(!match.beams)match.beams=[];
@@ -6801,6 +7418,19 @@ function elementVfx(u,skill,index){
   var ic=skill[2],accent=u.hero.accent;
   if(!isFinite(u.facing))u.facing=0;
   var fx=Math.sin(u.facing),fz=Math.cos(u.facing);
+  /* telegraph: pemain bisa membaca area skill sebelum impact penuh */
+  var skKind=skill[1];
+  if(skKind==="shot")spawnTelegraph(p.x,p.z,accent,big?15:12,.42,"cone",u.facing);
+  else if(skKind==="dash")spawnTelegraph(p.x,p.z,accent,11,.42,"line",u.facing);
+  else if(skKind==="rain")spawnTelegraph(p.x+fx*8.5,p.z+fz*8.5,accent,7.2,.95,"circle",u.facing);
+  else if(skKind==="burst")spawnTelegraph(p.x,p.z,accent,big?7.5:5.6,.55,"circle",u.facing);
+  else if(skKind==="stun")spawnTelegraph(p.x,p.z,accent,6.2,.55,"circle",u.facing);
+  else if(skKind==="heal")spawnTelegraph(p.x,p.z,"#4ade80",big?11:8.5,.75,"circle",u.facing);
+  else if(skKind==="buff")spawnTelegraph(p.x,p.z,accent,3.8,.65,"circle",u.facing);
+  if(big){
+    spawnGroundCracks(p.x,p.z,accent,5.5);
+    delayFx(.16,function(){spawnPulse(p.x,p.z,"#ffffff",8.5,.7);});
+  }
   if(ic==="flame"){
     spawnBurst(p.x+fx*1.4,1,p.z+fz*1.4,["#f97316","#fbbf24","#dc2626"],Math.round(26*mult),5.5,.65,.2,4);
     spawnRing(p.x,p.z,"#f97316",3.6*mult,.5);
@@ -7059,6 +7689,7 @@ function dealDamage(source,target,amount,opts){
   var pen=source&&source.pen?source.pen:0;
   var def=target.def*(1-pen)+(target.buffT>0?.18:0);
   var dmg=Math.max(1,Math.round(amount*(1-Math.min(.65,def))));
+  if(target.disconnected)dmg=Math.max(1,Math.round(dmg*.35));
   target.hp-=dmg;
   target.flashT=.12;
   target.recallT=0;
@@ -7269,9 +7900,8 @@ function killUnit(source,target){
     checkCrystalOpen(target.team);
     updateObjective(true);
   }else if(target.kind==="crystal"){
-    spawnBurst(tp.x,4,tp.z,["#f5c542","#ffffff",teamColor],64,11,1.25,.26);
-    spawnPulse(tp.x,tp.z,"#f5c542",15,1.1);
-    endMatch(target.team!==(match.player?match.player.team:0));
+    endMatch(target.team!==(match.player?match.player.team:0),
+      {crystal:target,source:source});
     return;
   }else if(target.kind==="minion"){
     if(source&&source.isPlayer){
@@ -7312,8 +7942,19 @@ function fireProjectile(source,target,opts){
   opts=opts||{};
   var sp=unitPos(source);
   var color=opts.color||(source.hero?source.hero.accent:"#fde68a");
-  var mesh=new THREE.Mesh(new THREE.SphereGeometry(opts.size||.22,10,8),
+  var pSize=opts.size||.22,pGeo;
+  if(opts.icon==="ice"||opts.icon==="frost"||opts.icon==="dagger"||opts.icon==="arrow")
+    pGeo=new THREE.ConeGeometry(pSize*.72,pSize*3.4,8);
+  else if(opts.icon==="bolt"||opts.icon==="star"||opts.icon==="nova")
+    pGeo=new THREE.OctahedronGeometry(pSize*1.35);
+  else if(opts.icon==="moon"||opts.icon==="spin")
+    pGeo=new THREE.TorusGeometry(pSize*1.15,pSize*.34,8,18);
+  else if(opts.icon==="leaf"||opts.icon==="root")
+    pGeo=new THREE.ConeGeometry(pSize,pSize*2.4,7);
+  else pGeo=new THREE.SphereGeometry(pSize,12,10);
+  var mesh=new THREE.Mesh(pGeo,
     new THREE.MeshBasicMaterial({color:new THREE.Color(color)}));
+  if(opts.dx||opts.dz)mesh.rotation.x=Math.PI/2;
   mesh.position.set(sp.x,opts.y||1.7,sp.z);
   var halo=new THREE.Mesh(new THREE.SphereGeometry((opts.size||.22)*2.1,10,8),
     new THREE.MeshBasicMaterial({color:new THREE.Color(color),transparent:true,opacity:.26,
@@ -7330,6 +7971,7 @@ function fireProjectile(source,target,opts){
     size:opts.size||.22
   });
   if(source.kind==="cannon"){
+    source.group.userData.recoil=1;
     var fx2=Math.sin(source.facing),fz2=Math.cos(source.facing);
     spawnParticles(sp.x+fx2*1.9,3.1,sp.z+fz2*1.9,"#fde68a",10,4.5,.4,.24,0);
     spawnParticles(sp.x+fx2*1.9,3.1,sp.z+fz2*1.9,"#fb923c",8,5.5,.32,.2,0);
@@ -7338,7 +7980,7 @@ function fireProjectile(source,target,opts){
   }
 }
 function basicAttack(u,target){
-  if(u.atkCd>0||u.dead||u.stunT>0)return;
+  if(u.atkCd>0||u.dead||u.stunT>0||u.disconnected)return;
   u.atkCd=1/(u.atkSpeed*(u.buffT>0?1.3:1)*(u.rageT>0?1.3:1));
   u.animT=0;u.animKind="attack";
   var tp=unitPos(target),p=unitPos(u);
@@ -7355,8 +7997,9 @@ function basicAttack(u,target){
     });
     if(u.isPlayer)sfx(980,.07,"triangle",.035,620);
   }else{
-    /* tebasan jarak dekat + jejak ayunan */
+    /* tebasan jarak dekat + busur senjata + jejak ayunan */
     var color=u.hero?u.hero.accent:"#fde68a";
+    spawnSlashArc(u,color,u.kind==="hero"?3.1:2.4);
     spawnRing(p.x+Math.sin(u.facing)*1.6,p.z+Math.cos(u.facing)*1.6,color,2.3,.32,1.25);
     spawnParticles(tp.x,1.5,tp.z,color,8,5,.4,.15);
     if(u.isPlayer)sfx(520,.09,"sawtooth",.04,180);
@@ -7364,7 +8007,7 @@ function basicAttack(u,target){
   }
 }
 function castSkill(u,index){
-  if(!u.hero||u.dead||u.stunT>0||match.over)return false;
+  if(!u.hero||u.dead||u.stunT>0||u.disconnected||match.over)return false;
   var skill=u.hero.skills[index];
   var kind=skill[1],cd=skill[3],power=skill[4],mana=skill[5];
   if(index===2&&u.level<4){
@@ -7378,6 +8021,7 @@ function castSkill(u,index){
   u.mana-=mana;
   u.skillCd[index]=cd*match.mode.cooldownMult*(1-(u.cdr||0));
   u.animT=0;u.animKind=index===2?"ult":"skill";
+  u.castIndex=index;u.castKind=kind;u.castSquashT=.28;u.landT=index===2?.42:.2;
   var p=unitPos(u);
   var color=u.hero.accent;
   var dmg=u.atk*(u.rageT>0?1.35:1)*power*u.skillPowerMult*(1+(u.level-1)*.06);
@@ -7394,7 +8038,25 @@ function castSkill(u,index){
   spawnPulse(p.x,p.z,color,index===2?6.2:3.4,index===2?.75:.45);
   spawnBurst(p.x,.7,p.z,[color,"#ffffff"],index===2?34:14,index===2?5.5:3.4,.7,.17,4);
   elementVfx(u,skill,index);
-  if(index===2)spawnBeam(p.x,p.z,color,6.5,.75,.7);
+  spawnSlashArc(u,color,index===2?4.4:3.2);
+  if(kind==="burst"||kind==="stun"||kind==="rain")
+    spawnGroundCracks(kind==="rain"?p.x+fx*8.5:p.x,
+      kind==="rain"?p.z+fz*8.5:p.z,color,index===2?6.5:4.8);
+  if(kind==="dash"){
+    [1.8,3.6,5.4,7.2].forEach(function(dd,di){
+      delayFx(di*.035,function(){
+        spawnRing(p.x+fx*dd,p.z+fz*dd,color,2.5-di*.28,.34,1.15);
+        spawnParticles(p.x+fx*dd,1.2,p.z+fz*dd,color,5,2.4,.42,.15,0);
+      });
+    });
+  }
+  if(index===2){
+    spawnBeam(p.x,p.z,color,6.5,.75,.7);
+    delayFx(.18,function(){
+      spawnPulse(p.x,p.z,color,9.5,.8);
+      spawnBurst(p.x,2.4,p.z,[color,"#ffffff","#f5c542"],30,7,.75,.2,-4);
+    });
+  }
   if(index===2){
     if(u.isPlayer||dist2d(p,unitPos(match.player))<48)
       spawnFloater(p.x,4.3,p.z,skill[0].toUpperCase(),"crit");
@@ -7981,6 +8643,48 @@ function animateUnit(u,dt){
     fl.rotation.y=Math.sin(t*3.2+fi*2.1+(u.lane||0))*.38;
     fl.rotation.z=Math.sin(t*2.3+fi*1.7)*.06;
   });
+  if(u.kind==="cannon"){
+    var head2=u.group.userData.head;
+    if(u.group.userData.recoil>0)u.group.userData.recoil=Math.max(0,u.group.userData.recoil-dt*5);
+    if(head2)head2.position.z=-(u.group.userData.recoil||0)*.22;
+    if(u.group.userData.sight){
+      u.group.userData.sight.rotation.y=t*3.4;
+      u.group.userData.sight.position.y=.98+Math.sin(t*3.1)*.05;
+    }
+    if(u.group.userData.core){
+      u.group.userData.core.rotation.y=t*2.2;
+      u.group.userData.core.position.y=.62+Math.sin(t*2.4)*.08;
+    }
+    if(u.group.userData.gears)u.group.userData.gears.forEach(function(gear,gi){
+      gear.rotation.x+=dt*(u.target?3.4:.7)*(gi===0?1:-1);
+    });
+    if(u.group.userData.muzzleGlow){
+      var mgPulse2=u.target?1+Math.sin(t*9)*.3:.72+Math.sin(t*3)*.12;
+      u.group.userData.muzzleGlow.scale.set(mgPulse2,mgPulse2,.45);
+    }
+  }
+  if(u.kind==="crystal"){
+    var hpFracC=finiteNum(u.hp,0)/Math.max(1,finiteNum(u.maxHp,1));
+    if(u.group.userData.crackGroup){
+      u.group.userData.crackGroup.visible=hpFracC<.55;
+      u.group.userData.crackGroup.rotation.y=t*.25;
+      var crackScale=hpFracC<.28?1.22:1;
+      u.group.userData.crackGroup.scale.setScalar(crackScale);
+    }
+    if(u.group.userData.crystal){
+      u.group.userData.crystal.rotation.y=t*.55;
+      u.group.userData.crystal.position.y=4.55+Math.sin(t*1.7)*.16;
+    }
+    if(u.group.userData.halo)u.group.userData.halo.rotation.z=t*1.15;
+    if(u.group.userData.halo2)u.group.userData.halo2.rotation.z=-t*.85;
+    if(u.group.userData.orbit)u.group.userData.orbit.rotation.y=t*1.45;
+    if(u.group.userData.innerCore){
+      var corePulse=1+Math.sin(t*3.4)*.13+(hpFracC<.3?.16:0);
+      u.group.userData.innerCore.scale.setScalar(corePulse);
+    }
+    if(u.group.userData.glowLight)
+      u.group.userData.glowLight.intensity=.75+Math.sin(t*2.8)*.18+(hpFracC<.3?.35:0);
+  }
   if(!parts)return;
   /* ---- pose dasar idle/run ---- */
   var swing=Math.sin(u.walkPhase)*.66*mb;
@@ -8013,8 +8717,24 @@ function animateUnit(u,dt){
       armRX=-2.7*raise;armLX=-2.5*raise;
       armRZ=.14+aa*1.15;armLZ=-.14-aa*1.15;
       bodyY+=aa*.22;bodyX=-.12*aa;
+    }else if(u.animKind==="skill"&&u.castKind==="shot"){
+      /* tembakan skill: satu tangan menunjuk target, badan memutar */
+      if(at<.35){var ks=easeOutCubic(at/.35);armRX=-1.55*ks;armLX=.7*ks;bodyYrot=-.42*ks;}
+      else{var ks2=easeInOutCubic((at-.35)/.65);armRX=-1.55+.35*ks2;armLX=.7-1.05*ks2;bodyYrot=-.42+.62*ks2;bodyZ=.2*Math.sin(Math.PI*ks2);}
+      armRZ=.1;armLZ=-.55*aa;headX=-.05;
+    }else if(u.animKind==="skill"&&(u.castKind==="heal"||u.castKind==="buff")){
+      /* heal/buff: tangan membuka ke langit, badan terangkat lembut */
+      armRX=-2.85*aa;armLX=-2.85*aa;armRZ=.25+1.05*aa;armLZ=-.25-1.05*aa;
+      bodyY+=.2*aa;bodyX=-.16*aa;headX=-.28*aa;
+    }else if(u.animKind==="skill"&&u.castKind==="dash"){
+      /* dash: badan condong jauh ke depan seperti meluncur */
+      armRX=1.05*aa;armLX=-1.35*aa;bodyX=.48*aa;bodyY-=.08*aa;legLX=.75*aa;legRX=-.85*aa;
+    }else if(u.animKind==="skill"&&u.castKind==="rain"){
+      /* rain: memanggil dari langit, dua tangan berputar */
+      armRX=-2.9*aa;armLX=-2.2*aa;armRZ=.4+.8*aa;armLZ=-.4-.8*aa;
+      bodyYrot=Math.sin(at*Math.PI*2)*.35;bodyY+=.16*aa;headX=-.34*aa;
     }else if(u.animKind==="skill"){
-      /* cast: dua tangan terangkat, lalu didorong ke depan */
+      /* burst/stun: dua tangan terangkat, lalu dihantamkan ke tanah */
       if(at<.45){
         var k1=easeOutCubic(at/.45);
         armRX=armLX=-2.55*k1;bodyX=-.14*k1;bodyY+=.1*k1;
@@ -8094,8 +8814,14 @@ function animateUnit(u,dt){
       parts.body.rotation.y%=Math.PI*2;
       dampRot(parts.body,"y",bodyYrot,attacking?20:12,dt);
     }
-    if(u.kind==="hero"||u.kind==="monster")
-      parts.body.scale.y=1+Math.sin(t*2.3+idle)*.014*(1-mb*.5);
+    if(u.kind==="hero"||u.kind==="monster"){
+      var squash=0;
+      if(u.castSquashT>0){u.castSquashT-=dt;squash=Math.sin(Math.PI*clamp01(1-u.castSquashT/.28))*.07;}
+      if(u.flashT>0)squash-=.045;
+      parts.body.scale.y=1+Math.sin(t*2.3+idle)*.014*(1-mb*.5)+squash;
+      parts.body.scale.x=parts.body.scale.z=1-squash*.55;
+      if(u.flashT>0)parts.body.position.z=dampVal(parts.body.position.z,-.14,20,dt);
+    }
   }
   /* jubah, panji, bendera, syal: berkibar mengikuti kecepatan */
   if(parts.cape){
@@ -8155,6 +8881,15 @@ function animateUnit(u,dt){
     var bp3=unitPos(u);
     spawnParticles(bp3.x+Math.sin(u.facing)*1.6,1.7,bp3.z+Math.cos(u.facing)*1.6,
       u.isBoss?"#67e8f9":"#fb923c",3,1.5,.6,.13,1.6);
+  }
+  /* debu langkah kaki saat berlari */
+  if(mb>.55&&(u.kind==="hero"||u.kind==="minion"||u.kind==="monster")){
+    u.footstepT=(u.footstepT||0)-dt;
+    if(u.footstepT<=0){
+      u.footstepT=u.kind==="monster"?.24:.17;
+      spawnParticles(p.x-Math.sin(u.facing)*.5,.16,p.z-Math.cos(u.facing)*.5,
+        "#d8cfba",2,1.15,.38,.11,1.2);
+    }
   }
   if(u.stunT>0&&Math.random()<dt*7)
     spawnParticles(p.x,3,p.z,"#fde047",2,1.6,.55,.13,1);
@@ -8260,12 +8995,20 @@ function updateProjectiles(dt){
         match.scene.remove(m);match.projectiles.splice(i,1);continue;
       }
     }
+    m.rotation.y+=dt*11;m.rotation.z+=dt*7;
+    if(m.children[0]){
+      var haloPulse=1+Math.sin(match.time*18+i)*.16;
+      m.children[0].scale.setScalar(haloPulse);
+    }
     pr.trailT-=dt;
     if(pr.trailT<=0){
-      pr.trailT=.028;
+      pr.trailT=.024;
       pr.trailFlip=!pr.trailFlip;
       spawnParticles(m.position.x,m.position.y,m.position.z,
-        pr.icon&&pr.trailFlip?"#ffffff":pr.color,pr.icon?2:1,.3,.36,pr.icon?.15:.13,0);
+        pr.icon&&pr.trailFlip?"#ffffff":pr.color,pr.icon?3:1,.35,.42,pr.icon?.16:.13,0);
+      if(pr.icon==="flame"||pr.icon==="bolt")
+        spawnParticles(m.position.x,m.position.y-.12,m.position.z,
+          pr.icon==="flame"?"#f97316":"#fde047",1,.8,.3,.12,2);
     }
     if(pr.life<=0||Math.abs(m.position.x)>MAP_HALF+6||Math.abs(m.position.z)>MAP_HALF+6){
       match.scene.remove(m);match.projectiles.splice(i,1);
@@ -8300,6 +9043,28 @@ function updateFx(dt){
     var scale=.4+t*r.maxR;
     r.mesh.scale.set(scale,scale,1);
     r.mesh.material.opacity=.85*(1-t);
+  }
+  if(match.telegraphs)for(i=match.telegraphs.length-1;i>=0;i--){
+    var tg=match.telegraphs[i];tg.life-=dt;
+    if(tg.life<=0){match.scene.remove(tg.mesh);match.telegraphs.splice(i,1);continue;}
+    var tk=1-tg.life/tg.maxLife;
+    tg.fill.material.opacity=.14+.3*tk;
+    tg.edge.material.opacity=.92*(1-tk*.55);
+    var tgPulse=1+Math.sin(match.time*16)*.012;
+    tg.mesh.scale.set(tgPulse,1,tgPulse);
+  }
+  if(match.arcs)for(i=match.arcs.length-1;i>=0;i--){
+    var arc=match.arcs[i];arc.life-=dt;
+    if(arc.life<=0){match.scene.remove(arc.mesh);match.arcs.splice(i,1);continue;}
+    var ak=1-arc.life/arc.maxLife;
+    arc.mesh.rotation.z+=arc.spin*dt*7.5;
+    arc.mesh.scale.setScalar(1+ak*.55);
+    arc.mesh.material.opacity=.92*(1-ak);
+  }
+  if(match.cracks)for(i=match.cracks.length-1;i>=0;i--){
+    var cr=match.cracks[i];cr.life-=dt;
+    if(cr.life<=0){match.scene.remove(cr.mesh);match.cracks.splice(i,1);continue;}
+    cr.mat.opacity=.85*Math.min(1,cr.life/.45);
   }
   for(i=match.rains.length-1;i>=0;i--){
     var rain=match.rains[i];
@@ -8357,6 +9122,56 @@ function updateFx(dt){
     f.el.style.opacity=Math.min(1,f.life*2.2);
   }
 }
+function matchWatchdog(dt){
+  if(!match||match.over)return;
+  match.watchdogT=(match.watchdogT||0)+dt;
+  if(match.watchdogT<1)return;
+  match.watchdogT=0;
+  /* invariant pertandingan: posisi/HP/mana/cooldown selalu angka valid,
+     pemain selalu ada, kristal mati selalu masuk animasi inti */
+  if(!match.player){
+    match.player=match.units.filter(function(u){
+      return u.kind==="hero"&&u.isPlayer;
+    })[0]||match.units.filter(function(u){return u.kind==="hero";})[0]||null;
+    if(match.player)match.player.isPlayer=true;
+  }
+  match.units.forEach(function(u){
+    clampToMap(u);
+    u.maxHp=Math.max(1,finiteNum(u.maxHp,1));
+    u.hp=Math.max(0,Math.min(u.maxHp,finiteNum(u.hp,u.maxHp)));
+    u.maxMana=Math.max(1,finiteNum(u.maxMana,100));
+    u.mana=Math.max(0,Math.min(u.maxMana,finiteNum(u.mana,u.maxMana)));
+    u.atkCd=Math.max(0,finiteNum(u.atkCd,0));
+    u.stunT=Math.max(0,finiteNum(u.stunT,0));
+    u.slowT=Math.max(0,finiteNum(u.slowT,0));
+    u.buffT=Math.max(0,finiteNum(u.buffT,0));
+    if(Array.isArray(u.skillCd))
+      u.skillCd=u.skillCd.map(function(v){return Math.max(0,finiteNum(v,0));});
+    if(u.kind==="minion"&&!isFinite(u.laneDist))
+      u.laneDist=laneProgressAt(LANES[u.lane||1],
+        unitPos(u).x,unitPos(u).z).dist;
+    if(u.kind==="hero"&&!isFinite(u.goalDist))
+      u.goalDist=laneProgressAt(LANES[u.lane||1],
+        unitPos(u).x,unitPos(u).z).dist;
+  });
+  if(match.crystals){
+    for(var ci=0;ci<2;ci++){
+      var cry=match.crystals[ci];
+      if(cry&&(cry.dead||cry.hp<=0)&&!match.over){
+        endMatch(cry.team!==(match.player?match.player.team:0),
+          {crystal:cry});
+        return;
+      }
+    }
+  }
+  if(match.camera&&(!isFinite(match.camera.position.x)||
+     !isFinite(match.camera.position.y)||!isFinite(match.camera.position.z))){
+    var focus=cameraFocusFor(match.player);
+    match.camera.position.set(focus.x,31,focus.z+20.5);
+    match.camera.lookAt(focus.x,0,focus.z-3);
+  }
+  if(typeof musicWatchdog==="function")musicWatchdog(false);
+}
 function matchLoop(ts){
   if(!match||!match.running){
     if(match)match.loopActive=false;
@@ -8365,9 +9180,32 @@ function matchLoop(ts){
   requestAnimationFrame(matchLoop);
   /* dt tidak boleh negatif (timestamp rAF bisa lebih awal dari
      performance.now() saat match dibuat di HP lambat) */
-  var dt=Math.max(0,Math.min(.1,(ts-match.lastTs)/1000||.016));
+  var frameMs=Math.max(1,ts-match.lastTs||16);
+  var dt=Math.max(0,Math.min(.1,frameMs/1000||.016));
   match.lastTs=ts;
   match.frameCount++;
+  /* adaptive performance: HP lambat otomatis menurunkan resolusi
+     render, frekuensi shadow, dan partikel agar pertandingan tetap
+     lancar; perangkat kuat tetap kualitas penuh */
+  match.perfEma=match.perfEma*.94+Math.min(120,frameMs)*.06;
+  match.perfT+=Math.min(2,frameMs/1000);
+  if(match.perfT>2.2){
+    match.perfT=0;
+    if(match.perfEma>31&&match.perfLevel<3){
+      match.perfLevel++;
+      if(renderer3d){
+        var curPr=renderer3d.getPixelRatio?renderer3d.getPixelRatio():1;
+        renderer3d.setPixelRatio(Math.max(.72,curPr*.82));
+        resizeRenderer();
+      }
+    }else if(match.perfEma<17&&match.perfLevel>0){
+      match.perfGoodT+=2.2;
+      if(match.perfGoodT>6){
+        match.perfGoodT=0;match.perfLevel--;
+        if(renderer3d)applyGraphicsQuality();
+      }
+    }else match.perfGoodT=0;
+  }
   /* tab sempat tertidur/terjeda lama (layar mati, pindah aplikasi,
      jank berat): jangan langsung menganggap lawan putus — beri
      kesempatan data yang antre diproses dulu */
@@ -8378,9 +9216,24 @@ function matchLoop(ts){
     if(match.mpGuest)mp.lastSnapAt=wallNow;
   }
   match.lastFrameWall=wallNow;
-  if(renderer3d&&match.frameCount%3===0)renderer3d.shadowMap.needsUpdate=true;
+  if(renderer3d&&match.frameCount%(3+(match.perfLevel||0)*2)===0)renderer3d.shadowMap.needsUpdate=true;
   if(match.paused||match.over){
-    if(match.over)updateFx(dt);
+    if(match.over){
+      var coreSlow=match.coreFx&&match.coreFx.t>.55&&match.coreFx.t<1.5;
+      match.units.forEach(function(u){
+        if(match.coreFx&&u===match.coreFx.crystal)return;
+        u.animT+=dt*(coreSlow?.45:1);
+        if(u.dead)u.deathT=(u.deathT||0)+dt*(coreSlow?.45:1);
+        animateUnit(u,dt*(coreSlow?.45:1));
+        updateHpBar(u);
+      });
+      updateFx(dt*(coreSlow?.5:1));
+      updateCoreDestruction(dt);
+      if(match.decor&&match.decor.fireflies){
+        match.decor.fireflies.rotation.y+=dt*.016;
+        match.decor.fireflies.position.y=Math.sin(performance.now()*.0014)*.35;
+      }
+    }
     renderer3d.render(match.scene,match.camera);
     return;
   }
@@ -8414,6 +9267,7 @@ function matchLoop(ts){
     return;
   }
   match.time+=dt;
+  matchWatchdog(dt);
   match.resumeTimer+=dt;
   if(match.resumeTimer>=2){match.resumeTimer=0;savePlayResume();}
   /* gelombang minion + gold/XP pasif */
@@ -8592,14 +9446,14 @@ function matchLoop(ts){
   if(match.hudTimer>.08){match.hudTimer=0;updateHud(dt);}
   match.minimapTimer+=dt;
   if(match.minimapTimer>.12){match.minimapTimer=0;drawMinimap();}
-  if(match.mpHost&&typeof mp!=="undefined"&&mp&&mp.inMatch){
-    mp.snapTimer+=dt;
-    if(mp.snapTimer>=1/12){mp.snapTimer=0;mpSendSnapshot();}
-    /* tamu dianggap putus hanya kalau benar-benar tidak ada kabar
-       apa pun (input/ping) selama 30 detik */
-    var lastHeard=Math.max(mp.lastInputAt||0,mp.lastDataAt||0);
-    if(lastHeard&&Date.now()-lastHeard>30000)
-      mpGuestLeftMatch("Koneksi teman terputus — heronya diambil alih bot, pertandingan lanjut!");
+  if(typeof mp!=="undefined"&&mp&&mp.inMatch){
+    if(match.mpHost&&mp.connected){
+      mp.snapTimer+=dt;
+      if(mp.snapTimer>=1/12){mp.snapTimer=0;mpSendSnapshot();}
+    }
+    mpConnectionWatchdog();
+    mpDisconnectTick(dt);
+    mpSaveResumeSession(false);
   }
   renderer3d.render(match.scene,match.camera);
 }
@@ -8751,7 +9605,9 @@ function minimapBackground(W){
   }
   /* lane batu cokelat bertekstur paving */
   LANES.forEach(function(lane,li){
-    if(match.activeLanes.indexOf(li)<0&&li!==1)return;
+    /* semua lane digambar sesuai map asli: atas & bawah menyusuri
+       pinggiran, tengah diagonal (di Duel lane pinggir tetap terlihat
+       sebagai jalan map, pertarungannya fokus lane tengah) */
     ctx.strokeStyle="#6a6257";ctx.lineWidth=W*.098;ctx.lineJoin="round";
     ctx.beginPath();
     lane.pts.forEach(function(pt,i){if(i===0)ctx.moveTo(mx(pt.x),mz(pt.z));else ctx.lineTo(mx(pt.x),mz(pt.z));});
@@ -9177,10 +10033,13 @@ $("btn-quit-match").addEventListener("click",function(){
   if(!match||match.over||currentScreen!=="screen-game")return;
   var thisMatch=match;
   askConfirm("Keluar dari pertandingan?",
-    "Pertandingan akan ditinggalkan dan tidak mendapat hadiah. Akunmu tetap tersimpan.",
+    "Pertandingan tetap berjalan tanpa kamu. Di multiplayer hero-mu bertahan dan ditunggu 20 detik untuk sambung lagi dari lobby; lewat dari itu bot mengambil alih dengan nama akun & rank-mu. Tidak mendapat hadiah kalau tidak kembali.",
     "Keluar",function(){
       if(match!==thisMatch||currentScreen!=="screen-game")return;
-      if(typeof mp!=="undefined"&&mp&&mp.inMatch)mpSend({t:"leave"});
+      if(typeof mp!=="undefined"&&mp&&mp.inMatch){
+        mpSaveResumeSession(true);
+        mpSend({t:"leave"});
+      }
       $("pause-overlay").classList.remove("open");
       clearPlayResume();
       allowExplicitPlayExit();
@@ -9210,6 +10069,9 @@ function cleanupMatch(keepMp){
   }
   $("respawn-veil").classList.remove("show");
   $("kill-feed").classList.remove("show");
+  hideCoreBanner();
+  var dcBanner2=$("disconnect-banner");
+  if(dcBanner2)dcBanner2.classList.remove("show");
   if($("active-cluster"))$("active-cluster").innerHTML="";
   if(typeof updateMpConnUI==="function")updateMpConnUI();
 }
@@ -9528,7 +10390,9 @@ function renderMvpBoard(win){
       '<div class="mvp-main">'+
         '<img src="'+(portraits[mvp.hero.id]||"")+'" alt="'+esc(mvp.hero.name)+'">'+
         '<div class="mvp-name"><b>'+esc(mvp.hero.name)+"</b><span>"+
-          esc(mvp.name)+(mvp.isPlayer?" (Kamu)":"")+" · "+
+          esc(mvp.name)+(mvp.isPlayer?" (Kamu)":"")+
+          (mvp.accountRank?" · Rank "+rankOf(mvp.accountRank).cur.name:"")+
+          (mvp.botTakeover?" · Bot pengganti":"")+" · "+
           (mvp.team===0?"Tim Biru":"Tim Merah")+" · Lv "+mvp.level+"</span></div>"+
         '<div class="mvp-score"><b>'+mvpScore(mvp)+"</b><span>SKOR MVP</span></div>"+
       "</div>"+
@@ -9545,7 +10409,9 @@ function renderMvpBoard(win){
       '<div class="mvp-rank">'+(isMvp?ic("crown","#f5c542"):(i+1))+"</div>"+
       '<div class="mvp-hero"><img src="'+(portraits[u.hero.id]||"")+'" alt="'+esc(u.hero.name)+'">'+
         '<div class="who"><b>'+esc(u.hero.name)+(isMvp?" · MVP":"")+"</b>"+
-        "<span>"+esc(u.name)+(u.isPlayer?" (Kamu)":"")+" · Lv "+u.level+"</span>"+
+        "<span>"+esc(u.name)+(u.isPlayer?" (Kamu)":"")+
+          (u.accountRank?" · Rank "+rankOf(u.accountRank).cur.name:"")+
+          (u.botTakeover?" · Bot pengganti":"")+" · Lv "+u.level+"</span>"+
         '<span class="mvp-team '+(u.team===0?"blue":"red")+'">'+
           (u.team===0?"TIM BIRU":"TIM MERAH")+"</span></div></div>"+
       '<div class="mvp-kda"><b>'+u.stats.kills+"/"+u.stats.deaths+"/"+u.stats.assists+
@@ -9615,35 +10481,229 @@ function startMvpConfetti(){
   };
   confettiRaf=requestAnimationFrame(tick);
 }
+/* ===== ANIMASI KRISTAL INTI HANCUR =====
+   Retak -> slow-mo -> ledakan serpihan -> shockwave berlapis ->
+   kamera fokus ke inti -> pemenang -> BARU papan MVP. Berlaku untuk
+   menang/kalah, bot, host, dan tamu multiplayer. */
+function showCoreBanner(kicker,title,sub){
+  var banner=$("core-banner");
+  if(!banner)return;
+  banner.querySelector(".core-kicker").textContent=kicker;
+  $("core-title").textContent=title;
+  $("core-sub").textContent=sub||"";
+  banner.classList.add("show");
+}
+function hideCoreBanner(){
+  var banner=$("core-banner");
+  if(banner)banner.classList.remove("show");
+}
+function beginCoreDestruction(win,crystal){
+  if(!match||match.coreFx)return match?match.coreFx:null;
+  var p=unitPos(crystal);
+  var color=crystal.team===0?"#38bdf8":"#fb4d6d";
+  var winnerTeam=1-crystal.team;
+  match.coreFx={t:0,dur:3.35,win:!!win,team:crystal.team,winnerTeam:winnerTeam,
+    x:p.x,z:p.z,color:color,crystal:crystal,shown:false,
+    exploded:false,shock:false,secondary:false,winnerShown:false,shards:[]};
+  crystal.hp=0;crystal.dead=true;crystal.deathT=0;
+  if(crystal.hpBar)crystal.hpBar.group.visible=false;
+  if(crystal.namePlate)crystal.namePlate.visible=false;
+  clearKeys();
+  closeAllOverlays();
+  $("respawn-veil").classList.remove("show");
+  var dcBanner=$("disconnect-banner");
+  if(dcBanner)dcBanner.classList.remove("show");
+  setMusicFactor(.34);
+  showCoreBanner("KRISTAL INTI "+(crystal.team===0?"BIRU":"MERAH"),
+    "RETAK…","Inti arena tidak bisa bertahan lagi");
+  sfx(92,.75,"sawtooth",.11,46);
+  sfx(1244,.5,"triangle",.055,622);
+  buzz(90);
+  /* siapkan serpihan model kristal untuk beterbangan */
+  var ud=crystal.group.userData;
+  if(ud.crackGroup)ud.crackGroup.visible=true;
+  (ud.shardMeshes||[]).forEach(function(mesh,i){
+    var wp=new THREE.Vector3();
+    mesh.getWorldPosition(wp);
+    var dx=wp.x-p.x,dz=wp.z-p.z;
+    var dl=Math.hypot(dx,dz)||1;
+    match.coreFx.shards.push({mesh:mesh,
+      basePos:mesh.position.clone(),baseRot:mesh.rotation.clone(),
+      vx:dx/dl*(2.2+(i%5)*.75),vz:dz/dl*(2.2+(i%5)*.75),
+      vy:3.4+(i%4)*1.15,spinX:(i%3-1)*2.4,spinZ:(i%4-1.5)*2});
+  });
+  spawnBurst(p.x,4.4,p.z,[color,"#ffffff","#f5c542"],34,5.5,.8,.2,-3);
+  spawnRing(p.x,p.z,color,6.5,.7,3.8);
+  spawnGroundCracks(p.x,p.z,color,8);
+  return match.coreFx;
+}
+function updateCoreDestruction(dt){
+  if(!match||!match.coreFx)return false;
+  var fx=match.coreFx;
+  fx.t+=dt;
+  var crystal=fx.crystal,ud=crystal.group.userData;
+  var reduced=window.matchMedia&&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* kamera sinematik fokus ke inti: mendekat, lalu menarik mundur */
+  var camK=clamp01(fx.t/fx.dur);
+  var camH=fx.t<.62?31-7*clamp01(fx.t/.62):
+    fx.t<2.2?24-5*clamp01((fx.t-.62)/1.58):
+    19+8*clamp01((fx.t-2.2)/1.15);
+  var camBack=fx.t<.62?20.5-4*clamp01(fx.t/.62):
+    fx.t<2.2?16.5-3*clamp01((fx.t-.62)/1.58):
+    13.5+8*clamp01((fx.t-2.2)/1.15);
+  var shakeAmp=reduced?0:(fx.t>.55&&fx.t<1.35?.55:fx.t<.62?.14:.08);
+  match.camera.position.set(
+    Math.max(-MAP_HALF+8,Math.min(MAP_HALF-8,fx.x))+
+      (Math.random()-.5)*shakeAmp,
+    camH,
+    Math.max(-MAP_HALF+8,Math.min(MAP_HALF-4,fx.z+camBack))+
+      (Math.random()-.5)*shakeAmp);
+  match.camera.lookAt(fx.x,2.8,fx.z-2);
+  if(fx.t<.62){
+    /* fase retak: kristal bergetar, cahaya bocor dari retakan */
+    var crackK=clamp01(fx.t/.62);
+    if(ud.crystal){
+      ud.crystal.rotation.y+=dt*(1.2+crackK*3.5);
+      ud.crystal.position.x=(Math.random()-.5)*.13*crackK;
+      ud.crystal.position.z=(Math.random()-.5)*.13*crackK;
+      var swell=1+crackK*.13;
+      ud.crystal.scale.set(swell,swell,swell);
+    }
+    if(ud.crackGroup){
+      ud.crackGroup.visible=true;
+      ud.crackGroup.scale.setScalar(1+crackK*.35);
+      ud.crackGroup.rotation.y+=dt*1.6;
+    }
+    if(ud.innerCore)ud.innerCore.scale.setScalar(1+crackK*.85);
+    if(ud.glowLight)ud.glowLight.intensity=1.1+crackK*2.2;
+    if(Math.random()<dt*22)
+      spawnParticles(fx.x+(Math.random()-.5)*2,4.4,fx.z+(Math.random()-.5)*2,
+        fx.color,2,2.6,.5,.15,1);
+  }else{
+    if(!fx.exploded){
+      fx.exploded=true;
+      showCoreBanner("KRISTAL INTI "+(fx.team===0?"BIRU":"MERAH"),
+        "HANCUR!","Ledakan inti mengguncang seluruh arena");
+      spawnBurst(fx.x,4.6,fx.z,[fx.color,"#ffffff","#f5c542","#f97316"],
+        110,13,1.5,.28,-9);
+      spawnBurst(fx.x,.7,fx.z,[fx.color,"#ffffff"],46,4.5,1.25,.2,5);
+      spawnPulse(fx.x,fx.z,"#f5c542",18,1.25);
+      spawnPulse(fx.x,fx.z,fx.color,13,1.05);
+      spawnRing(fx.x,fx.z,"#ffffff",8,.85,4.2);
+      spawnBeam(fx.x,fx.z,fx.color,17,1.35,1.25);
+      spawnBeam(fx.x,fx.z,"#ffffff",13,.62,1);
+      spawnGroundCracks(fx.x,fx.z,"#f5c542",11);
+      match.shake=reduced?.12:.85;
+      sfx(64,1.15,"sawtooth",.15,32);
+      sfx(1568,.65,"triangle",.075,784);
+      buzz(160);
+      if(ud.mainCrystal)ud.mainCrystal.visible=false;
+      if(ud.innerCore)ud.innerCore.visible=false;
+      if(ud.crackGroup)ud.crackGroup.visible=false;
+      if(ud.beam)ud.beam.visible=false;
+      if(ud.glowLight)ud.glowLight.intensity=3.4;
+    }
+    var boomT=fx.t-.62;
+    /* serpihan beterbangan, berputar, lalu jatuh */
+    fx.shards.forEach(function(sh){
+      sh.mesh.position.x=sh.basePos.x+sh.vx*boomT;
+      sh.mesh.position.z=sh.basePos.z+sh.vz*boomT;
+      sh.mesh.position.y=Math.max(.25,
+        sh.basePos.y+sh.vy*boomT-4.6*boomT*boomT);
+      sh.mesh.rotation.x=sh.baseRot.x+sh.spinX*boomT;
+      sh.mesh.rotation.z=sh.baseRot.z+sh.spinZ*boomT;
+    });
+    if(ud.halo){
+      var haloScale=1+boomT*2.6;
+      ud.halo.scale.set(haloScale,haloScale,1);
+      ud.halo.rotation.z+=dt*2.4;
+    }
+    if(ud.halo2){
+      var halo2Scale=1+boomT*3.4;
+      ud.halo2.scale.set(halo2Scale,halo2Scale,1);
+      ud.halo2.rotation.z-=dt*1.9;
+    }
+    if(ud.orbit)ud.orbit.rotation.y+=dt*4.2;
+    if(ud.glowLight)ud.glowLight.intensity=Math.max(.25,3.4-boomT*1.7);
+    crystal.group.rotation.z=Math.min(.34,boomT*.22)*(fx.team===0?1:-1);
+    crystal.group.position.y=-Math.min(.85,boomT*.42);
+    if(!fx.shock&&fx.t>=1.08){
+      fx.shock=true;
+      spawnPulse(fx.x,fx.z,"#ffffff",22,1.15);
+      spawnRing(fx.x,fx.z,fx.color,15,.95,1.6);
+      spawnBurst(fx.x,2.2,fx.z,[fx.color,"#f5c542","#ffffff"],52,9,1.05,.23,-7);
+      sfx(82,.8,"sawtooth",.11,41);
+    }
+    if(!fx.secondary&&fx.t>=1.62){
+      fx.secondary=true;
+      spawnPulse(fx.x,fx.z,"#f5c542",16,1);
+      spawnBurst(fx.x,.8,fx.z,[fx.color,"#ffffff"],34,3.6,1.15,.18,4.5);
+      spawnBeam(fx.x,fx.z,"#f5c542",10,.7,.85);
+    }
+    if(!fx.winnerShown&&fx.t>=2.42){
+      fx.winnerShown=true;
+      showCoreBanner("PEMENANG",
+        fx.winnerTeam===0?"TIM BIRU MENANG!":"TIM MERAH MENANG!",
+        fx.win?"Kristal musuh hancur — kemenangan untuk timmu!":
+          "Kristal intimu hancur — tim lawan menang.");
+      if(fx.win){
+        var pp=unitPos(match.player);
+        spawnBurst(pp.x,2.4,pp.z,["#f5c542","#ffffff","#4ade80"],44,7,1.05,.22,3);
+        spawnPulse(pp.x,pp.z,"#f5c542",7.5,.9);
+      }
+    }
+  }
+  if(fx.t>=fx.dur&&!fx.shown)finishCoreDestruction();
+  return true;
+}
+function finishCoreDestruction(){
+  if(!match||!match.coreFx||match.coreFx.shown)return;
+  match.coreFx.shown=true;
+  hideCoreBanner();
+  setMusicFactor(1);
+  setMusicMode("lobby");
+  var info=match.resultInfo||{};
+  if(info.win)playAnnouncer("victory",{interrupt:true});
+  else{stopAnnouncer();sfx(196,.8,"sawtooth",.08,98);}
+  if(currentScreen==="screen-game"){
+    $("result-overlay").classList.add("open");
+    if(info.win)startMvpConfetti();
+    if(info.rankUp){
+      sfx(659,.18,"triangle",.09,880);
+      setTimeout(function(){sfx(880,.24,"triangle",.09,1318);},170);
+    }
+  }
+}
 /* akhir pertandingan */
-function endMatch(win){
+function endMatch(win,opts){
   if(!match||match.over)return;
+  opts=opts||{};
   match.over=true;
+  var playerTeam=match.player?match.player.team:0;
+  var crystalTeam=opts.crystal?opts.crystal.team:
+    (opts.crystalTeam!==undefined?opts.crystalTeam:(win?1-playerTeam:playerTeam));
+  var crystal=opts.crystal||(match.crystals&&match.crystals[crystalTeam]);
+  if(crystal){
+    crystal.hp=0;crystal.dead=true;crystal.deathT=0;
+    beginCoreDestruction(win,crystal);
+  }
   if(typeof mp!=="undefined"&&mp&&mp.inMatch&&mp.role==="host"){
     mpSendSnapshot();
-    mpSend({t:"end",winBlue:win===(!!match.player&&match.player.team===0),
-      score:match.score.slice()});
+    mpSend({t:"end",winBlue:crystalTeam===1,crystalTeam:crystalTeam,
+      matchId:mp.matchId||null,score:match.score.slice()});
   }
   clearPlayResume();
-  setMusicMode("lobby"); /* pertandingan selesai: kembali ke musik santai */
+  if(typeof mpClearResumeSession==="function")mpClearResumeSession();
+  /* musik perang mengecil selama animasi inti; lagu lobby mulai
+     setelah animasi selesai dan papan MVP tampil */
   var mode=match.mode;
   var goldReward=Math.round((win?150:70)*mode.goldMult);
   var diamondReward=win?5:2;
   var xpReward=win?90:45;
   var rankChange=mode.id==="ranked"?(win?25:-15):0;
-  if(win){
-    playAnnouncer("victory",{interrupt:true});
-    var p=unitPos(match.crystals[1-(match.player?match.player.team:0)]);
-    spawnBurst(p.x,4,p.z,["#f5c542","#ffffff","#38bdf8","#fb4d6d"],84,12,1.4,.27);
-    spawnPulse(p.x,p.z,"#f5c542",17,1.2);
-    var pp=unitPos(match.player);
-    spawnBurst(pp.x,2.2,pp.z,["#f5c542","#ffffff","#4ade80"],42,7,1.1,.22,3);
-    spawnPulse(pp.x,pp.z,"#f5c542",7,.9);
-    match.shake=.7;
-  }else{
-    stopAnnouncer();
-    sfx(196,.8,"sawtooth",.08,98);
-  }
+  /* ledakan & announcer kemenangan/kekalahan ada di animasi inti,
+     bukan langsung di sini, supaya urutannya selalu sama */
   var oldRankPts=account?account.rankPoints:0;
   if(account&&!match.rewarded){
     match.rewarded=true;
@@ -9666,12 +10726,16 @@ function endMatch(win){
   var title=$("result-title");
   title.textContent=win?"KEMENANGAN!":"KEKALAHAN";
   title.className=win?"win":"lose";
+  $("result-winner").textContent=
+    (crystalTeam===1?"TIM BIRU":"TIM MERAH")+" MENANG · KRISTAL "+
+    (crystalTeam===0?"BIRU":"MERAH")+" HANCUR";
   $("result-sub").textContent=(win?
     "Kristal musuh hancur! Tim "+account.name+" menang di mode "+mode.name+".":
     "Kristalmu hancur di mode "+mode.name+". Ayo coba lagi, "+account.name+"!")+
-    (typeof mp!=="undefined"&&mp&&mp.inMatch?
-      " Skor akhir "+((mp.finalScore||match.score)[0])+"–"+
-      ((mp.finalScore||match.score)[1])+" melawan "+(mp.peerName||"teman")+".":"");
+    (((typeof mp!=="undefined"&&mp&&mp.inMatch)||match.mpPeerName)?
+      " Skor akhir "+(((typeof mp!=="undefined"&&mp&&mp.finalScore)||match.score)[0])+"–"+
+      (((typeof mp!=="undefined"&&mp&&mp.finalScore)||match.score)[1])+
+      " melawan "+((typeof mp!=="undefined"&&mp&&mp.peerName)||match.mpPeerName||"teman")+".":"");
   if(typeof updateRematchUI==="function")updateRematchUI();
   if(typeof updateMpConnUI==="function")updateMpConnUI();
   match.assists=match.player.stats.assists;
@@ -9700,15 +10764,12 @@ function endMatch(win){
       '<div class="rankup-name" style="color:'+newRank.cur.color+'">'+newRank.cur.name+'</div>'+
       '<p>Selamat, '+esc(account.name)+'! Kamu naik dari '+oldRank.cur.name+' ke '+newRank.cur.name+'.</p>';
   }else{banner.className="";banner.innerHTML="";}
-  var finishedMatch=match;
-  setTimeout(function(){
-    if(match===finishedMatch&&match.over&&currentScreen==="screen-game"){
-      $("result-overlay").classList.add("open");
-      if(win)startMvpConfetti();
-      if(rankUp){sfx(659,.18,"triangle",.09,880);
-        setTimeout(function(){sfx(880,.24,"triangle",.09,1318);},170);}
-    }
-  },win?1500:900);
+  match.resultInfo={win:win,rankUp:rankUp,crystalTeam:crystalTeam};
+  if(!match.coreFx){
+    /* penjaga: tanpa kristal pun hasil tetap tampil */
+    match.coreFx={shown:false};
+    finishCoreDestruction();
+  }
 }
 $("btn-result-lobby").addEventListener("click",function(){
   if(!match||!match.over||currentScreen!=="screen-game")return;
@@ -9986,7 +11047,7 @@ $("btn-account-login").addEventListener("click",showLogin);
    dengan pesan jelas. Ada ping/status koneksi dan main lagi bersama. */
 var MP_PREFIX="arena-legenda-kg-";
 var MP_QUEUE_SLOTS=8;
-var mp={active:false,role:null,peer:null,conn:null,code:"",queue:false,
+var mp={active:false,role:null,peer:null,conn:null,pendingConn:null,code:"",queue:false,
   searching:false,connected:false,inMatch:false,inDraft:false,myPick:"arjuna",
   peerName:"",peerRank:0,peerAvatar:"es",hostModeId:null,
   status:"Belum terhubung.",sub:"",statusState:"idle",
@@ -9995,10 +11056,527 @@ var mp={active:false,role:null,peer:null,conn:null,code:"",queue:false,
   queueJoinIndex:0,guestProj:[],lastLevel:1,lastShopKey:"",rainFx:{},
   helloTimer:null,lastErr:"",pingTimer:null,pingMs:null,lastDataAt:0,
   draftSeq:0,lastDraftSeq:0,lastDraftAt:0,draftWaitTimer:null,
-  startWaitTimer:null,rematchMe:false,rematchPeer:false,finalScore:null};
+  startWaitTimer:null,rematchMe:false,rematchPeer:false,finalScore:null,
+  matchId:null,resumeToken:null,hostPeerId:"",queueSlot:0,modeId:null,
+  slotsBlue:null,slotsRed:null,disconnect:null,reconnectTimer:null,
+  reconnectHelloTimer:null,lastResumeSave:0,guestStarted:false,snapSeq:0,
+  gotSnap:false,lastSnapSeq:0};
 function mpSend(obj){
   if(mp.conn&&mp.conn.open){try{mp.conn.send(obj);}catch(e){}}
 }
+/* ===== PEMAIN TERPUTUS: pertandingan lanjut, ditunggu 20 detik =====
+   Hero pemain yang keluar/putus bertahan aman dengan penanda +
+   hitung mundur. Kembali sebelum 20 detik = reconnect ke match yang
+   sama dan kendali kembali ke orangnya. Lewat 20 detik = bot
+   mengambil alih hero itu, TAPI nama akun/hero/rank tetap tampil.
+   Kalau host yang hilang, tamu lanjut sebagai simulasi lokal/host
+   baru dari state terakhir melawan bot (tidak dibuang ke lobby). */
+var MP_DISCONNECT_MS=20000;
+var MP_RESUME_KEY="arenaLegenda3D.mpResume.v1";
+function mpNewMatchIdentity(){
+  mp.matchId="m"+Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+  mp.resumeToken="r"+Math.random().toString(36).slice(2,12)+
+    Math.random().toString(36).slice(2,8);
+  return mp.matchId;
+}
+function mpHostPeerId(){
+  if(mp.hostPeerId)return mp.hostPeerId;
+  if(mp.queue)return MP_PREFIX+"antre-"+(mp.queueSlot||mp.queueJoinIndex||1);
+  if(mp.code)return MP_PREFIX+mp.code.toLowerCase();
+  return "";
+}
+function mpSlotData(slots){
+  return (slots||[]).map(function(slot){
+    return{name:String(slot.name||"Bot").slice(0,16),hero:slot.hero,
+      rank:Math.max(0,+slot.rank||0),avatar:slot.avatar||"es",
+      isPlayer:!!slot.isPlayer,isRemote:!!slot.isRemote,
+      botTakeover:!!slot.botTakeover};
+  });
+}
+function mpRememberSlots(mode,blue,red){
+  mp.modeId=mode?mode.id:mp.modeId;
+  mp.slotsBlue=mpSlotData(blue);
+  mp.slotsRed=mpSlotData(red);
+  if(match){
+    match.mpMatchId=mp.matchId;
+    match.mpPeerName=mp.peerName||match.mpPeerName||"";
+    match.mpPeerRank=mp.peerRank||0;
+  }
+}
+function mpFullState(){
+  if(!match)return null;
+  var state=mpSnapshot();
+  state.full=true;
+  state.modeId=match.mode.id;
+  state.blue=mpSlotData(mp.slotsBlue||[]);
+  state.red=mpSlotData(mp.slotsRed||[]);
+  state.matchId=mp.matchId;
+  state.hostGold=Math.floor(finiteNum(match.gold,0));
+  state.kills=match.kills;state.deaths=match.deaths;state.assists=match.assists;
+  state.itemsOwned=match.itemsOwned.slice();
+  return state;
+}
+function mpApplyFullState(data){
+  if(!match||!data||!Array.isArray(data.units))return false;
+  var wasGuest=!!match.mpGuest;
+  match.mpGuest=true;
+  mp.lastSnapSeq=0;
+  mpApplySnapshot(data);
+  match.mpGuest=wasGuest;
+  if(isFinite(+data.waveTimer))match.waveTimer=Math.max(0,+data.waveTimer);
+  if(mp.role==="host"&&isFinite(+data.hostGold))
+    match.gold=Math.max(0,+data.hostGold);
+  if(Array.isArray(data.itemsOwned))
+    match.itemsOwned=data.itemsOwned.filter(function(id){return !!itemById(id);});
+  if(match.player){
+    match.kills=match.player.stats.kills;
+    match.deaths=match.player.stats.deaths;
+    match.assists=match.player.stats.assists;
+    if(mp.role==="guest")match.itemsOwned=match.player.items.slice();
+  }
+  mpPrepareLocalFields();
+  return true;
+}
+function mpPrepareLocalFields(){
+  if(!match)return;
+  match.units.forEach(function(u){
+    healUnitPos(u);
+    if(u.kind==="minion"){
+      if(!isFinite(u.laneDist))
+        u.laneDist=laneProgressAt(LANES[u.lane||1],unitPos(u).x,unitPos(u).z).dist;
+      if(!isFinite(u.sideOff))u.sideOff=0;
+      if(!u.atk)u.atk=u.range>4?17:22;
+      if(!u.speed)u.speed=4.65;
+      u.atkSpeed=1/MINION_ATTACK_COOLDOWN;
+      u.stuckT=0;u.stuckX=unitPos(u).x;u.stuckZ=unitPos(u).z;
+    }else if(u.kind==="hero"){
+      if(!isFinite(u.goalDist))
+        u.goalDist=laneProgressAt(LANES[u.lane||1],unitPos(u).x,unitPos(u).z).dist;
+      if(!isFinite(u.botGold))u.botGold=match.mode.startGold;
+      if(!Array.isArray(u.skillCd))u.skillCd=[0,0,0];
+      if(!u.activeCd)u.activeCd={};
+      if(!u.stats)u.stats={kills:0,deaths:0,assists:0};
+      u.aiTimer=Math.min(u.aiTimer||.2,.2);
+    }else if(u.kind==="monster"){
+      if(!u.home)u.home={x:unitPos(u).x,z:unitPos(u).z};
+      if(!u.atk)u.atk=u.isBoss?72:42;
+    }else if(u.kind==="cannon"){
+      if(u.lane===undefined||u.lane===null){
+        var bestLane=1,bestD=1e9;
+        LANES.forEach(function(lane,li){
+          var d=laneProgressAt(lane,unitPos(u).x,unitPos(u).z).distToLane;
+          if(d<bestD){bestD=d;bestLane=li;}
+        });
+        u.lane=bestLane;
+      }
+    }
+  });
+  if(!isFinite(match.waveTimer)||match.waveTimer<=0)match.waveTimer=8;
+  if(!isFinite(match.gold))match.gold=match.mode.startGold;
+}
+function mpPrepareLocalSimulation(){
+  if(!match)return;
+  match.mpGuest=false;
+  match.mpLocalTakeover=true;
+  mpPrepareLocalFields();
+  (mp.guestProj||[]).forEach(function(gp){match.scene.remove(gp.mesh);});
+  mp.guestProj=[];mp.rainFx={};
+  match.rains=[];
+}
+function mpDisconnectMarker(u){
+  if(!u)return null;
+  if(u.disconnectMarker)return u.disconnectMarker;
+  var cv=document.createElement("canvas");cv.width=320;cv.height=104;
+  var tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({
+    map:tex,transparent:true,depthTest:false}));
+  sp.scale.set(3.7,1.2,1);sp.position.y=5.15;sp.renderOrder=26;
+  sp.userData.canvas=cv;sp.userData.tex=tex;sp.userData.lastText="";
+  u.group.add(sp);
+  u.disconnectMarker=sp;
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(1.55,.1,8,32),
+    mat("#fb7185",{tex:"crystal",accent:"#ffffff",seed:"perisai-terputus",
+      emissive:"#e11d48",ei:1,transparent:true,opacity:.92}));
+  ring.rotation.x=Math.PI/2;ring.position.y=.34;ring.castShadow=false;
+  u.group.add(ring);
+  u.disconnectRing=ring;
+  return sp;
+}
+function mpUpdateDisconnectMarker(u,remaining){
+  var sp=mpDisconnectMarker(u);
+  if(!sp)return;
+  sp.visible=true;
+  if(u.disconnectRing)u.disconnectRing.visible=true;
+  var text="TERPUTUS "+Math.max(0,Math.ceil(remaining));
+  if(sp.userData.lastText===text)return;
+  sp.userData.lastText=text;
+  var x=sp.userData.canvas.getContext("2d");
+  x.clearRect(0,0,320,104);
+  x.fillStyle="rgba(69,10,10,.92)";
+  x.strokeStyle="#fb7185";x.lineWidth=5;
+  if(x.roundRect){x.beginPath();x.roundRect(8,10,304,84,24);x.fill();x.stroke();}
+  else{x.fillRect(8,10,304,84);x.strokeRect(8,10,304,84);}
+  x.textAlign="center";x.textBaseline="middle";
+  x.font="900 39px Rajdhani,'Segoe UI',sans-serif";
+  x.fillStyle="#ffffff";x.fillText(text,160,53);
+  sp.userData.tex.needsUpdate=true;
+}
+function mpHideDisconnectMarker(u){
+  if(!u)return;
+  if(u.disconnectMarker)u.disconnectMarker.visible=false;
+  if(u.disconnectRing)u.disconnectRing.visible=false;
+}
+function mpShowDisconnectBanner(remaining){
+  var banner=$("disconnect-banner");
+  if(!banner||!mp.disconnect)return;
+  var name=mp.peerName||"Pemain";
+  var rank=mp.peerRank?" · Rank "+rankOf(mp.peerRank).cur.name:"";
+  banner.innerHTML="<b>"+esc(name)+"</b>"+esc(rank)+
+    " terputus — pertandingan tetap berjalan. Bot mengambil alih dalam "+
+    '<span class="dc-count">'+Math.max(0,Math.ceil(remaining))+" detik</span>"+
+    " kalau tidak kembali."+
+    "<small>Nama akun, hero, dan rank "+esc(name)+
+    " tetap dipakai bot pengganti.</small>";
+  banner.classList.add("show");
+}
+function mpHideDisconnectBanner(){
+  var banner=$("disconnect-banner");
+  if(banner)banner.classList.remove("show");
+}
+function mpBeginDisconnect(reason,startedAt){
+  if(!match||match.over||!mp.inMatch)return false;
+  if(mp.disconnect&&mp.disconnect.active)return true;
+  var remote=mpRemoteUnit();
+  if(!remote)return false;
+  var now=Date.now();
+  var start=isFinite(+startedAt)?+startedAt:now;
+  if(start>now)start=now;
+  if(start<now-MP_DISCONNECT_MS)start=now-MP_DISCONNECT_MS;
+  mp.disconnect={active:true,reason:reason||"putus",startedAt:start,
+    deadline:start+MP_DISCONNECT_MS,unitUid:remote.uid,botTaken:false,
+    lastSecond:-1};
+  mp.connected=false;
+  mp.input={mx:0,mz:0,atk:false};mp.atkHeld=false;
+  remote.disconnected=true;
+  remote.disconnectDeadline=mp.disconnect.deadline;
+  remote.moving=false;remote.recallT=0;remote.target=null;
+  match.disconnectUnit=remote;
+  match.mpPeerName=mp.peerName||remote.name;
+  match.mpPeerRank=mp.peerRank||remote.accountRank||0;
+  updateHeroNamePlate(remote);
+  mpUpdateDisconnectMarker(remote,(mp.disconnect.deadline-now)/1000);
+  mpShowDisconnectBanner((mp.disconnect.deadline-now)/1000);
+  var msg=(mp.peerName||remote.name)+" terputus — pertandingan lanjut! "+
+    "Ditunggu 20 detik untuk kembali, setelah itu bot mengambil alih "+
+    "dengan nama akun & rank-nya.";
+  showFeed(msg);toast(msg);
+  sfx(330,.28,"sawtooth",.07,220);
+  updateMpConnUI();
+  if(mp.role==="guest"){
+    /* host hilang: tamu lanjut sekarang juga sebagai simulasi lokal
+       dari state terakhir, sambil mencoba reconnect ke host */
+    mpPrepareLocalSimulation();
+    mpStartReconnectAttempts();
+  }
+  mpSaveResumeSession(true);
+  if(mp.disconnect.deadline<=now)mpBotTakeover();
+  return true;
+}
+function mpClearDisconnect(reconnected){
+  var remote=mpRemoteUnit();
+  if(remote){
+    remote.disconnected=false;
+    remote.disconnectDeadline=0;
+    mpHideDisconnectMarker(remote);
+    updateHeroNamePlate(remote);
+  }
+  mp.disconnect=null;
+  if(match)match.disconnectUnit=null;
+  mpHideDisconnectBanner();
+  mpStopReconnectAttempts();
+  if(reconnected)updateMpConnUI();
+}
+function mpEndMpKeepMatch(){
+  /* sesi jaringan selesai, pertandingan lokal tetap berjalan */
+  mpStopReconnectAttempts();
+  if(mp.inputTimer){clearInterval(mp.inputTimer);mp.inputTimer=null;}
+  mpPingStop();
+  var conn=mp.conn,peer=mp.peer,pending=mp.pendingConn;
+  mp.conn=null;mp.peer=null;mp.pendingConn=null;
+  if(pending&&pending!==conn){try{pending.close();}catch(e){}}
+  if(conn){try{conn.close();}catch(e){}}
+  if(peer){try{peer.destroy();}catch(e){}}
+  mp.active=false;mp.connected=false;mp.inMatch=false;mp.inDraft=false;
+  mp.searching=false;
+  if(match){match.mpHost=false;match.mpGuest=false;}
+  updateMpConnUI();mpRefreshLobbyBtn();
+}
+function mpBotTakeover(){
+  if(!match||!mp.disconnect||mp.disconnect.botTaken)return false;
+  mp.disconnect.botTaken=true;
+  var remote=mpRemoteUnit();
+  var name=mp.peerName||(remote?remote.name:"Pemain");
+  var rank=mp.peerRank||(remote?remote.accountRank:0);
+  if(remote){
+    remote.isRemote=false;
+    remote.disconnected=false;
+    remote.botTakeover=true;
+    remote.name=name;
+    remote.accountRank=rank;
+    remote.aiTimer=.15;remote.retreating=false;remote.target=null;
+    remote.goalDist=laneProgressAt(LANES[remote.lane||1],
+      unitPos(remote).x,unitPos(remote).z).dist;
+    mpHideDisconnectMarker(remote);
+    updateHeroNamePlate(remote);
+    var p=unitPos(remote);
+    spawnPulse(p.x,p.z,"#c084fc",5.5,.8);
+    spawnBurst(p.x,1.6,p.z,["#c084fc","#ffffff","#f5c542"],30,5.5,.8,.18,3);
+  }
+  mp.disconnect=null;
+  if(match)match.disconnectUnit=null;
+  mpHideDisconnectBanner();
+  mpClearResumeSession();
+  var msg=name+" tidak kembali dalam 20 detik — bot mengambil alih "+
+    "heronya, nama akun & rank "+name+" tetap tampil. Pertandingan lanjut!";
+  showFeed(msg);toast(msg);
+  sfx(523,.22,"triangle",.08,784);
+  mpEndMpKeepMatch();
+  return true;
+}
+function mpDisconnectTick(dt){
+  if(!match||match.over||!mp.disconnect||!mp.disconnect.active)return;
+  var remote=mpRemoteUnit();
+  var remaining=(mp.disconnect.deadline-Date.now())/1000;
+  if(remaining<=0){mpBotTakeover();return;}
+  var sec=Math.ceil(remaining);
+  if(sec!==mp.disconnect.lastSecond){
+    mp.disconnect.lastSecond=sec;
+    mpShowDisconnectBanner(remaining);
+    if(remote)mpUpdateDisconnectMarker(remote,remaining);
+  }
+  if(!remote||remote.dead)return;
+  /* hero terputus bertahan aman: diam bila aman, mundur ke base bila
+     ada musuh/cannon dekat atau HP rendah; tidak menyerang sendiri */
+  var p=healUnitPos(remote);
+  var danger=nearestEnemy(remote,11,["hero","cannon"])||
+    remote.hp<remote.maxHp*.55;
+  var base=remote.team===0?BASE_BLUE:BASE_RED;
+  var safeX=base.x+(remote.team===0?7:-7);
+  var safeZ=base.z+(remote.team===0?-7:7);
+  remote.moving=false;
+  if(danger&&dist2d(p,{x:safeX,z:safeZ})>3.2){
+    moveToward(remote,safeX,safeZ,dt,.92);
+  }else if(dist2d(p,base)<13){
+    remote.hp=Math.min(remote.maxHp,remote.hp+remote.maxHp*.025*dt);
+  }
+  if(remote.disconnectRing){
+    remote.disconnectRing.rotation.z+=dt*2.2;
+    var pulse=1+Math.sin(match.time*5)*.07;
+    remote.disconnectRing.scale.set(pulse,pulse,1);
+  }
+  if(Math.random()<dt*5)
+    spawnParticles(p.x+(Math.random()-.5)*1.6,.45,p.z+(Math.random()-.5)*1.6,
+      "#fda4af",1,1.1,.55,.13,2.5);
+}
+function mpConnectionWatchdog(){
+  if(!match||match.over||!mp.inMatch||!mp.connected)return;
+  var now=Date.now();
+  if(mp.role==="host"){
+    var lastHeard=Math.max(mp.lastInputAt||0,mp.lastDataAt||0);
+    var limit=mp.guestStarted?6000:14000;
+    if(lastHeard&&now-lastHeard>limit)
+      mpBeginDisconnect("tidak ada kabar dari tamu",now);
+  }else if(mp.role==="guest"&&match.mpGuest){
+    var lastSnap=Math.max(mp.lastSnapAt||0,mp.lastDataAt||0);
+    var snapLimit=mp.gotSnap?6000:20000;
+    if(lastSnap&&now-lastSnap>snapLimit)
+      mpBeginDisconnect("tidak ada kabar dari host",now);
+  }
+}
+function mpStopReconnectAttempts(){
+  if(mp.reconnectTimer){clearInterval(mp.reconnectTimer);mp.reconnectTimer=null;}
+  if(mp.reconnectHelloTimer){
+    clearInterval(mp.reconnectHelloTimer);mp.reconnectHelloTimer=null;
+  }
+}
+function mpStartReconnectAttempts(){
+  if(mp.role!=="guest"||mp.reconnectTimer)return;
+  mp.reconnectTimer=setInterval(mpTryReconnect,2400);
+  setTimeout(mpTryReconnect,900);
+}
+function mpTryReconnect(){
+  if(!mp.disconnect||!mp.disconnect.active||mp.connected)return;
+  if(Date.now()>=mp.disconnect.deadline){mpBotTakeover();return;}
+  var hostId=mpHostPeerId();
+  if(!hostId||typeof Peer==="undefined")return;
+  if(mp.conn&&mp.conn.open)return;
+  var connect=function(peer){
+    if(!mp.disconnect||mp.connected)return;
+    var conn;
+    try{conn=peer.connect(hostId,{reliable:true});}
+    catch(e){return;}
+    mp.conn=conn;
+    conn.on("data",function(data){
+      if(mp.conn===conn)mpOnData(data,conn);
+    });
+    conn.on("close",function(){if(mp.conn===conn)mp.conn=null;});
+    conn.on("error",function(){if(mp.conn===conn)mp.conn=null;});
+    conn.on("open",function(){
+      if(mp.conn!==conn||!mp.disconnect)return;
+      var hello=function(){
+        if(mp.conn!==conn||!conn.open||mp.connected)return;
+        try{conn.send({t:"hello",v:2,resume:true,matchId:mp.matchId,
+          token:mp.resumeToken,name:account.name,rank:account.rankPoints,
+          avatar:account.avatar,queue:!!mp.queue});}catch(e){}
+      };
+      hello();
+      if(mp.reconnectHelloTimer)clearInterval(mp.reconnectHelloTimer);
+      mp.reconnectHelloTimer=setInterval(hello,2200);
+    });
+  };
+  if(mp.peer&&!mp.peer.destroyed){
+    if(mp.peer.disconnected){try{mp.peer.reconnect();}catch(e){}}
+    connect(mp.peer);
+  }else{
+    mpMakePeer(null,mp.token,function(peer){connect(peer);},
+      function(){},function(){});
+  }
+}
+function mpSaveResumeSession(force){
+  if(!account||!mp.inMatch||!match||match.over||!mp.matchId||!mp.resumeToken)
+    return;
+  var now=Date.now();
+  if(!force&&now-(mp.lastResumeSave||0)<2000)return;
+  mp.lastResumeSave=now;
+  try{
+    saveJSON(MP_RESUME_KEY,{v:1,matchId:mp.matchId,token:mp.resumeToken,
+      role:mp.role,hostPeerId:mpHostPeerId(),code:mp.code||"",
+      queue:!!mp.queue,queueSlot:mp.queueSlot||mp.queueJoinIndex||0,
+      modeId:match.mode.id,peerName:mp.peerName||"",
+      peerRank:mp.peerRank||0,peerAvatar:mp.peerAvatar||"es",
+      myName:account.name,myRank:account.rankPoints,myAvatar:account.avatar,
+      blue:mpSlotData(mp.slotsBlue||[]),red:mpSlotData(mp.slotsRed||[]),
+      lastSeen:now,
+      disconnectAt:mp.disconnect?mp.disconnect.startedAt:null,
+      state:mpFullState()});
+  }catch(e){}
+}
+function mpClearResumeSession(){
+  try{localStorage.removeItem(MP_RESUME_KEY);}catch(e){}
+  mpRefreshResumeBanner();
+}
+function mpLoadResumeSession(){
+  var data=loadJSON(MP_RESUME_KEY);
+  var now=Date.now();
+  var valid=!!(data&&account&&data.v===1&&data.matchId&&data.token&&
+    data.hostPeerId&&data.myName===account.name&&
+    (data.role==="host"||data.role==="guest")&&
+    MODES.some(function(m){return m.id===data.modeId;})&&
+    Array.isArray(data.blue)&&Array.isArray(data.red));
+  if(valid){
+    var deadline=data.disconnectAt?
+      data.disconnectAt+MP_DISCONNECT_MS:
+      (data.lastSeen||0)+MP_DISCONNECT_MS;
+    if(now>deadline)valid=false;
+    data.deadline=deadline;
+  }
+  if(!valid){
+    try{localStorage.removeItem(MP_RESUME_KEY);}catch(e){}
+    return null;
+  }
+  return data;
+}
+function mpRefreshResumeBanner(){
+  var banner=$("mp-resume-banner");
+  if(!banner)return;
+  if(!account||match||draft||playSession.active||mp.inMatch){
+    banner.classList.remove("show");return;
+  }
+  var data=mpLoadResumeSession();
+  if(!data){banner.classList.remove("show");return;}
+  var remain=Math.max(0,Math.ceil((data.deadline-Date.now())/1000));
+  $("mp-resume-text").innerHTML=
+    "Pertandingan multiplayer melawan <b>"+esc(data.peerName||"teman")+
+    "</b> masih berjalan.";
+  $("mp-resume-sub").textContent=
+    "Sambung lagi dalam "+remain+" detik sebelum bot mengambil alih hero-mu. "+
+    "Nama akun, hero, dan rank-mu tetap sama.";
+  banner.classList.add("show");
+}
+function mpResumeFromLobby(){
+  var data=mpLoadResumeSession();
+  if(!data){mpRefreshResumeBanner();toast("Pertandingan itu sudah diambil alih bot.");return;}
+  if(match||draft||playSession.active)return;
+  unlockAudio();
+  mp.active=true;mp.role=data.role;mp.queue=!!data.queue;
+  mp.code=data.code||"";mp.queueSlot=data.queueSlot||0;
+  mp.queueJoinIndex=data.queueSlot||0;
+  mp.hostPeerId=data.hostPeerId;mp.matchId=data.matchId;
+  mp.resumeToken=data.token;mp.peerName=data.peerName||"";
+  mp.peerRank=data.peerRank||0;mp.peerAvatar=data.peerAvatar||"es";
+  mp.modeId=data.modeId;mp.slotsBlue=data.blue;mp.slotsRed=data.red;
+  mp.searching=false;mp.connected=false;mp.inDraft=false;
+  mp.prevMode=mp.prevMode||currentMode;
+  currentMode=modeById(data.modeId);
+  $("mp-resume-banner").classList.remove("show");
+  if(data.role==="guest"){
+    mp.inMatch=true;
+    mp.disconnect={active:true,reason:"kembali dari lobby",
+      startedAt:data.deadline-MP_DISCONNECT_MS,deadline:data.deadline,
+      unitUid:0,botTaken:false,lastSecond:-1};
+    mpSetStatus("Menyambung lagi ke pertandingan…",
+      "Menghubungi host pertandingan yang sama sebelum bot mengambil alih.","wait");
+    mpRender();
+    $("mp-overlay").classList.add("open");
+    mpTryReconnect();
+    mpStartReconnectAttempts();
+    setTimeout(function(){
+      if(mp.inMatch&&!mp.connected&&!match&&Date.now()>=data.deadline){
+        mpClearResumeSession();mpResetSession();
+        mpSetStatus("Bot sudah mengambil alih hero-mu.",
+          "Pertandingan lama lanjut dengan bot memakai nama akun & rank-mu. "+
+          "Tekan PLAY untuk pertandingan baru.","err");
+        mpRender();
+        toast("Bot sudah mengambil alih hero-mu di pertandingan lama.");
+      }
+    },Math.max(500,data.deadline-Date.now()+400));
+    return;
+  }
+  /* host kembali: pulihkan pertandingan dari state terakhir, lalu
+     tunggu tamu reconnect (tamu mencoba menyambung berkala) */
+  mp.inMatch=true;
+  var ok=false;
+  try{ok=startMatch(modeById(data.modeId),data.blue,data.red);}catch(e){ok=false;}
+  if(!ok||!match){
+    mp.inMatch=false;mpResetSession();
+    toast("Pertandingan lama gagal dipulihkan — tekan PLAY untuk main lagi ya.");
+    enterLobby();return;
+  }
+  match.mpHost=true;
+  mpRememberSlots(match.mode,data.blue,data.red);
+  if(data.state)mpApplyFullState(data.state);
+  mpBeginDisconnect("host kembali, menunggu tamu",
+    data.deadline-MP_DISCONNECT_MS);
+  var token=mp.token;
+  var attemptPeer=function(n){
+    if(token!==mp.token||!mp.inMatch)return;
+    mpMakePeer(data.hostPeerId,token,function(peer){
+      mpHostPeerReady(peer);
+      mpSetStatus("Pertandingan dipulihkan — menunggu teman reconnect…",
+        "Hero teman bertahan aman. Kalau tidak kembali dalam hitung mundur, "+
+        "bot mengambil alih dengan nama akun & rank-nya.","wait");
+      mpRender();
+    },function(){
+      if(n<5)setTimeout(function(){attemptPeer(n+1);},1400);
+    },function(){
+      if(n<5)setTimeout(function(){attemptPeer(n+1);},1400);
+    });
+  };
+  attemptPeer(0);
+}
+setInterval(mpRefreshResumeBanner,1000);
+
+
 function mpSetStatus(text,sub,state){
   mp.status=text;if(sub!==undefined)mp.sub=sub;mp.statusState=state||"idle";
   var st=$("mp-status"),sb=$("mp-substatus"),dot=$("mp-dot");
@@ -10078,6 +11656,7 @@ function mpOpen(){
   mpRender();
 }
 function mpDestroyNet(){
+  mpStopReconnectAttempts();
   mpPingStop();
   if(mp.draftWaitTimer){clearTimeout(mp.draftWaitTimer);mp.draftWaitTimer=null;}
   if(mp.startWaitTimer){clearTimeout(mp.startWaitTimer);mp.startWaitTimer=null;}
@@ -10085,8 +11664,9 @@ function mpDestroyNet(){
   if(mp.inputTimer){clearInterval(mp.inputTimer);mp.inputTimer=null;}
   if(mp.joinTimer){clearTimeout(mp.joinTimer);mp.joinTimer=null;}
   if(mp.scanTimer){clearTimeout(mp.scanTimer);mp.scanTimer=null;}
-  var conn=mp.conn,peer=mp.peer;
-  mp.conn=null;mp.peer=null;
+  var conn=mp.conn,peer=mp.peer,pending=mp.pendingConn;
+  mp.conn=null;mp.peer=null;mp.pendingConn=null;
+  if(pending&&pending!==conn){try{pending.close();}catch(e){}}
   if(conn){try{conn.close();}catch(e){}}
   if(peer){try{peer.destroy();}catch(e){}}
 }
@@ -10100,6 +11680,10 @@ function mpResetSession(){
   mp.finalScore=null;
   mp.hostModeId=null;mp.atkHeld=false;mp.input={mx:0,mz:0,atk:false};
   mp.guestProj=[];mp.rainFx={};mp.lastShopKey="";mp.lastErr="";
+  mp.matchId=null;mp.resumeToken=null;mp.hostPeerId="";mp.queueSlot=0;
+  mp.modeId=null;mp.slotsBlue=null;mp.slotsRed=null;mp.disconnect=null;mp.pendingConn=null;
+  mp.guestStarted=false;mp.gotSnap=false;mp.lastSnapSeq=0;mp.snapSeq=0;
+  mpHideDisconnectBanner();
   if(mp.prevMode){currentMode=mp.prevMode;mp.prevMode=null;
     if(currentScreen==="screen-lobby")refreshLobby();}
   mp.status="Belum terhubung.";
@@ -10172,11 +11756,27 @@ function mpMakePeer(id,token,onOpen,onUnavailable,onError){
   return peer;
 }
 function mpSetupConn(conn){
-  conn.on("data",function(data){if(mp.conn===conn)mpOnData(data);});
+  conn.on("data",function(data){
+    if(mp.conn===conn||mp.pendingConn===conn)mpOnData(data,conn);
+  });
   conn.on("close",function(){mpOnConnClose(conn);});
   conn.on("error",function(){mpOnConnClose(conn);});
 }
 function mpHostAccept(conn){
+  if(mp.inMatch&&match&&!match.over&&
+     ((mp.disconnect&&mp.disconnect.active)||!mp.connected)){
+    /* calon reconnect ke pertandingan yang sama: tunggu hello resume
+       berisi matchId+token yang cocok sebelum diterima */
+    mp.pendingConn=conn;
+    mpSetupConn(conn);
+    setTimeout(function(){
+      if(mp.pendingConn===conn&&mp.conn!==conn){
+        mp.pendingConn=null;
+        try{conn.close();}catch(e){}
+      }
+    },12000);
+    return;
+  }
   if(mp.conn&&(mp.connected||mp.inMatch)){
     conn.on("open",function(){
       try{conn.send({t:"full"});}catch(e){}
@@ -10213,6 +11813,7 @@ function mpGenCode(){
 }
 function mpCreateRoom(){
   if(mp.active||!account)return;
+  mpClearResumeSession();
   if(typeof Peer==="undefined"){mpSetStatus("Multiplayer belum bisa dimuat.","Butuh internet untuk memuat koneksi multiplayer.","err");mpRender();return;}
   var token=++mp.token;
   mp.active=true;mp.role="host";mp.queue=false;mp.searching=false;mp.connected=false;
@@ -10260,6 +11861,7 @@ function mpConnectAsGuest(remoteId,token,onFail){
 }
 function mpJoinRoom(){
   if(mp.active||!account)return;
+  mpClearResumeSession();
   if(typeof Peer==="undefined"){mpSetStatus("Multiplayer belum bisa dimuat.","Butuh internet untuk memuat koneksi multiplayer.","err");mpRender();return;}
   var code=($("mp-join-code").value||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
   if(code.length<4){toast("Isi kode room dari temanmu dulu ya.");return;}
@@ -10284,6 +11886,7 @@ function mpJoinRoom(){
 }
 function mpQueueSearch(){
   if(mp.active||!account)return;
+  mpClearResumeSession();
   if(typeof Peer==="undefined"){mpSetStatus("Multiplayer belum bisa dimuat.","Butuh internet untuk memuat koneksi multiplayer.","err");mpRender();return;}
   var token=++mp.token;
   mp.active=true;mp.queue=true;mp.searching=true;mp.role=null;mp.connected=false;
@@ -10374,6 +11977,7 @@ function playSearchStopTimer(){
 }
 function startPlayFlow(){
   if(!account){toast("Login / buat akun dulu ya.");return false;}
+  mpClearResumeSession();
   if(playSearch||playSession.active||draft||match||matchmaking)return false;
   if(mp.active){
     /* multiplayer sudah aktif (room/antrean/terhubung): buka popupnya */
@@ -10475,9 +12079,43 @@ function cancelPlaySearch(){
   if(ok)toast("Pencarian pemain online dibatalkan. Kamu kembali ke lobby.");
   return ok;
 }
-function mpOnData(data){
+function mpOnData(data,conn){
   if(!data||typeof data!=="object"||typeof data.t!=="string")return;
   mp.lastDataAt=Date.now();
+  if(data.t==="hello"&&mp.role==="host"&&data.resume){
+    var resumeOk=!!(mp.inMatch&&match&&!match.over&&mp.matchId&&
+      data.matchId===mp.matchId&&data.token===mp.resumeToken&&
+      String(data.name||"").slice(0,16)===(mp.peerName||"")&&
+      (!mp.disconnect||Date.now()<mp.disconnect.deadline));
+    if(!resumeOk){
+      if(conn){
+        try{conn.send({t:"resumeReject",
+          msg:"Pertandingan itu sudah diambil alih bot."});}catch(e){}
+        setTimeout(function(){try{conn.close();}catch(e){}},300);
+        if(mp.pendingConn===conn)mp.pendingConn=null;
+      }
+      return;
+    }
+    if(conn){mp.conn=conn;mp.pendingConn=null;}
+    mp.connected=true;mp.searching=false;mp.guestStarted=false;
+    mp.peerRank=Math.max(0,+data.rank||mp.peerRank||0);
+    mp.peerAvatar=avatarById(data.avatar).id;
+    mpClearDisconnect(true);
+    mpSend({t:"welcome",v:2,resume:true,matchId:mp.matchId,
+      name:account.name,rank:account.rankPoints,avatar:account.avatar,
+      modeId:match.mode.id});
+    mpSend({t:"resumeState",matchId:mp.matchId,modeId:match.mode.id,
+      blue:mpSlotData(mp.slotsBlue||[]),red:mpSlotData(mp.slotsRed||[]),
+      state:mpFullState()});
+    mpPingStart();
+    mp.lastInputAt=Date.now();mp.snapTimer=1;
+    var backMsg=(mp.peerName||"Teman")+" kembali! Kendali hero kembali ke orangnya.";
+    showFeed(backMsg);toast(backMsg);
+    sfx(880,.16,"triangle",.08,1318);
+    mpSaveResumeSession(true);
+    updateMpConnUI();
+    return;
+  }
   if(data.t==="hello"&&mp.role==="host"){
     if(mp.connected){
       /* hello ulang dari tamu yang sama: balas welcome saja,
@@ -10509,6 +12147,58 @@ function mpOnData(data){
       toast(mp.peerName+" masuk! Tekan MULAI DRAFT untuk ban & pilih hero.");
     }
     mpRender();
+  }else if(data.t==="welcome"&&mp.role==="guest"&&data.resume){
+    mp.peerName=String(data.name||mp.peerName||"Host").slice(0,16);
+    mp.peerRank=Math.max(0,+data.rank||mp.peerRank||0);
+    mp.peerAvatar=avatarById(data.avatar).id;
+    if(MODES.some(function(m){return m.id===data.modeId;}))
+      mp.hostModeId=data.modeId;
+    mp.connected=true;mp.searching=false;mp.inMatch=true;
+    if(mp.helloTimer){clearInterval(mp.helloTimer);mp.helloTimer=null;}
+    mpStopReconnectAttempts();
+    mpClearDisconnect(true);
+    mpPingStart();
+    toast("Tersambung lagi ke pertandingan yang sama!");
+    updateMpConnUI();
+  }else if(data.t==="resumeReject"&&mp.role==="guest"){
+    mpStopReconnectAttempts();
+    if(match&&mp.disconnect){
+      /* host menolak karena bot sudah mengambil alih di sisi host;
+         di sisi tamu pertandingan lokal lanjut dan bot mengambil
+         alih hero host pada hitung mundur yang sama */
+      toast(data.msg||"Pertandingan itu sudah diambil alih bot.");
+    }else{
+      mpClearResumeSession();mpResetSession();
+      mpSetStatus("Bot sudah mengambil alih hero-mu.",
+        "Pertandingan lama lanjut dengan bot memakai nama akun & rank-mu. "+
+        "Tekan PLAY untuk pertandingan baru.","err");
+      mpRender();
+      toast("Bot sudah mengambil alih hero-mu di pertandingan lama.");
+    }
+  }else if(data.t==="resumeState"&&mp.role==="guest"){
+    if(data.matchId&&mp.matchId&&data.matchId!==mp.matchId)return;
+    mp.inMatch=true;mp.connected=true;
+    mpStopReconnectAttempts();
+    mpClearDisconnect(true);
+    if(!match){
+      mpGuestStart({modeId:data.modeId,blue:data.blue,red:data.red,
+        matchId:data.matchId,token:mp.resumeToken,
+        hostPeerId:mpHostPeerId(),queue:mp.queue,code:mp.code,
+        queueSlot:mp.queueSlot});
+    }
+    if(match){
+      match.mpGuest=true;match.mpLocalTakeover=false;
+      if(data.state)mpApplyFullState(data.state);
+      match.mpGuest=true;
+      mp.gotSnap=true;mp.lastSnapAt=Date.now();mp.lastDataAt=Date.now();
+      if(mp.inputTimer)clearInterval(mp.inputTimer);
+      mp.inputTimer=setInterval(mpSendInput,50);
+      mpSend({t:"started"});
+      mpSendInput();
+      mpSaveResumeSession(true);
+      showFeed("Kamu kembali ke pertandingan yang sama — kendali hero kembali ke kamu!");
+      updateMpConnUI();
+    }
   }else if(data.t==="welcome"&&mp.role==="guest"){
     if(mp.connected)return;
     mp.peerName=String(data.name||"Host").slice(0,16);
@@ -10661,9 +12351,11 @@ function mpOnData(data){
   }else if(data.t==="kill"&&mp.role==="guest"&&mp.inMatch){
     mpShowKill(data);
   }else if(data.t==="end"&&mp.role==="guest"&&mp.inMatch){
+    if(data.matchId&&mp.matchId&&data.matchId!==mp.matchId)return;
     if(Array.isArray(data.score))
       mp.finalScore=[+data.score[0]||0,+data.score[1]||0];
-    if(match&&!match.over)endMatch(!data.winBlue);
+    if(match&&!match.over)endMatch(!data.winBlue,
+      {crystalTeam:data.crystalTeam});
   }else if(data.t==="leave"){
     mpPeerLeft();
   }
@@ -10696,9 +12388,7 @@ function mpPeerLeft(){
     mp.connected=false;return;
   }
   if(mp.inMatch&&match&&!match.over){
-    if(mp.role==="host")
-      mpGuestLeftMatch((mp.peerName||"Teman")+" keluar — heronya diambil alih bot, pertandingan lanjut!");
-    else mpHostGone("Host keluar dari pertandingan. Kamu kembali ke lobby.");
+    mpBeginDisconnect("keluar dari pertandingan",Date.now());
     return;
   }
   if(mp.inMatch&&match&&match.over){
@@ -10732,10 +12422,8 @@ function mpOnConnClose(conn){
     mpPeerLeftAtResult("Koneksi lawan terputus. Main lagi bersama tidak tersedia.");
     return;
   }
-  if(mp.inMatch&&match){
-    if(mp.role==="host")
-      mpGuestLeftMatch("Koneksi teman terputus — heronya diambil alih bot, pertandingan lanjut!");
-    else mpHostGone("Koneksi ke host terputus. Kamu kembali ke lobby.");
+  if(mp.inMatch&&match&&!match.over){
+    mpBeginDisconnect("koneksi terputus",Date.now());
     return;
   }
   if(mp.queue&&mp.searching&&mp.role==="guest"&&!mp.connected){
@@ -10758,14 +12446,14 @@ function mpOnConnClose(conn){
   mpRender();
 }
 function mpGuestLeftMatch(msg){
-  var u=mpRemoteUnit();
-  if(u){u.isRemote=false;u.aiTimer=.2;u.retreating=false;}
-  if(match)match.mpHost=false;
-  mpResetSession();
-  showFeed(msg);
-  toast(msg);
+  /* jalur lama dipertahankan sebagai alias masa tunggu 20 detik */
+  if(match&&!match.over){mpBeginDisconnect(msg,Date.now());return;}
+  showFeed(msg);toast(msg);
 }
 function mpHostGone(msg){
+  /* host hilang tidak lagi membuang tamu ke lobby: tamu lanjut dari
+     state terakhir, hero host ditunggu 20 detik lalu diambil bot */
+  if(match&&!match.over){mpBeginDisconnect(msg,Date.now());return;}
   allowExplicitPlayExit();
   cleanupMatch();
   enterLobby();
@@ -10879,7 +12567,13 @@ function mpHostStartDraft(){
     avatar:mp.peerAvatar||"es",kind:"guest"}].concat(
     enemyNames.map(function(n){return{name:n,kind:"bot"};}));
   mp.inDraft=true;mp.draftSeq=0;mp.rematchMe=false;mp.rematchPeer=false;
-  mpSend({t:"draftStart",v:2,modeId:mode.id,blue:blueMeta,red:redMeta});
+  mpNewMatchIdentity();
+  mp.hostPeerId=mp.queue?MP_PREFIX+"antre-"+(mp.queueJoinIndex||1):
+    MP_PREFIX+mp.code.toLowerCase();
+  mp.queueSlot=mp.queueJoinIndex||0;
+  mpSend({t:"draftStart",v:2,modeId:mode.id,blue:blueMeta,red:redMeta,
+    matchId:mp.matchId,token:mp.resumeToken,hostPeerId:mp.hostPeerId,
+    queue:!!mp.queue,code:mp.code||"",queueSlot:mp.queueSlot});
   $("mp-overlay").classList.remove("open");
   if(playSearch){playSearchStopTimer();playSearch=null;}
   var ok=startDraft(null,null,{online:true,isHost:true,modeId:mode.id,
@@ -10912,6 +12606,12 @@ function mpGuestStartDraft(data){
   currentMode=mode;mp.hostModeId=mode.id;
   mp.inDraft=true;mp.lastDraftSeq=0;mp.lastDraftAt=Date.now();
   mp.rematchMe=false;mp.rematchPeer=false;
+  if(data.matchId)mp.matchId=data.matchId;
+  if(data.token)mp.resumeToken=data.token;
+  if(data.hostPeerId)mp.hostPeerId=data.hostPeerId;
+  if(data.queue!==undefined)mp.queue=!!data.queue;
+  if(data.code)mp.code=data.code;
+  if(data.queueSlot)mp.queueSlot=data.queueSlot;
   if(playSearch){playSearchStopTimer();playSearch=null;}
   $("mp-overlay").classList.remove("open");
   $("result-overlay").classList.remove("open");
@@ -10928,10 +12628,14 @@ function mpGuestStartDraft(data){
 function mpStartMatchFromDraft(mode,blue,red){
   mp.inMatch=true;mp.inDraft=false;mp.searching=false;mp.guestStarted=false;
   mp.rematchMe=false;mp.rematchPeer=false;mp.finalScore=null;
+  if(!mp.matchId)mpNewMatchIdentity();
+  if(!mp.hostPeerId)mp.hostPeerId=mpHostPeerId();
+  mpRememberSlots(mode,blue,red);
   clearPlayResume();
-  mpSend({t:"start",v:2,modeId:mode.id,
-    blue:blue.map(function(s){return{name:s.name,hero:s.hero};}),
-    red:red.map(function(s){return{name:s.name,hero:s.hero};})});
+  mpSend({t:"start",v:2,modeId:mode.id,matchId:mp.matchId,
+    token:mp.resumeToken,hostPeerId:mp.hostPeerId,queue:!!mp.queue,
+    code:mp.code||"",queueSlot:mp.queueSlot||mp.queueJoinIndex||0,
+    blue:mpSlotData(blue),red:mpSlotData(red)});
   mpSetStatus("Pertandingan multiplayer melawan "+(mp.peerName||"teman")+" dimulai.",
     "Slot kosong diisi bot. Selamat bertarung!","ok");
   /* jeda sangat singkat supaya tamu menerima perintah mulai dan kedua
@@ -10939,15 +12643,22 @@ function mpStartMatchFromDraft(mode,blue,red){
   setTimeout(function(){
     if(!mp.inMatch||mp.role!=="host")return;
     if(!mp.connected){
-      /* tamu putus tepat sebelum mulai: slotnya jadi bot, lanjut sendiri */
-      red.forEach(function(s){if(s.isRemote)s.isRemote=false;});
-      mp.inMatch=false;
-      mpResetSession();
-      var startedBot=false;
-      try{startedBot=startMatch(mode,blue,red);}catch(e){startedBot=false;}
-      if(startedBot)toast("Teman terputus sebelum mulai — slotnya digantikan bot, pertandingan lanjut!");
-      else{allowExplicitPlayExit();enterLobby();
-        toast("Pertandingan gagal dimulai — coba tekan PLAY lagi ya.");}
+      /* tamu putus tepat sebelum mulai: pertandingan tetap dimulai,
+         heronya bertahan aman dan ditunggu 20 detik untuk reconnect;
+         lewat dari itu bot mengambil alih dengan nama akunnya */
+      var startedHold=false;
+      try{startedHold=startMatch(mode,blue,red);}catch(e){startedHold=false;}
+      if(startedHold&&match){
+        match.mpHost=true;
+        mpRememberSlots(mode,blue,red);
+        mp.lastInputAt=Date.now();mp.lastDataAt=Date.now();
+        mpBeginDisconnect("putus sebelum pertandingan mulai",Date.now());
+        toast("Teman terputus sebelum mulai — heronya ditunggu 20 detik, pertandingan lanjut!");
+      }else{
+        mp.inMatch=false;mpResetSession();
+        allowExplicitPlayExit();enterLobby();
+        toast("Pertandingan gagal dimulai — coba tekan PLAY lagi ya.");
+      }
       return;
     }
     var ok=false;
@@ -10963,6 +12674,8 @@ function mpStartMatchFromDraft(mode,blue,red){
       return;
     }
     match.mpHost=true;
+    mpRememberSlots(mode,blue,red);
+    mpSaveResumeSession(true);
     match.mpWaitUntil=Date.now()+9000;
     mp.lastInputAt=Date.now();mp.lastDataAt=Date.now();mp.snapTimer=1;
     mp.input={mx:0,mz:0,atk:false};
@@ -10979,8 +12692,7 @@ function mpDraftGuestLeft(msg){
   var guestName=slot?slot.name:(mp.peerName||"Teman");
   if(slot){
     slot.isRemote=false;
-    if(slot.name.indexOf("(Bot)")<0)
-      slot.name=(slot.name+" (Bot)").slice(0,16);
+    slot.botTakeover=true; /* nama akun & rank tetap tampil */
   }
   draft.online=false;draft.isHost=false;
   draft.hoverHero=null;draft.remoteSlot=null;
@@ -11165,13 +12877,24 @@ function mpGuestStart(data){
   currentMode=mode;
   mp.inMatch=true;mp.inDraft=false;mp.searching=false;
   mp.rematchMe=false;mp.rematchPeer=false;mp.finalScore=null;
+  if(data.matchId)mp.matchId=data.matchId;
+  if(data.token)mp.resumeToken=data.token;
+  if(data.hostPeerId)mp.hostPeerId=data.hostPeerId;
+  if(data.queue!==undefined)mp.queue=!!data.queue;
+  if(data.code)mp.code=data.code;
+  if(data.queueSlot)mp.queueSlot=data.queueSlot;
   clearPlayResume();
   var blue=data.blue.map(function(s,i){
-    return{name:String(s.name||"Bot").slice(0,16),hero:s.hero,isRemote:i===0};
+    return{name:String(s.name||"Bot").slice(0,16),hero:s.hero,
+      rank:Math.max(0,+s.rank||0),avatar:s.avatar||"es",isRemote:i===0,
+      botTakeover:!!s.botTakeover};
   });
   var red=data.red.map(function(s,i){
-    return{name:String(s.name||"Bot").slice(0,16),hero:s.hero,isPlayer:i===0};
+    return{name:String(s.name||"Bot").slice(0,16),hero:s.hero,
+      rank:Math.max(0,+s.rank||0),avatar:s.avatar||"es",isPlayer:i===0,
+      botTakeover:!!s.botTakeover};
   });
+  mpRememberSlots(mode,blue,red);
   $("mp-overlay").classList.remove("open");
   var ok=false;
   try{ok=startMatch(mode,blue,red);}catch(e){ok=false;}
@@ -11185,6 +12908,8 @@ function mpGuestStart(data){
     return;
   }
   match.mpGuest=true;
+  mpRememberSlots(mode,blue,red);
+  mpSaveResumeSession(true);
   mp.lastSnapAt=Date.now();mp.lastDataAt=Date.now();
   mp.gotSnap=false;mp.lastSnapSeq=0;mp.atkHeld=false;
   mp.guestProj=[];mp.rainFx={};
@@ -11227,7 +12952,7 @@ function mpSendInput(){
 }
 function updateRemotePlayer(dt){
   var u=mpRemoteUnit();
-  if(!u||u.dead)return;
+  if(!u||u.dead||u.disconnected)return;
   var mx=finiteNum(mp.input.mx,0),mz=finiteNum(mp.input.mz,0);
   var len=Math.hypot(mx,mz);
   if(isFinite(len)&&len>.12){
@@ -11252,7 +12977,7 @@ function updateRemotePlayer(dt){
 }
 function mpRemoteAction(data){
   var u=mpRemoteUnit();
-  if(!u||!match||match.over)return;
+  if(!u||!match||match.over||u.disconnected)return;
   if(data.t==="skill"){
     var idx=+data.index;
     if(idx>=0&&idx<=2&&!u.dead)castSkill(u,idx);
@@ -11293,10 +13018,34 @@ function mpSnapshot(){
     /* posisi disembuhkan sebelum dikirim: snapshot tidak pernah
        membawa NaN/Infinity ke HP tamu */
     var p=healUnitPos(u),extra=null;
-    if(u.kind==="hero")extra=[u.hero.id,u.stats.kills,u.stats.deaths,u.stats.assists,u.items.slice()];
-    else if(u.kind==="monster")extra=u.monsterType||"wolf";
-    else if(u.kind==="minion")extra=[u.range>4?1:0,u.lane];
-    else if(u.kind==="cannon")extra=u.lane;
+    if(u.kind==="hero")extra=[u.hero.id,u.stats.kills,u.stats.deaths,u.stats.assists,
+      u.items.slice(),Math.floor(finiteNum(u.botGold,0)),
+      u.skillCd.map(function(v){return mpRound(Math.max(0,finiteNum(v,0)),2);}),
+      u.activeCd||{},u.lane,u.laneOffset||0,mpRound(finiteNum(u.goalDist,0)),
+      Math.floor(finiteNum(u.xp,0)),u.accountRank||0,u.name,
+      u.disconnected?1:0,u.botTakeover?1:0,
+      mpRound(finiteNum(u.atk,0),2),mpRound(finiteNum(u.speed,0),2),
+      mpRound(finiteNum(u.baseAtk,0),2),finiteNum(u.baseMaxHp,0),
+      finiteNum(u.baseMaxMana,0),mpRound(finiteNum(u.def,0),3),
+      mpRound(finiteNum(u.regen,0),2),mpRound(finiteNum(u.lifesteal,0),3),
+      mpRound(finiteNum(u.skillPowerMult,1),3),mpRound(finiteNum(u.critChance,.14),3),
+      mpRound(finiteNum(u.critDmg,1.65),2),mpRound(finiteNum(u.cdr,0),3),
+      mpRound(finiteNum(u.pen,0),3),mpRound(finiteNum(u.tenacity,0),3),
+      mpRound(finiteNum(u.reflect,0),3),mpRound(finiteNum(u.manaRegen,0),2),
+      mpRound(Math.max(0,finiteNum(u.buffT,0)),2),
+      mpRound(Math.max(0,finiteNum(u.stunT,0)),2),
+      mpRound(Math.max(0,finiteNum(u.slowT,0)),2),
+      mpRound(Math.max(0,finiteNum(u.rageT,0)),2)];
+    else if(u.kind==="monster")extra=[u.monsterType||"wolf",
+      u.home?mpRound(u.home.x):mpRound(p.x),u.home?mpRound(u.home.z):mpRound(p.z),
+      finiteNum(u.atk,0),u.goldValue||0,u.xpValue||0,u.name,u.isBoss?1:0,
+      mpRound(Math.max(0,finiteNum(u.respawnT,0)))];
+    else if(u.kind==="minion")extra=[u.range>4?1:0,u.lane,
+      mpRound(finiteNum(u.laneDist,0)),mpRound(finiteNum(u.sideOff,0),2),
+      finiteNum(u.atk,0),mpRound(finiteNum(u.speed,4.65),2),
+      u.goldValue||0,u.xpValue||0];
+    else if(u.kind==="cannon")extra=[u.lane];
+    else if(u.kind==="crystal")extra=[u.team];
     return[u.uid,u.kind,u.team,mpRound(p.x),mpRound(p.z),mpRound(finiteNum(u.facing,0),2),
       Math.ceil(finiteNum(u.hp,0)),finiteNum(u.maxHp,1),u.dead?1:0,u.moving?1:0,
       u.animKind||"idle",mpRound(finiteNum(u.animT,0),2),
@@ -11304,9 +13053,15 @@ function mpSnapshot(){
       mpRound(Math.max(0,finiteNum(u.respawnT,0))),extra];
   });
   mp.snapSeq=(mp.snapSeq||0)+1;
-  return{t:"snap",seq:mp.snapSeq,time:mpRound(Math.max(0,finiteNum(match.time,0)),2),
+  return{t:"snap",seq:mp.snapSeq,matchId:mp.matchId||null,
+    time:mpRound(Math.max(0,finiteNum(match.time,0)),2),
     score:match.score.slice(),
     firstBlood:!!match.firstBlood,
+    waveTimer:mpRound(Math.max(0,finiteNum(match.waveTimer,0)),2),
+    hostGold:Math.floor(finiteNum(match.gold,0)),
+    disconnect:mp.disconnect&&mp.disconnect.active?{
+      name:mp.peerName||"",remaining:Math.max(0,
+        Math.ceil((mp.disconnect.deadline-Date.now())/1000))}:null,
     gold:remote?Math.floor(finiteNum(remote.botGold,0)):0,
     player:remote?{cd:remote.skillCd.map(function(v){return mpRound(Math.max(0,finiteNum(v,0)),2);}),
       activeCd:remote.activeCd,speed:mpRound(finiteNum(remote.speed,4),2),
@@ -11336,8 +13091,14 @@ function mpCreateGuestMinion(a){
   u.uid=a[0];
   if(match.nextUid<=u.uid)match.nextUid=u.uid+1;
   u.hp=u.maxHp=a[7]||460;
-  u.atk=ranged?17:22;u.def=.05;u.speed=4.65;u.range=ranged?7.5:2.2;
+  u.atk=finiteNum(extra[4],ranged?17:22);u.def=.05;
+  u.speed=finiteNum(extra[5],4.65);u.range=ranged?7.5:2.2;
+  u.atkSpeed=1/MINION_ATTACK_COOLDOWN;
   u.radius=.62;u.lane=extra[1];u.name=ranged?"Minion Pemanah":"Minion";
+  u.laneDist=isFinite(+extra[2])?+extra[2]:
+    laneProgressAt(LANES[u.lane],a[3],a[4]).dist;
+  u.sideOff=finiteNum(extra[3],0);
+  u.goldValue=extra[6]||(ranged?42:36);u.xpValue=extra[7]||34;
   u.facing=a[5];group.rotation.y=u.facing;
   u.hpBar=makeHpBar(1.55,2.3);
   group.add(u.hpBar.group);
@@ -11346,6 +13107,7 @@ function mpCreateGuestMinion(a){
 }
 function mpApplySnapshot(data){
   if(!match||!match.mpGuest||!Array.isArray(data.units))return;
+  if(data.matchId&&mp.matchId&&data.matchId!==mp.matchId)return;
   mp.lastSnapAt=Date.now();
   mp.gotSnap=true;
   /* snapshot lama/antre dari pertandingan sebelumnya diabaikan */
@@ -11361,6 +13123,8 @@ function mpApplySnapshot(data){
   }
   match.firstBlood=!!data.firstBlood;
   match.gold=Math.max(0,finiteNum(data.gold,match.gold||0));
+  if(isFinite(+data.waveTimer))match.waveTimer=Math.max(0,+data.waveTimer);
+  var deadCrystal=null;
   var byUid={};
   match.units.forEach(function(u){byUid[u.uid]=u;});
   var seen={};
@@ -11408,9 +13172,62 @@ function mpApplySnapshot(data){
     u.mana=finiteNum(a[13],u.mana);u.maxMana=Math.max(1,finiteNum(a[14],u.maxMana));
     u.respawnT=Math.max(0,finiteNum(a[15],0));
     if(u.kind==="hero"&&Array.isArray(a[16])){
-      u.stats.kills=a[16][1]||0;u.stats.deaths=a[16][2]||0;u.stats.assists=a[16][3]||0;
-      if(Array.isArray(a[16][4]))u.items=a[16][4].filter(function(id){return !!itemById(id);});
+      var ex=a[16];
+      u.stats.kills=ex[1]||0;u.stats.deaths=ex[2]||0;u.stats.assists=ex[3]||0;
+      if(Array.isArray(ex[4]))u.items=ex[4].filter(function(id){return !!itemById(id);});
+      if(isFinite(+ex[5]))u.botGold=Math.max(0,+ex[5]);
+      if(Array.isArray(ex[6])&&!u.isPlayer)
+        u.skillCd=[0,1,2].map(function(i){return Math.max(0,finiteNum(ex[6][i],0));});
+      if(ex[7]&&typeof ex[7]==="object"&&!u.isPlayer)u.activeCd=ex[7];
+      if(isFinite(+ex[8]))u.lane=+ex[8];
+      if(isFinite(+ex[9]))u.laneOffset=+ex[9];
+      if(isFinite(+ex[10]))u.goalDist=+ex[10];
+      if(isFinite(+ex[11]))u.xp=Math.max(0,+ex[11]);
+      if(isFinite(+ex[12]))u.accountRank=Math.max(0,+ex[12]);
+      if(typeof ex[13]==="string"&&ex[13]&&!u.isPlayer)u.name=ex[13].slice(0,16);
+      var wasDisconnected=!!u.disconnected;
+      u.disconnected=!!ex[14];
+      u.botTakeover=!!ex[15];
+      if(u.disconnected!==wasDisconnected||u.botTakeover)updateHeroNamePlate(u);
+      if(isFinite(+ex[16])&&+ex[16]>0)u.atk=+ex[16];
+      if(isFinite(+ex[17])&&+ex[17]>0)u.speed=+ex[17];
+      if(isFinite(+ex[18])&&+ex[18]>0)u.baseAtk=+ex[18];
+      if(isFinite(+ex[19])&&+ex[19]>0)u.baseMaxHp=+ex[19];
+      if(isFinite(+ex[20])&&+ex[20]>0)u.baseMaxMana=+ex[20];
+      if(isFinite(+ex[21]))u.def=+ex[21];
+      if(isFinite(+ex[22]))u.regen=+ex[22];
+      if(isFinite(+ex[23]))u.lifesteal=+ex[23];
+      if(isFinite(+ex[24])&&+ex[24]>0)u.skillPowerMult=+ex[24];
+      if(isFinite(+ex[25]))u.critChance=+ex[25];
+      if(isFinite(+ex[26])&&+ex[26]>0)u.critDmg=+ex[26];
+      if(isFinite(+ex[27]))u.cdr=+ex[27];
+      if(isFinite(+ex[28]))u.pen=+ex[28];
+      if(isFinite(+ex[29]))u.tenacity=+ex[29];
+      if(isFinite(+ex[30]))u.reflect=+ex[30];
+      if(isFinite(+ex[31]))u.manaRegen=+ex[31];
+      if(isFinite(+ex[32]))u.buffT=Math.max(0,+ex[32]);
+      if(isFinite(+ex[33]))u.stunT=Math.max(0,+ex[33]);
+      if(isFinite(+ex[34]))u.slowT=Math.max(0,+ex[34]);
+      if(isFinite(+ex[35]))u.rageT=Math.max(0,+ex[35]);
+    }else if(u.kind==="minion"&&Array.isArray(a[16])){
+      if(isFinite(+a[16][2]))u.laneDist=+a[16][2];
+      if(isFinite(+a[16][3]))u.sideOff=+a[16][3];
+      if(isFinite(+a[16][4]))u.atk=+a[16][4];
+      if(isFinite(+a[16][5])&&+a[16][5]>0)u.speed=+a[16][5];
+      u.goldValue=a[16][6]||u.goldValue;u.xpValue=a[16][7]||u.xpValue;
+    }else if(u.kind==="monster"&&Array.isArray(a[16])){
+      u.monsterType=a[16][0]||u.monsterType;
+      if(isFinite(+a[16][1])&&isFinite(+a[16][2]))
+        u.home={x:+a[16][1],z:+a[16][2]};
+      if(isFinite(+a[16][3]))u.atk=+a[16][3];
+      u.goldValue=a[16][4]||u.goldValue;u.xpValue=a[16][5]||u.xpValue;
+      if(typeof a[16][6]==="string"&&a[16][6])u.name=a[16][6].slice(0,24);
+      u.isBoss=!!a[16][7];
+      if(isFinite(+a[16][8]))u.respawnT=Math.max(0,+a[16][8]);
+    }else if(u.kind==="cannon"&&Array.isArray(a[16])){
+      if(isFinite(+a[16][0]))u.lane=+a[16][0];
     }
+    if(u.kind==="crystal"&&u.dead&&!match.over)deadCrystal=u;
     u.group.visible=!(u.dead&&(u.deathT||0)>2.2);
     if(u.hpBar)u.hpBar.group.visible=!u.dead&&settings.showHp;
   });
@@ -11454,6 +13271,10 @@ function mpApplySnapshot(data){
     if(player.dead)$("respawn-count").textContent=Math.max(1,Math.ceil(player.respawnT));
   }
   match.objectiveDirty=true;
+  if(deadCrystal&&!match.over){
+    var guestWin=deadCrystal.team!==(match.player?match.player.team:1);
+    endMatch(guestWin,{crystal:deadCrystal});
+  }
   /* proyektil visual dari host */
   var projs=(Array.isArray(data.projs)?data.projs:[]).filter(function(pr){
     return Array.isArray(pr)&&isFinite(+pr[0])&&isFinite(+pr[2]);
@@ -11510,6 +13331,7 @@ function mpApplySnapshot(data){
 }
 function mpGuestFrame(dt){
   match.time+=dt;
+  matchWatchdog(dt);
   var player=match.player;
   /* prediksi gerak hero sendiri supaya terasa responsif, snapshot mengoreksi */
   if(player&&!player.dead&&player.stunT<=0&&!anyOverlayOpen()){
@@ -11594,11 +13416,8 @@ function mpGuestFrame(dt){
      (ping/data) sama-sama berhenti lama. Sebelum snapshot pertama
      host boleh lebih lama memuat map (HP lambat) — tamu menunggu
      di base-nya sendiri, bukan diusir ke lobby. */
-  var snapLimit=mp.gotSnap?25000:60000;
-  if(mp.lastSnapAt&&!match.over&&
-     Date.now()-mp.lastSnapAt>snapLimit&&
-     Date.now()-(mp.lastDataAt||0)>snapLimit)
-    mpHostGone("Koneksi ke host terputus (tidak ada kabar dari host). Kamu kembali ke lobby.");
+  mpConnectionWatchdog();
+  mpSaveResumeSession(false);
 }
 function mpApplyFx(data){
   if(!match)return;
@@ -11660,6 +13479,10 @@ function mpShowKill(data){
   showKillBanner(source,target,label,sub);
 }
 $("btn-multiplayer").addEventListener("click",mpOpen);
+var mpResumeBtn=$("btn-mp-resume");
+if(mpResumeBtn)mpResumeBtn.addEventListener("click",function(){
+  unlockAudio();mpResumeFromLobby();
+});
 $("btn-online-cancel").addEventListener("click",function(){
   sfx(440,.09,"sine",.05);
   cancelPlaySearch();
@@ -11689,9 +13512,24 @@ $("btn-mp-copy").addEventListener("click",function(){
   }
 });
 window.addEventListener("pagehide",function(){
+  mpSaveResumeSession(true);
   if(mp.active&&mp.conn&&mp.conn.open)mpSend({t:"leave"});
 });
 
+window.addEventListener("error",function(){
+  try{
+    if(match){
+      match.units.forEach(function(u){clampToMap(u);});
+      if(match.camera&&!isFinite(match.camera.position.x)){
+        var focus=cameraFocusFor(match.player);
+        match.camera.position.set(focus.x,31,focus.z+20.5);
+        match.camera.lookAt(focus.x,0,focus.z-3);
+      }
+      if(match.running&&!match.loopActive)startMatchLoop();
+    }
+    if(typeof musicWatchdog==="function")musicWatchdog(true);
+  }catch(e){}
+});
 /* ================= MULAI ================= */
 buildLobbyMenu();
 applySettings();
