@@ -326,7 +326,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · <b>v15</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · ketemu teman online tampilannya sama · <b>v16</b></div>
       <button class="mp-lobby-btn" id="btn-multiplayer">
         <b>MULTIPLAYER</b>
         <span id="mp-lobby-sub">Main sama teman pakai kode room. PLAY sudah otomatis cari pemain online; bot tetap mengisi slot kosong.</span>
@@ -355,8 +355,10 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
   <div class="sheet mp-sheet">
     <div class="sheet-head"><h2>Multiplayer</h2><button class="close-x" data-close="mp-overlay" aria-label="Tutup">✕</button></div>
     <p class="mp-desc">Main bareng teman dari <b>HP/browser lain</b>. Temanmu jadi <b>lawan di tim merah</b>,
-      slot kosong lainnya <b>tetap diisi bot — bot tidak dihapus</b>. Host menjalankan pertandingan,
-      mode mengikuti mode yang dipilih host di lobby. Butuh internet di kedua perangkat.</p>
+      slot kosong lainnya <b>tetap diisi bot — bot tidak dihapus</b>. Layar pilih heronya <b>sama persis
+      seperti lawan bot</b>: fase <b>ban hero</b> bergiliran dulu, lalu draft pilih hero bergiliran.
+      Host menjalankan pertandingan, mode mengikuti mode yang dipilih host di lobby.
+      Butuh internet di kedua perangkat.</p>
     <div class="mp-status">
       <span class="mp-dot" id="mp-dot"></span>
       <span><b id="mp-status">Belum terhubung.</b><p id="mp-substatus">Buat room lalu bagikan kodenya ke teman, masuk pakai kode teman, atau cari lawan otomatis tanpa kode.</p></span>
@@ -366,9 +368,8 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         <input id="mp-code" readonly value="" aria-label="Kode room"></div>
       <button class="small-btn" id="btn-mp-copy">Salin Kode</button>
     </div>
-    <div class="mp-pick-label">Pilih Hero Kamu</div>
-    <div class="mp-pick-grid" id="mp-pick-grid"></div>
     <p class="mp-picks-line" id="mp-picks-line"></p>
+    <p class="mp-ping-line" id="mp-ping-line"></p>
     <div class="mp-actions">
       <button class="mp-btn" id="btn-mp-create">Buat Room<small>Dapat kode untuk dibagikan ke teman</small></button>
       <button class="mp-btn queue" id="btn-mp-queue">Cari Lawan Multiplayer<small>Dipertemukan otomatis, tanpa kode</small></button>
@@ -377,11 +378,13 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
       <input id="mp-join-code" maxlength="10" placeholder="KODE TEMAN" autocomplete="off" aria-label="Kode room teman">
       <button class="mp-btn" id="btn-mp-join" style="flex:none">Masuk Room</button>
     </div>
-    <button class="mp-start-btn" id="btn-mp-start">MULAI PERTANDINGAN</button>
+    <button class="mp-start-btn" id="btn-mp-start">MULAI DRAFT — BAN &amp; PILIH HERO</button>
     <button class="mp-cancel-btn" id="btn-mp-cancel">Batalkan Multiplayer</button>
-    <p class="mp-note">Di mode multiplayer tidak ada fase ban — masing-masing langsung pilih hero, lalu host menekan
-      MULAI PERTANDINGAN. Tombol PLAY langsung cari pemain online otomatis: kalau dalam 10 detik nggak ada yang
-      online, pertandingan lanjut lawan bot lengkap dengan ban. Jeda &amp; toko tidak menghentikan pertandingan multiplayer.</p>
+    <p class="mp-note">Ketemu teman online (PLAY, Cari Lawan, atau kode room) langsung masuk draft yang sama
+      seperti lawan bot: kalian bergiliran <b>memban hero</b> lalu <b>memilih hero</b>, pilihan lawan terlihat
+      langsung di layarmu, bot mengisi slot kosong dan ikut ban/pilih. Tombol PLAY langsung cari pemain online
+      otomatis: kalau dalam 10 detik nggak ada yang online, pertandingan lanjut lawan bot. Jeda &amp; toko
+      tidak menghentikan pertandingan multiplayer.</p>
   </div>
 </div>
 
@@ -423,6 +426,18 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
 @keyframes blink{from{opacity:1}to{opacity:.45}}
 .draft-bar{width:min(340px,60vw);height:7px;border-radius:4px;background:rgba(255,255,255,.14);margin:5px auto 0;overflow:hidden}
 .draft-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--gold));transition:width .25s linear}
+.draft-conn{display:none;margin-top:5px;font-size:13px;font-weight:800;color:var(--muted)}
+.draft-conn.show{display:block}
+.draft-conn .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--green);box-shadow:0 0 8px var(--green)}
+.draft-conn.warn{color:var(--gold2)} .draft-conn.warn .dot{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.draft-conn.bad{color:#fda4af} .draft-conn.bad .dot{background:var(--red);box-shadow:0 0 8px var(--red)}
+.draft-hero.peer-hover img{border-color:#e879f9;box-shadow:0 0 0 3px rgba(232,121,249,.35),0 0 18px rgba(232,121,249,.75)}
+.draft-hero .peer-tag{position:absolute;top:2px;left:2px;background:#a21caf;color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:999px;z-index:2}
+.team-slot .you-badge{display:inline-block;padding:1px 8px;border-radius:6px;background:linear-gradient(180deg,#7dd3fc,#0284c7);color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;vertical-align:2px;white-space:nowrap}
+.btn-rematch{display:block;width:100%;margin-top:14px;padding:15px;border-radius:14px;font-size:20px;font-weight:800;font-family:"Chakra Petch",sans-serif;letter-spacing:1px;color:#052e16;background:linear-gradient(180deg,#86efac,#22c55e 55%,#15803d);box-shadow:0 8px 22px rgba(34,197,94,.35),inset 0 1px 0 #fff8}
+.btn-rematch:active{transform:translateY(2px)}
+.btn-rematch:disabled{opacity:.6}
+.mp-ping-line{color:var(--muted);font-weight:700;text-align:center;margin:2px 0 0;min-height:20px}
 .ban-corner{position:absolute;top:calc(8px + env(safe-area-inset-top,0px));display:flex;gap:6px;z-index:4}
 .ban-corner.left{left:12px}.ban-corner.right{right:12px}
 .ban-slot{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.25);
@@ -1782,6 +1797,7 @@ html,body{height:100dvh}
       <div class="draft-status" id="draft-status"></div>
       <div class="draft-timer" id="draft-timer">00:30</div>
       <div class="draft-bar"><i id="draft-bar-fill" style="width:100%"></i></div>
+      <div class="draft-conn" id="draft-conn"></div>
     </div>
   </div>
   <div class="draft-body">
@@ -1818,6 +1834,7 @@ html,body{height:100dvh}
       <span class="score-r" id="score-red">0</span>
     </div>
     <div class="hud-right">
+      <span class="hud-chip" id="hud-ping" style="display:none" title="Koneksi multiplayer"></span>
       <span class="hud-chip"><span class="inline-ic" data-icon="coin" style="color:var(--gold)"></span> <span id="hud-gold">0</span></span>
       <button class="hud-icon-btn" id="btn-shop" title="Toko item" aria-label="Toko item"><span class="inline-ic" data-icon="cart"></span></button>
       <button class="hud-icon-btn" id="btn-pause" title="Jeda" aria-label="Jeda"><span class="inline-ic" data-icon="pause"></span></button>
@@ -1892,7 +1909,9 @@ html,body{height:100dvh}
     </div>
     <div id="rankup-banner"></div>
     <div class="res-rank-strip" id="res-rank-strip"></div>
-    <button class="btn-gold" id="btn-result-lobby" style="margin-top:4px">KEMBALI KE LOBBY</button>
+    <button class="btn-rematch" id="btn-result-rematch" style="display:none">MAIN LAGI BERSAMA</button>
+    <p id="result-rematch-note" style="display:none;color:var(--muted);font-weight:700;margin:8px 0 0"></p>
+    <button class="btn-gold" id="btn-result-lobby" style="margin-top:10px">KEMBALI KE LOBBY</button>
   </div>
   <canvas id="mvp-confetti" aria-hidden="true"></canvas>
 </div>
@@ -2495,12 +2514,22 @@ window.addEventListener("popstate",function(){
       if(match&&match.running&&!match.over)openPause();
     }else if(currentScreen==="screen-draft"&&draft&&!draft.paused){
       var thisDraft=draft;
-      thisDraft.paused=true;savePlayResume();
-      askConfirm("Keluar dari pemilihan hero?",
-        "Kamu akan kembali ke lobby dan pertandingan dibatalkan.",
-        "Keluar",
-        function(){if(draft===thisDraft&&currentScreen==="screen-draft")cancelDraft(thisDraft);},
-        function(){if(draft===thisDraft){thisDraft.paused=false;savePlayResume();}});
+      if(thisDraft.online){
+        askConfirm("Keluar dari draft online?",
+          thisDraft.isHost?
+            "Draft dibatalkan dan lawanmu kembali ke lobby.":
+            "Kamu keluar dari draft — slotmu di sisi lawan diambil alih bot dan pertandingan mereka lanjut tanpa kamu.",
+          "Keluar",
+          function(){if(draft===thisDraft&&currentScreen==="screen-draft"&&!thisDraft.finished)cancelDraft(thisDraft);},
+          function(){});
+      }else{
+        thisDraft.paused=true;savePlayResume();
+        askConfirm("Keluar dari pemilihan hero?",
+          "Kamu akan kembali ke lobby dan pertandingan dibatalkan.",
+          "Keluar",
+          function(){if(draft===thisDraft&&currentScreen==="screen-draft")cancelDraft(thisDraft);},
+          function(){if(draft===thisDraft){thisDraft.paused=false;savePlayResume();}});
+      }
     }
     return;
   }
@@ -3180,7 +3209,7 @@ function bindProfile(body){
 function howtoHTML(){
   return '<div class="howto"><ul style="padding-left:20px;margin:0">'+
   "<li><b>Alur main:</b> tekan <b>PLAY</b> → game <b>mencari lawan &amp; teman</b> dulu → <b>fase ban</b>: bergiliran melarang hero (hero yang diban tidak bisa dipakai siapa pun) → <b>pilih hero</b> → bertarung. Bot memban &amp; memilih pelan-pelan sambil berpikir, jadi santai saja.</li>"+
-  "<li><b>Multiplayer:</b> tombol <b>MULTIPLAYER</b> di lobby untuk main bareng teman beda HP/browser. <b>Buat Room</b> dapat kode untuk dibagikan, teman <b>Masuk Room</b> pakai kode itu; atau tekan <b>Cari Lawan Multiplayer</b> untuk dipertemukan otomatis tanpa kode. Teman jadi lawan di tim merah, slot kosong tetap diisi bot. Masing-masing pilih hero (tanpa ban), lalu host memulai pertandingan.</li>"+
+  "<li><b>Multiplayer:</b> tombol <b>MULTIPLAYER</b> di lobby untuk main bareng teman beda HP/browser. <b>Buat Room</b> dapat kode untuk dibagikan, teman <b>Masuk Room</b> pakai kode itu; atau tekan <b>Cari Lawan Multiplayer</b> untuk dipertemukan otomatis tanpa kode. Teman jadi lawan di tim merah, slot kosong tetap diisi bot. Layar pilih heronya sama seperti lawan bot: kalian bergiliran memban hero lalu memilih hero, pilihan lawan terlihat langsung, dan setelah pertandingan bisa main lagi bersama.</li>"+
   "<li><b>Musik:</b> di lobby musiknya santai, saat pertandingan berubah jadi lagu perang. Matikan/nyalakan lewat tombol <b>Musik</b> di lobby, jeda, atau Pengaturan.</li>"+
   "<li><b>Tujuan:</b> hancurkan <b>kristal inti musuh</b> sampai HP-nya habis untuk menang. Kristal tidak punya perisai — bisa diserang langsung, tapi cannon menjaga setiap lane, jadi temani minionmu menerobos.</li>"+
   "<li><b>Tombol komputer:</b> gerak dengan <b>W A S D</b> atau <b>tombol panah</b> (langsung bisa, tanpa klik dulu), serang <b>J</b>, Skill 1 <b>K</b>, Skill 2 <b>L</b>, Ultimate <b>U</b>. Recall pulang ke markas dengan <b>B</b>, jeda dengan <b>Esc</b>.</li>"+
@@ -4364,10 +4393,13 @@ $("btn-cancel-mm").addEventListener("click",function(){
 });
 
 /* ================= DRAFT: FASE BAN → PILIH HERO =================
-   1) Fase ban: pemain & bot bergiliran melarang hero. Hero yang diban
+   Layar yang sama untuk lawan bot DAN teman online:
+   1) Fase ban: bergantian biru/merah melarang hero. Hero yang diban
       ditandai ✕ DIBAN dan tidak bisa dipilih siapa pun.
-   2) Fase pilih: pemain mengunci hero, lalu bot memilih satu-satu
-      dengan jeda berpikir beberapa detik + indikator "sedang memilih". */
+   2) Fase pilih: bergantian biru/merah mengunci hero satu-satu.
+   Bot memban/memilih dengan jeda berpikir beberapa detik. Online:
+   host otoritatif mengatur giliran & timer, tamu mengirim pilihan,
+   pilihan/hover lawan terlihat langsung di kedua layar. */
 var draft=null;
 var ROLES=["Semua","Tank","Fighter","Assassin","Mage","Marksman","Support"];
 function bannedHeroIds(){
@@ -4391,13 +4423,28 @@ function strongBanCandidate(){
   return top[Math.floor(Math.random()*top.length)]||pool[0];
 }
 function thinkMs(min,max){return Math.round(min+Math.random()*(max-min));}
-function startDraft(resumeData,names){
+function setDraftChat(html,localOnly){
+  if(draft){
+    draft.chatHTML=html;
+    if(localOnly)draft.localChatUntil=Date.now()+4500;
+  }
+  $("chat-log").innerHTML=html;
+}
+function draftSlotLabel(slot){
+  if(slot.isRemote)return "lawan online";
+  return slot.team===(draft?draft.myTeam:0)?"teman":"musuh";
+}
+function startDraft(resumeData,names,onlineOpts){
   if(draft||match)return false;
   if(playSession.active&&playSession.type!=="matchmaking")return false;
   dismissConfirm();closeAllOverlays();leavingPlay=false;
   if(resumeData&&resumeData.modeId)currentMode=modeById(resumeData.modeId);
+  if(onlineOpts&&onlineOpts.modeId)currentMode=modeById(onlineOpts.modeId);
   renderPortraits();
   var size=currentMode.teamSize;
+  var online=!!(onlineOpts&&onlineOpts.online);
+  var isHost=!!(online&&onlineOpts.isHost);
+  var myTeam=online?(isHost?0:1):0;
   var blueNames,redNames;
   if(names&&names.blue&&names.red){blueNames=names.blue;redNames=names.red;}
   else if(resumeData&&resumeData.blue&&resumeData.red){
@@ -4421,13 +4468,38 @@ function startDraft(resumeData,names){
     seconds:20,secondsMax:20,role:"Semua",
     selected:(account&&account.lastHero)||"arjuna",banSelected:null,
     locked:false,finished:false,paused:false,resumeSaveT:0,
-    blue:[{name:account.name,hero:null,isPlayer:true,team:0}],
-    red:[],timer:null,pickTimers:[],startTimer:null,
-    banQueue:[],banIndex:0,pickQueue:[],pickIndex:0,activeSlot:null
+    blue:[],red:[],timer:null,pickTimers:[],startTimer:null,
+    banQueue:[],banIndex:0,pickQueue:[],pickIndex:0,activeSlot:null,
+    online:online,isHost:isHost,myTeam:myTeam,mySlot:null,remoteSlot:null,
+    hoverHero:null,chatHTML:"",localChatUntil:0,intentSentFor:"",graceUsed:false,tickT:0
   };
-  for(var i=1;i<size;i++)draft.blue.push({name:blueNames[i]||BOT_NAMES_ALLY[i-1],hero:null,team:0});
-  for(var j=0;j<size;j++)draft.red.push({name:redNames[j]||BOT_NAMES_ENEMY[j],hero:null,team:1});
-  /* giliran ban bergantian: kamu → musuh → teman → musuh */
+  var mkSlot=function(meta,team,index){
+    var slot;
+    if(online){
+      var kind=meta&&meta.kind?meta.kind:"bot";
+      slot={name:String((meta&&meta.name)||"Bot").slice(0,16),hero:null,team:team,
+        rank:Math.max(0,+((meta&&meta.rank)||0)),avatar:(meta&&meta.avatar)||"es",
+        isPlayer:(isHost&&kind==="host")||(!isHost&&kind==="guest"),
+        isRemote:(isHost&&kind==="guest")||(!isHost&&kind==="host")};
+    }else if(team===0&&index===0){
+      slot={name:account.name,hero:null,isPlayer:true,team:0,
+        rank:account.rankPoints,avatar:account.avatar};
+    }else{
+      slot={name:(team===0?blueNames[index]:redNames[index])||
+        (team===0?BOT_NAMES_ALLY[index-1]:BOT_NAMES_ENEMY[index]),
+        hero:null,team:team};
+    }
+    if(slot.isPlayer)draft.mySlot=slot;
+    if(slot.isRemote)draft.remoteSlot=slot;
+    return slot;
+  };
+  for(var i=0;i<size;i++)
+    draft.blue.push(mkSlot(online?onlineOpts.blueMeta[i]:null,0,i));
+  for(var j=0;j<size;j++)
+    draft.red.push(mkSlot(online?onlineOpts.redMeta[j]:null,1,j));
+  if(!draft.mySlot){draft.mySlot=draft.blue[0];draft.mySlot.isPlayer=true;}
+  /* giliran ban bergantian: biru -> merah -> biru -> merah.
+     Online: host (biru) dan tamu (merah) memban duluan, lalu bot. */
   var banOrder=[];
   for(var b=0;b<bansPerTeam;b++){
     banOrder.push(draft.blue[b]||draft.blue[0]);
@@ -4452,21 +4524,46 @@ function startDraft(resumeData,names){
     draft.resumeSaveT+=.25;
     if(draft.resumeSaveT>=1){draft.resumeSaveT=0;savePlayResume();}
     updateDraftTimer();
+    if(draft.online&&draft.isHost){
+      draft.tickT+=.25;
+      if(draft.tickT>=1){draft.tickT=0;
+        if(typeof mpBroadcastDraftTick==="function")mpBroadcastDraftTick();}
+    }
+    if(draft.online&&!draft.isHost&&typeof mpDraftWatchdog==="function")
+      mpDraftWatchdog();
     if(draft.seconds<=0){
-      if(draft.phase==="ban"&&draft.activeSlot&&draft.activeSlot.isPlayer){
+      var active=draft.activeSlot;
+      if(draft.phase==="ban"&&active&&active.isPlayer){
         confirmBan(draft.banSelected,true);
-      }else if(draft.phase==="pick"&&!draft.locked){
+      }else if(draft.phase==="pick"&&active&&active.isPlayer&&!draft.locked){
         lockHero(true);
+      }else if(draft.online&&draft.isHost&&active&&active.isRemote){
+        /* lawan online kehabisan waktu: beri tenggang singkat untuk
+           kiriman terakhirnya, lalu host memban/memilihkan otomatis */
+        if(!draft.graceUsed){draft.graceUsed=true;draft.seconds=2;updateDraftTimer();}
+        else if(draft.phase==="ban"){
+          var cand=strongBanCandidate();
+          if(cand)applyBan(active,cand.id,true);
+        }else{
+          var hero=botPickHero(active);
+          if(hero)applyPick(active,hero.id,true);
+        }
       }
     }
   },250);
-  if(draft.banIndex>=draft.banQueue.length||(resumeData&&resumeData.phase==="pick")){
+  if(online){
+    setDraftChat("Ketemu <b>"+esc(draft.remoteSlot?draft.remoteSlot.name:"lawan online")+
+      "</b>! Mode <b>"+esc(currentMode.name)+"</b> · Fase ban dulu: hero yang diban tidak bisa dipakai siapa pun!");
+    if(isHost)beginBanTurn();
+    else{renderDraftAll();} /* tamu menunggu keadaan resmi dari host */
+  }else if(draft.banIndex>=draft.banQueue.length||(resumeData&&resumeData.phase==="pick")){
     beginPickPhase(true);
   }else{
-    $("chat-log").innerHTML="Mode <b>"+esc(currentMode.name)+"</b> · Fase ban dulu: hero yang diban tidak bisa dipakai siapa pun!";
+    setDraftChat("Mode <b>"+esc(currentMode.name)+"</b> · Fase ban dulu: hero yang diban tidak bisa dipakai siapa pun!");
     beginBanTurn();
   }
   savePlayResume();
+  if(typeof updateMpConnUI==="function")updateMpConnUI();
   return true;
 }
 function ensureDraftSelections(){
@@ -4497,16 +4594,20 @@ function updateDraftHeader(){
   var title=$("draft-title-text"),status=$("draft-status"),
       lockBtn=$("btn-lock"),suggestBtn=$("btn-suggest");
   var active=draft.activeSlot;
+  var intentSent=draft.online&&!draft.isHost&&
+    draft.intentSentFor===draft.phase+":"+draft.banIndex+":"+draft.pickIndex;
   if(draft.phase==="ban"){
     title.textContent="Fase Ban Hero";
     if(active&&active.isPlayer){
-      status.innerHTML="Giliranmu memban — pilih hero, tekan <b>BAN HERO</b>";
-      lockBtn.disabled=false;lockBtn.className="btn-lock ban-mode";
-      lockBtn.innerHTML=ic("skull")+" BAN "+esc(heroById(draft.banSelected).name.toUpperCase());
-      suggestBtn.disabled=false;
+      status.innerHTML=intentSent?"Mengirim ban ke host"+thinkDots():
+        "Giliranmu memban — pilih hero, tekan <b>BAN HERO</b>";
+      lockBtn.disabled=!!intentSent;lockBtn.className="btn-lock ban-mode";
+      lockBtn.innerHTML=intentSent?ic("clock")+" MENGIRIM BAN…":
+        ic("skull")+" BAN "+esc(heroById(draft.banSelected).name.toUpperCase());
+      suggestBtn.disabled=!!intentSent;
       suggestBtn.innerHTML=ic("bulb")+" Saran Ban";
     }else if(active){
-      status.innerHTML="<b>"+esc(active.name)+"</b> ("+(active.team===1?"musuh":"teman")+") sedang memban"+thinkDots();
+      status.innerHTML="<b>"+esc(active.name)+"</b> ("+draftSlotLabel(active)+") sedang memban"+thinkDots();
       lockBtn.disabled=true;lockBtn.className="btn-lock ban-mode";
       lockBtn.innerHTML=ic("clock")+" MENUNGGU BAN…";
       suggestBtn.disabled=true;
@@ -4518,20 +4619,33 @@ function updateDraftHeader(){
       suggestBtn.disabled=true;
     }
   }else{
-    title.textContent=draft.locked?"Bot Sedang Memilih":"Pilih Hero Kamu";
     lockBtn.className="btn-lock";
-    if(!draft.locked){
-      status.innerHTML="Ban selesai! Pilih heromu, tekan <b>KUNCI HERO</b>";
-      lockBtn.disabled=false;
-      lockBtn.innerHTML=ic("lock")+" KUNCI "+esc(heroById(draft.selected).name.toUpperCase());
+    if(!draft.locked&&active&&active.isPlayer){
+      title.textContent="Pilih Hero Kamu";
+      status.innerHTML=intentSent?"Mengirim pilihan ke host"+thinkDots():
+        "Giliranmu! Pilih heromu, tekan <b>KUNCI HERO</b>";
+      lockBtn.disabled=!!intentSent;
+      lockBtn.innerHTML=intentSent?ic("clock")+" MENGIRIM…":
+        ic("lock")+" KUNCI "+esc(heroById(draft.selected).name.toUpperCase());
+      suggestBtn.disabled=!!intentSent;
+      suggestBtn.innerHTML=ic("bulb")+" Saran Memilih";
+    }else if(!draft.locked){
+      title.textContent="Pilih Hero Kamu";
+      status.innerHTML=active?
+        "Menunggu giliranmu — <b>"+esc(active.name)+"</b> ("+draftSlotLabel(active)+") sedang memilih. Kamu boleh menyiapkan pilihan dari sekarang.":
+        "Menunggu giliran memilih"+thinkDots();
+      lockBtn.disabled=true;
+      lockBtn.innerHTML=ic("clock")+" MENUNGGU GILIRAN…";
       suggestBtn.disabled=false;
       suggestBtn.innerHTML=ic("bulb")+" Saran Memilih";
     }else if(active){
-      status.innerHTML="<b>"+esc(active.name)+"</b> ("+(active.team===1?"musuh":"teman")+") sedang memilih hero"+thinkDots();
+      title.textContent=draft.online?"Draft Berlangsung":"Bot Sedang Memilih";
+      status.innerHTML="<b>"+esc(active.name)+"</b> ("+draftSlotLabel(active)+") sedang memilih hero"+thinkDots();
       lockBtn.disabled=true;
       lockBtn.innerHTML=ic("check")+" HERO TERKUNCI";
       suggestBtn.disabled=true;
     }else{
+      title.textContent="Semua Hero Terkunci";
       status.innerHTML="Semua hero terkunci! Pertandingan dimulai…";
       lockBtn.disabled=true;
       lockBtn.innerHTML=ic("check")+" HERO TERKUNCI";
@@ -4544,45 +4658,59 @@ function renderDraftAll(){
   ensureDraftSelections();
   renderDraftGrid();renderDraftTeams();renderBans();updateDraftHeader();
 }
+function draftBroadcast(){
+  if(draft&&draft.online&&draft.isHost&&
+     typeof mpBroadcastDraftState==="function")mpBroadcastDraftState();
+}
 function beginBanTurn(){
   if(!draft||draft.finished)return;
   if(draft.banIndex>=draft.banQueue.length){beginPickPhase(false);return;}
   var thisDraft=draft,turnIndex=draft.banIndex;
   draft.activeSlot=draft.banQueue[turnIndex];
+  draft.graceUsed=false;
+  draft.hoverHero=null;
   ensureDraftSelections();
+  if(draft.online&&!draft.isHost){renderDraftAll();return;} /* tamu: host yang mengatur */
   if(draft.activeSlot.isPlayer){
     draft.seconds=20;draft.secondsMax=20;
-    $("chat-log").innerHTML="Giliranmu! Ban 1 hero yang tidak boleh dipakai di pertandingan ini.";
-    renderDraftAll();savePlayResume();
+    setDraftChat(draft.online?
+      "Giliran <b>"+esc(draft.activeSlot.name)+"</b> memban hero…":
+      "Giliranmu! Ban 1 hero yang tidak boleh dipakai di pertandingan ini.");
+    renderDraftAll();savePlayResume();draftBroadcast();
+    return;
+  }
+  if(draft.activeSlot.isRemote){
+    draft.seconds=20;draft.secondsMax=20;
+    setDraftChat("Giliran <b>"+esc(draft.activeSlot.name)+"</b> memban hero…");
+    renderDraftAll();draftBroadcast();
     return;
   }
   var slot=draft.activeSlot,ms=thinkMs(2800,5400);
   draft.seconds=ms/1000;draft.secondsMax=ms/1000;
-  renderDraftAll();savePlayResume();
+  renderDraftAll();savePlayResume();draftBroadcast();
   var doBan=function(){
     if(draft!==thisDraft||thisDraft.finished)return;
     if(thisDraft.paused){thisDraft.pickTimers.push(setTimeout(doBan,350));return;}
     if(thisDraft.phase!=="ban"||thisDraft.banIndex!==turnIndex)return;
     var cand=strongBanCandidate();
-    if(cand)confirmBan(cand.id,false);
+    if(cand)applyBan(slot,cand.id,false);
   };
   thisDraft.pickTimers.push(setTimeout(doBan,ms));
 }
-function confirmBan(heroId,auto){
+function applyBan(slot,heroId,auto){
   if(!draft||draft.phase!=="ban"||draft.finished)return false;
-  var slot=draft.activeSlot;
-  if(!slot)return false;
   var avail=availableHeroes();
   var hero=avail.filter(function(h){return h.id===heroId;})[0]||strongBanCandidate();
   if(!hero)return false;
   draft.bans.push({hero:hero.id,team:slot.team,by:slot.name});
   draft.banIndex++;
   draft.activeSlot=null;
-  $("chat-log").innerHTML=(auto?"Waktu habis! ":"")+"<b>"+esc(slot.name)+"</b> memban <b>"+
-    esc(hero.name)+"</b> — hero ini tidak bisa dipakai siapa pun.";
+  draft.hoverHero=null;
+  setDraftChat((auto?"Waktu habis! ":"")+"<b>"+esc(slot.name)+"</b> memban <b>"+
+    esc(hero.name)+"</b> — hero ini tidak bisa dipakai siapa pun.");
   sfx(196,.22,"sawtooth",.07,98);
   ensureDraftSelections();
-  renderDraftAll();savePlayResume();
+  renderDraftAll();savePlayResume();draftBroadcast();
   var thisDraft=draft;
   thisDraft.pickTimers.push(setTimeout(function(){
     if(draft!==thisDraft||thisDraft.finished)return;
@@ -4596,20 +4724,164 @@ function confirmBan(heroId,auto){
   },650));
   return true;
 }
+function confirmBan(heroId,auto){
+  if(!draft||draft.phase!=="ban"||draft.finished||draft.paused)return false;
+  var slot=draft.activeSlot;
+  if(!slot||!slot.isPlayer)return false;
+  if(draft.online&&!draft.isHost){
+    /* tamu mengirim pilihan ban ke host; host yang mengesahkan */
+    var key="ban:"+draft.banIndex+":"+draft.pickIndex;
+    if(draft.intentSentFor===key)return true;
+    draft.intentSentFor=key;
+    if(typeof mpSendDraftIntent==="function")
+      mpSendDraftIntent({t:"draftBan",hero:heroId||draft.banSelected});
+    updateDraftHeader();
+    return true;
+  }
+  return applyBan(slot,heroId,auto);
+}
 function beginPickPhase(restored){
   if(!draft||draft.finished)return;
   draft.phase="pick";
-  draft.locked=false;
-  draft.activeSlot=draft.blue[0];
-  draft.seconds=30;draft.secondsMax=30;
+  draft.locked=!!(draft.mySlot&&draft.mySlot.hero);
+  /* giliran memilih bergantian biru -> merah untuk semua slot:
+     kamu/host duluan, lalu lawan, lalu bot satu-satu */
+  var queue=[],size=draft.blue.length;
+  for(var i=0;i<size;i++){
+    if(draft.blue[i])queue.push(draft.blue[i]);
+    if(draft.red[i])queue.push(draft.red[i]);
+  }
+  draft.pickQueue=queue;
+  draft.pickIndex=0;
+  while(draft.pickIndex<queue.length&&queue[draft.pickIndex].hero)draft.pickIndex++;
   ensureDraftSelections();
   if(!restored){
-    $("chat-log").innerHTML="Fase ban selesai! Sekarang pilih hero favoritmu, lalu tekan <b>KUNCI HERO</b>.";
+    setDraftChat("Fase ban selesai! Sekarang bergiliran memilih hero — tekan <b>KUNCI HERO</b> saat giliranmu.");
     sfx(784,.16,"triangle",.07,1046);
   }else{
-    $("chat-log").innerHTML="Lanjut memilih hero — hero yang sudah diban tetap terkunci.";
+    setDraftChat("Lanjut memilih hero — hero yang sudah diban tetap terkunci.");
   }
-  renderDraftAll();savePlayResume();
+  if(draft.online&&!draft.isHost){renderDraftAll();return;}
+  beginPickTurn(draft);
+}
+function beginPickTurn(thisDraft){
+  if(draft!==thisDraft||thisDraft.finished)return;
+  if(thisDraft.pickIndex>=thisDraft.pickQueue.length){finishDraft(thisDraft);return;}
+  var slot=thisDraft.pickQueue[thisDraft.pickIndex];
+  if(slot.hero){thisDraft.pickIndex++;beginPickTurn(thisDraft);return;}
+  thisDraft.activeSlot=slot;
+  thisDraft.graceUsed=false;
+  thisDraft.hoverHero=null;
+  ensureDraftSelections();
+  if(thisDraft.online&&!thisDraft.isHost){renderDraftAll();return;}
+  if(slot.isPlayer){
+    thisDraft.seconds=30;thisDraft.secondsMax=30;
+    setDraftChat(thisDraft.online?
+      "Giliran <b>"+esc(slot.name)+"</b> memilih hero…":
+      "Giliranmu memilih! Tekan <b>KUNCI HERO</b> untuk mengunci <b>"+
+      esc(heroById(thisDraft.selected).name)+"</b>.");
+    renderDraftAll();savePlayResume();draftBroadcast();
+    return;
+  }
+  if(slot.isRemote){
+    thisDraft.seconds=30;thisDraft.secondsMax=30;
+    setDraftChat("Giliran <b>"+esc(slot.name)+"</b> memilih hero…");
+    renderDraftAll();draftBroadcast();
+    return;
+  }
+  var ms=thinkMs(2600,4800); /* bot tidak buru-buru: berpikir beberapa detik */
+  thisDraft.seconds=ms/1000;thisDraft.secondsMax=ms/1000;
+  renderDraftAll();savePlayResume();draftBroadcast();
+  var turnIndex=thisDraft.pickIndex;
+  var doPick=function(){
+    if(draft!==thisDraft||thisDraft.finished)return;
+    if(thisDraft.paused){thisDraft.pickTimers.push(setTimeout(doPick,350));return;}
+    if(thisDraft.phase!=="pick"||thisDraft.pickIndex!==turnIndex)return;
+    var hero=botPickHero(slot);
+    if(hero)applyPick(slot,hero.id,false);
+  };
+  thisDraft.pickTimers.push(setTimeout(doPick,ms));
+}
+function applyPick(slot,heroId,auto){
+  if(!draft||draft.phase!=="pick"||draft.finished)return false;
+  var avail=availableHeroes();
+  var hero=avail.filter(function(h){return h.id===heroId;})[0];
+  if(!hero)hero=botPickHero(slot);
+  if(!hero)return false;
+  slot.hero=hero.id;
+  draft.pickIndex++;
+  draft.activeSlot=null;
+  draft.hoverHero=null;
+  if(slot.isPlayer){
+    draft.locked=true;
+    if(account){account.lastHero=hero.id;saveAccount();}
+  }
+  setDraftChat((auto?"Waktu habis! ":"")+"<b>"+esc(slot.name)+"</b> mengunci <b>"+
+    esc(hero.name)+"</b> ("+hero.role+")");
+  sfx(slot.team===draft.myTeam?880:520,.12,"triangle",.06,slot.team===draft.myTeam?1174:392);
+  ensureDraftSelections();
+  renderDraftAll();savePlayResume();draftBroadcast();
+  var thisDraft=draft;
+  thisDraft.pickTimers.push(setTimeout(function(){
+    if(draft!==thisDraft||thisDraft.finished)return;
+    if(thisDraft.paused){
+      thisDraft.pickTimers.push(setTimeout(function(){
+        if(draft===thisDraft&&!thisDraft.finished)beginPickTurn(thisDraft);
+      },600));
+      return;
+    }
+    beginPickTurn(thisDraft);
+  },550));
+  return true;
+}
+function lockHero(auto){
+  if(!draft||draft.phase!=="pick"||draft.locked||draft.paused)return false;
+  var slot=draft.activeSlot;
+  if(!slot||!slot.isPlayer)return false;
+  ensureDraftSelections();
+  if(draft.online&&!draft.isHost){
+    var key="pick:"+draft.banIndex+":"+draft.pickIndex;
+    if(draft.intentSentFor===key)return true;
+    draft.intentSentFor=key;
+    if(account){account.lastHero=draft.selected;saveAccount();}
+    if(typeof mpSendDraftIntent==="function")
+      mpSendDraftIntent({t:"draftPick",hero:draft.selected});
+    updateDraftHeader();
+    return true;
+  }
+  return applyPick(slot,draft.selected,auto);
+}
+function finishDraft(thisDraft){
+  if(draft!==thisDraft||thisDraft.finished)return;
+  thisDraft.finished=true;
+  thisDraft.activeSlot=null;
+  if(thisDraft.timer)clearInterval(thisDraft.timer);
+  setDraftChat("Semua hero terkunci! Pertandingan dimulai…");
+  renderDraftAll();savePlayResume();draftBroadcast();
+  sfx(1046,.18,"triangle",.08,1318);
+  if(thisDraft.online&&!thisDraft.isHost)return; /* tamu menunggu perintah mulai dari host */
+  var beginMatch=function(){
+    if(draft!==thisDraft)return;
+    if(thisDraft.paused){
+      thisDraft.startTimer=setTimeout(beginMatch,350);
+      return;
+    }
+    var blue=thisDraft.blue.slice(),red=thisDraft.red.slice(),mode=thisDraft.mode;
+    var wasOnline=thisDraft.online;
+    draft=null;
+    if(wasOnline&&thisDraft.online&&typeof mpStartMatchFromDraft==="function"){
+      mpStartMatchFromDraft(mode,blue,red);
+      return;
+    }
+    var started=false;
+    try{started=startMatch(mode,blue,red);}catch(e){started=false;}
+    if(!started){
+      if(match){match.running=false;match=null;}
+      allowExplicitPlayExit();enterLobby();
+      toast("Pertandingan gagal dimulai — coba tekan PLAY lagi ya.");
+    }
+  };
+  thisDraft.startTimer=setTimeout(beginMatch,1200);
 }
 function renderBans(){
   if(!draft)return;
@@ -4621,7 +4893,7 @@ function renderBans(){
         var h=heroById(list[i].hero);
         html+='<div class="ban-slot" title="Diban oleh '+esc(list[i].by)+': '+esc(h.name)+'">'+portraitImg(h)+"</div>";
       }else{
-        html+='<div class="ban-slot empty" title="Slot ban '+(team===0?"tim kamu":"tim musuh")+'"></div>';
+        html+='<div class="ban-slot empty" title="Slot ban '+(team===draft.myTeam?"tim kamu":"tim musuh")+'"></div>';
       }
     }
     return html;
@@ -4639,6 +4911,10 @@ function renderDraftTabs(){
     box.appendChild(b);
   });
 }
+function draftSendHover(heroId){
+  if(draft&&draft.online&&typeof mpSendDraftIntent==="function")
+    mpSendDraftIntent({t:"draftHover",hero:heroId,phase:draft.phase});
+}
 function renderDraftGrid(){
   if(!draft)return;
   ensureDraftSelections();
@@ -4646,14 +4922,17 @@ function renderDraftGrid(){
   var taken=takenHeroIds(),banned=bannedHeroIds();
   HEROES.filter(function(h){return draft.role==="Semua"||h.role===draft.role;}).forEach(function(hero){
     var isBanned=banned.indexOf(hero.id)>=0;
-    var isTaken=!isBanned&&taken.indexOf(hero.id)>=0&&!(draft.locked&&draft.blue[0].hero===hero.id);
+    var isTaken=!isBanned&&taken.indexOf(hero.id)>=0&&
+      !(draft.mySlot&&draft.mySlot.hero===hero.id);
     var isSel=draft.phase==="ban"?draft.banSelected===hero.id:draft.selected===hero.id;
+    var isPeerHover=draft.online&&draft.hoverHero===hero.id&&!isBanned&&!isTaken;
     var b=document.createElement("button");
     b.className="draft-hero"+(isSel&&!isBanned&&!isTaken?(draft.phase==="ban"?" sel-ban":" sel"):"")+
-      (isTaken?" taken":"")+(isBanned?" banned":"");
+      (isTaken?" taken":"")+(isBanned?" banned":"")+(isPeerHover?" peer-hover":"");
     b.disabled=isBanned||isTaken;
-    b.setAttribute("aria-label",hero.name+(isBanned?" (diban, tidak bisa dipakai)":isTaken?" (sudah diambil)":""));
+    b.setAttribute("aria-label",hero.name+(isBanned?" (diban, tidak bisa dipakai)":isTaken?" (sudah diambil)":isPeerHover?" (sedang dipertimbangkan lawan)":""));
     b.innerHTML=(hero.baru&&!isBanned?'<span class="new-tag">BARU</span>':"")+portraitImg(hero)+
+      (isPeerHover?'<span class="peer-tag">LAWAN</span>':"")+
       (isBanned?'<span class="ban-x">✕</span><span class="banned-tag">DIBAN</span>':"")+
       "<b>"+esc(hero.name)+"</b><span>"+hero.role+"</span>"+
       (isTaken?'<span class="taken-tag">DIAMBIL</span>':"");
@@ -4661,19 +4940,24 @@ function renderDraftGrid(){
       if(isBanned){toast(hero.name+" sudah diban — tidak bisa dipakai.");return;}
       if(isTaken)return;
       if(draft.phase==="ban"){
-        if(!draft.activeSlot||!draft.activeSlot.isPlayer){
-          toast("Tunggu giliranmu memban ya.");return;
+        var myBanUpcoming=draft.banQueue.slice(draft.banIndex)
+          .some(function(x){return x.isPlayer;});
+        if(!myBanUpcoming){
+          toast("Kamu sudah memban — tunggu giliran berikutnya ya.");return;
         }
         draft.banSelected=hero.id;
-        $("chat-log").innerHTML="Mau memban <b>"+esc(hero.name)+"</b> ("+hero.role+")? Tekan <b>BAN HERO</b> untuk mengunci ban.";
+        setDraftChat(draft.activeSlot&&draft.activeSlot.isPlayer?
+          "Mau memban <b>"+esc(hero.name)+"</b> ("+hero.role+")? Tekan <b>BAN HERO</b> untuk mengunci ban.":
+          "Siap memban <b>"+esc(hero.name)+"</b> ("+hero.role+") saat giliranmu nanti.",true);
         sfx(520,.08,"triangle",.05,392);
       }else{
         if(draft.locked)return;
         draft.selected=hero.id;
         if(account){account.lastHero=hero.id;saveAccount();}
-        $("chat-log").innerHTML="<b>"+esc(account.name)+"</b> memilih <b>"+esc(hero.name)+"</b> · "+esc(hero.title);
+        setDraftChat("<b>"+esc(account.name)+"</b> memilih <b>"+esc(hero.name)+"</b> · "+esc(hero.title),true);
         sfx(720,.07,"sine",.05);
       }
+      draftSendHover(hero.id);
       renderDraftGrid();renderDraftTeams();updateDraftHeader();savePlayResume();
     });
     grid.appendChild(b);
@@ -4685,16 +4969,27 @@ function slotHTML(slot,enemy){
   var visual;
   if(hero)visual=portraitImg(hero);
   else if(slot.isPlayer)visual=avatarHTML(avatarById(account.avatar),58).replace('class="ava"','class="ava slot-ava"');
+  else if(slot.isRemote)visual=avatarHTML(avatarById(slot.avatar),58).replace('class="ava"','class="ava slot-ava"');
   else visual='<span class="ava slot-ava" style="width:58px;height:58px;background:radial-gradient(circle at 32% 26%,'+
     (enemy?"#fda4af,#be123c":"#93c5fd,#1d4ed8")+' 68%)">'+icon("hero","#fff")+"</span>";
   var sub;
   if(hero)sub=esc(hero.name)+" · "+hero.role;
   else if(isActive)sub=(draft.phase==="ban"?"Sedang memban":"Sedang memilih")+thinkDots();
-  else if(slot.isPlayer)sub=draft.phase==="ban"?"Giliranmu memban":"Memilih…";
+  else if(slot.isRemote){
+    var rr=rankOf(slot.rank||0);
+    sub='<span style="color:'+rr.cur.color+'">'+rr.cur.name+"</span> · "+(slot.rank||0)+" poin";
+  }
+  else if(slot.isPlayer)sub=draft.phase==="ban"?"Menunggu giliran ban":"Menunggu giliran memilih";
   else sub="Menunggu giliran";
+  var rankBadge="";
+  if(slot.isPlayer&&account)rankBadge=rankEmblem(rankOf(account.rankPoints).cur,19);
+  else if(slot.isRemote)rankBadge=rankEmblem(rankOf(slot.rank||0).cur,19);
+  var nameBadges="";
+  if(draft.online&&slot.isPlayer)nameBadges+=' <span class="you-badge">KAMU</span>';
+  if((slot.isPlayer||slot.isRemote)&&slot.name.toLowerCase()==="admin")
+    nameBadges+=' <span class="admin-badge">ADMIN</span>';
   return '<div class="team-slot'+(isActive?" picking":"")+'">'+visual+
-    '<div class="tname">'+(slot.isPlayer&&account?rankEmblem(rankOf(account.rankPoints).cur,19):"")+
-    esc(slot.name)+(slot.isPlayer&&account.name.toLowerCase()==="admin"?' <span class="admin-badge">ADMIN</span>':"")+"</div>"+
+    '<div class="tname">'+rankBadge+esc(slot.name)+nameBadges+"</div>"+
     '<div class="thero'+(hero?"":" wait")+'">'+sub+"</div></div>";
 }
 function renderDraftTeams(){
@@ -4705,7 +5000,10 @@ function renderDraftTeams(){
 document.querySelectorAll("[data-chat]").forEach(function(b){
   b.addEventListener("click",function(){
     if(!draft)return;
-    $("chat-log").innerHTML="<b>"+esc(account.name)+":</b> "+esc(b.getAttribute("data-chat"));
+    var text=b.getAttribute("data-chat");
+    setDraftChat("<b>"+esc(account.name)+":</b> "+esc(text),true);
+    if(draft.online&&typeof mpSendDraftIntent==="function")
+      mpSendDraftIntent({t:"draftChat",text:text});
     sfx(560,.06,"sine",.04);
   });
 });
@@ -4717,14 +5015,15 @@ $("btn-suggest").addEventListener("click",function(){
     if(!cand)return;
     draft.banSelected=cand.id;
     if(draft.role!=="Semua"&&draft.role!==cand.role){draft.role="Semua";renderDraftTabs();}
-    renderDraftAll();savePlayResume();
-    $("chat-log").innerHTML="Saran ban: <b>"+esc(cand.name)+"</b> ("+cand.role+") — hero kuat yang berbahaya kalau dipakai musuh.";
+    renderDraftAll();savePlayResume();draftSendHover(cand.id);
+    setDraftChat("Saran ban: <b>"+esc(cand.name)+"</b> ("+cand.role+") — hero kuat yang berbahaya kalau dipakai musuh.",true);
     sfx(392,.12,"triangle",.06,294);
     return;
   }
   if(draft.locked)return;
   var pool=availableHeroes();
-  var haveRoles=draft.blue.filter(function(s){return s.hero;}).map(function(s){return heroById(s.hero).role;});
+  var myTeamSlots=draft.myTeam===0?draft.blue:draft.red;
+  var haveRoles=myTeamSlots.filter(function(s){return s.hero;}).map(function(s){return heroById(s.hero).role;});
   var prefer=["Fighter","Tank","Marksman","Mage","Support","Assassin"];
   var pick=null;
   for(var i=0;i<prefer.length&&!pick;i++){
@@ -4736,8 +5035,8 @@ $("btn-suggest").addEventListener("click",function(){
   draft.selected=pick.id;
   if(account){account.lastHero=pick.id;saveAccount();}
   if(draft.role!=="Semua"&&draft.role!==pick.role){draft.role="Semua";renderDraftTabs();}
-  renderDraftAll();savePlayResume();
-  $("chat-log").innerHTML="Saran: <b>"+esc(pick.name)+"</b> ("+pick.role+") — "+esc(pick.desc);
+  renderDraftAll();savePlayResume();draftSendHover(pick.id);
+  setDraftChat("Saran: <b>"+esc(pick.name)+"</b> ("+pick.role+") — "+esc(pick.desc),true);
   sfx(990,.1,"triangle",.06,1320);
 });
 $("btn-lock").addEventListener("click",function(){
@@ -4762,85 +5061,21 @@ function botPickHero(slot){
   }
   return pool[Math.floor(Math.random()*pool.length)];
 }
-function lockHero(auto){
-  if(!draft||draft.phase!=="pick"||draft.locked||draft.paused)return;
-  var thisDraft=draft;
-  ensureDraftSelections();
-  draft.locked=true;
-  draft.blue[0].hero=draft.selected;
-  draft.activeSlot=null;
-  if(account){account.lastHero=draft.selected;saveAccount();}
-  $("chat-log").innerHTML=(auto?"Waktu habis! ":"")+"<b>"+esc(account.name)+"</b> mengunci <b>"+
-    esc(heroById(draft.selected).name)+"</b>. Teman &amp; musuh memilih satu-satu…";
-  sfx(880,.14,"triangle",.08,1174);
-  /* giliran bot bergantian musuh/teman, masing-masing berpikir dulu */
-  var queue=[],size=draft.blue.length;
-  for(var i=0;i<size;i++){
-    if(draft.red[i])queue.push(draft.red[i]);
-    if(draft.blue[i+1])queue.push(draft.blue[i+1]);
-  }
-  draft.pickQueue=queue;draft.pickIndex=0;
-  renderDraftAll();savePlayResume();
-  botPickTurn(thisDraft);
-}
-function botPickTurn(thisDraft){
-  if(draft!==thisDraft||thisDraft.finished)return;
-  if(thisDraft.pickIndex>=thisDraft.pickQueue.length){
-    thisDraft.finished=true;
-    thisDraft.activeSlot=null;
-    if(thisDraft.timer)clearInterval(thisDraft.timer);
-    $("chat-log").innerHTML="Semua hero terkunci! Pertandingan dimulai…";
-    renderDraftAll();savePlayResume();
-    sfx(1046,.18,"triangle",.08,1318);
-    var beginMatch=function(){
-      if(draft!==thisDraft)return;
-      if(thisDraft.paused){
-        thisDraft.startTimer=setTimeout(beginMatch,350);
-        return;
-      }
-      var blue=thisDraft.blue.slice(),red=thisDraft.red.slice(),mode=thisDraft.mode;
-      draft=null;
-      var started=false;
-      try{started=startMatch(mode,blue,red);}catch(e){started=false;}
-      if(!started){
-        if(match){match.running=false;match=null;}
-        allowExplicitPlayExit();enterLobby();
-        toast("Pertandingan gagal dimulai — coba tekan PLAY lagi ya.");
-      }
-    };
-    thisDraft.startTimer=setTimeout(beginMatch,1200);
-    return;
-  }
-  var slot=thisDraft.pickQueue[thisDraft.pickIndex];
-  thisDraft.activeSlot=slot;
-  var ms=thinkMs(2600,4800); /* bot tidak buru-buru: berpikir beberapa detik */
-  thisDraft.seconds=ms/1000;thisDraft.secondsMax=ms/1000;
-  renderDraftAll();savePlayResume();
-  var doPick=function(){
-    if(draft!==thisDraft||thisDraft.finished)return;
-    if(thisDraft.paused){thisDraft.pickTimers.push(setTimeout(doPick,350));return;}
-    var hero=botPickHero(slot);
-    if(hero){
-      slot.hero=hero.id;
-      $("chat-log").innerHTML="<b>"+esc(slot.name)+"</b> memilih <b>"+esc(hero.name)+"</b> ("+hero.role+")";
-      sfx(slot.team===1?520:760,.09,"sine",.05);
-    }
-    thisDraft.pickIndex++;
-    thisDraft.activeSlot=null;
-    renderDraftAll();savePlayResume();
-    thisDraft.pickTimers.push(setTimeout(function(){botPickTurn(thisDraft);},550));
-  };
-  thisDraft.pickTimers.push(setTimeout(doPick,ms));
+function clearDraftTimers(thisDraft){
+  if(!thisDraft)return;
+  if(thisDraft.timer)clearInterval(thisDraft.timer);
+  (thisDraft.pickTimers||[]).forEach(clearTimeout);
+  if(thisDraft.startTimer)clearTimeout(thisDraft.startTimer);
 }
 function cancelDraft(thisDraft){
   /* hanya draft yang sedang aktif dan belum masuk pertandingan yang boleh
      dibatalkan; callback/timer lama tidak bisa membuang pertandingan */
   if(!draft||match||(thisDraft&&draft!==thisDraft))return false;
-  if(draft.timer)clearInterval(draft.timer);
-  draft.pickTimers.forEach(clearTimeout);
-  if(draft.startTimer)clearTimeout(draft.startTimer);
+  var wasOnline=draft.online;
+  clearDraftTimers(draft);
   draft=null;
   clearPlayResume();
+  if(wasOnline&&typeof mpDraftCancelledLocal==="function")mpDraftCancelledLocal();
   allowExplicitPlayExit();
   return enterLobby();
 }
@@ -8093,6 +8328,7 @@ function matchLoop(ts){
   }
   if(match.mpGuest){ /* tamu: dunia digerakkan snapshot host, bukan simulasi lokal */
     mpGuestFrame(dt);
+    if(!match)return; /* koneksi putus di tengah frame: sudah kembali ke lobby */
     renderer3d.render(match.scene,match.camera);
     return;
   }
@@ -8864,8 +9100,8 @@ $("btn-quit-match").addEventListener("click",function(){
       enterLobby();
     });
 });
-function cleanupMatch(){
-  if(typeof mp!=="undefined"&&mp&&(mp.active||mp.inMatch))mpResetSession();
+function cleanupMatch(keepMp){
+  if(!keepMp&&typeof mp!=="undefined"&&mp&&(mp.active||mp.inMatch))mpResetSession();
   stopMvpConfetti();
   clearPlayResume();
   stopAnnouncer();
@@ -8887,6 +9123,7 @@ function cleanupMatch(){
   $("respawn-veil").classList.remove("show");
   $("kill-feed").classList.remove("show");
   if($("active-cluster"))$("active-cluster").innerHTML="";
+  if(typeof updateMpConnUI==="function")updateMpConnUI();
 }
 /* memakai item aktif (pemain & bot memakai jalur yang sama) */
 function useActiveItem(u,item){
@@ -9296,7 +9533,8 @@ function endMatch(win){
   match.over=true;
   if(typeof mp!=="undefined"&&mp&&mp.inMatch&&mp.role==="host"){
     mpSendSnapshot();
-    mpSend({t:"end",winBlue:win===(!!match.player&&match.player.team===0)});
+    mpSend({t:"end",winBlue:win===(!!match.player&&match.player.team===0),
+      score:match.score.slice()});
   }
   clearPlayResume();
   setMusicMode("lobby"); /* pertandingan selesai: kembali ke musik santai */
@@ -9340,9 +9578,14 @@ function endMatch(win){
   var title=$("result-title");
   title.textContent=win?"KEMENANGAN!":"KEKALAHAN";
   title.className=win?"win":"lose";
-  $("result-sub").textContent=win?
+  $("result-sub").textContent=(win?
     "Kristal musuh hancur! Tim "+account.name+" menang di mode "+mode.name+".":
-    "Kristalmu hancur di mode "+mode.name+". Ayo coba lagi, "+account.name+"!";
+    "Kristalmu hancur di mode "+mode.name+". Ayo coba lagi, "+account.name+"!")+
+    (typeof mp!=="undefined"&&mp&&mp.inMatch?
+      " Skor akhir "+((mp.finalScore||match.score)[0])+"–"+
+      ((mp.finalScore||match.score)[1])+" melawan "+(mp.peerName||"teman")+".":"");
+  if(typeof updateRematchUI==="function")updateRematchUI();
+  if(typeof updateMpConnUI==="function")updateMpConnUI();
   match.assists=match.player.stats.assists;
   renderMvpBoard(win);
   $("res-kda").textContent=match.kills+"/"+match.deaths+"/"+match.assists;
@@ -9381,6 +9624,7 @@ function endMatch(win){
 }
 $("btn-result-lobby").addEventListener("click",function(){
   if(!match||!match.over||currentScreen!=="screen-game")return;
+  if(typeof mp!=="undefined"&&mp&&mp.inMatch&&mp.connected)mpSend({t:"leave"});
   stopMvpConfetti();
   $("result-overlay").classList.remove("open");
   clearPlayResume();
@@ -9639,22 +9883,31 @@ $("btn-account-login").addEventListener("click",showLogin);
 /* ================= MULTIPLAYER (PeerJS, host-authoritative) =================
    Tanpa server sendiri: dua browser terhubung peer-to-peer lewat PeerJS.
    - Buat Room: host dapat kode 6 huruf, teman Masuk Room pakai kode itu.
-   - Cari Lawan Multiplayer: antrean slot peer tetap — yang pertama
+   - Cari Lawan Multiplayer / PLAY: antrean slot peer tetap — yang pertama
      mengklaim slot jadi host menunggu, berikutnya otomatis gabung ke host
      itu; kalau slot penuh/terisi, lanjut slot berikutnya.
+   Ketemu teman online langsung masuk draft yang SAMA seperti lawan bot:
+   fase ban bergiliran lalu pilih hero bergiliran, slot biru/merah, timer,
+   tab role, grid hero. Host otoritatif mengatur giliran/timer/bot; tamu
+   mengirim pilihan ban/pick/hover dan menerima keadaan draft resmi.
    Host menjalankan simulasi pertandingan; tamu (tim merah) mengirim input
    gerak/serang/skill/recall/item dan merender snapshot keadaan dari host.
    Slot kosong tetap diisi bot seperti biasa — bot tidak dihapus. Kalau
-   teman terputus di tengah pertandingan, heronya diambil alih bot. */
+   teman terputus saat draft/pertandingan di sisi host, slotnya diambil
+   alih bot; kalau host yang hilang di sisi tamu, tamu kembali ke lobby
+   dengan pesan jelas. Ada ping/status koneksi dan main lagi bersama. */
 var MP_PREFIX="arena-legenda-kg-";
 var MP_QUEUE_SLOTS=8;
 var mp={active:false,role:null,peer:null,conn:null,code:"",queue:false,
-  searching:false,connected:false,inMatch:false,myPick:"arjuna",peerPick:null,
-  peerName:"",hostModeId:null,status:"Belum terhubung.",sub:"",statusState:"idle",
+  searching:false,connected:false,inMatch:false,inDraft:false,myPick:"arjuna",
+  peerName:"",peerRank:0,peerAvatar:"es",hostModeId:null,
+  status:"Belum terhubung.",sub:"",statusState:"idle",
   input:{mx:0,mz:0,atk:false},atkHeld:false,inputTimer:null,joinTimer:null,
   scanTimer:null,lastInputAt:0,lastSnapAt:0,snapTimer:0,token:0,prevMode:null,
   queueJoinIndex:0,guestProj:[],lastLevel:1,lastShopKey:"",rainFx:{},
-  helloTimer:null,lastErr:""};
+  helloTimer:null,lastErr:"",pingTimer:null,pingMs:null,lastDataAt:0,
+  draftSeq:0,lastDraftSeq:0,lastDraftAt:0,draftWaitTimer:null,
+  startWaitTimer:null,rematchMe:false,rematchPeer:false,finalScore:null};
 function mpSend(obj){
   if(mp.conn&&mp.conn.open){try{mp.conn.send(obj);}catch(e){}}
 }
@@ -9670,44 +9923,33 @@ function mpRefreshLobbyBtn(){
   var sub=$("mp-lobby-sub");
   if(!sub)return;
   if(mp.inMatch)sub.textContent="Pertandingan multiplayer melawan "+(mp.peerName||"teman")+" sedang berjalan.";
-  else if(mp.connected)sub.textContent="Terhubung dengan "+(mp.peerName||"teman")+" — ketuk untuk memilih hero & mulai.";
+  else if(mp.inDraft)sub.textContent="Draft online melawan "+(mp.peerName||"teman")+" sedang berjalan — ban & pilih hero bergiliran.";
+  else if(mp.connected&&mp.role==="host")sub.textContent="Terhubung dengan "+(mp.peerName||"teman")+" — ketuk untuk mulai draft ban & pilih hero.";
+  else if(mp.connected)sub.textContent="Terhubung dengan "+(mp.peerName||"teman")+" — menunggu host mulai draft ban & pilih hero.";
   else if(mp.searching)sub.textContent="Mencari lawan multiplayer otomatis… ketuk untuk melihat status / batal.";
   else if(mp.active&&mp.role==="host"&&mp.code)sub.textContent="Room "+mp.code+" menunggu teman masuk — ketuk untuk melihat kode.";
   else if(mp.active)sub.textContent="Multiplayer aktif — ketuk untuk melihat status koneksi.";
   else sub.textContent="Main sama teman pakai kode room. PLAY sudah otomatis cari pemain online; bot tetap mengisi slot kosong.";
 }
-function mpRenderPicks(){
-  var grid=$("mp-pick-grid");
-  if(!grid)return;
-  grid.innerHTML="";
-  HEROES.forEach(function(hero){
-    var taken=mp.peerPick===hero.id&&mp.myPick!==hero.id;
-    var b=document.createElement("button");
-    b.className="mp-pick"+(mp.myPick===hero.id?" sel":"")+(taken?" taken":"");
-    b.innerHTML=portraitImg(hero)+"<b>"+esc(hero.name)+"</b><span>"+hero.role+(taken?" · diambil lawan":"")+"</span>";
-    b.setAttribute("aria-label","Pilih hero "+hero.name+(taken?" (sudah diambil lawan)":""));
-    b.addEventListener("click",function(){
-      if(mp.inMatch)return;
-      if(taken){toast(hero.name+" sudah dipilih lawan — pilih hero lain ya.");return;}
-      mp.myPick=hero.id;
-      if(account){account.lastHero=hero.id;saveAccount();}
-      sfx(720,.07,"sine",.05);
-      if(mp.connected)mpSend({t:"pick",hero:hero.id});
-      mpRender();
-    });
-    grid.appendChild(b);
-  });
-  var myHero=heroById(mp.myPick);
-  var line="Kamu: <b>"+esc(myHero.name)+"</b> ("+myHero.role+") · Lawan: ";
+function mpRenderInfo(){
+  var line=$("mp-picks-line");
+  if(!line)return;
+  var myRank=account?rankOf(account.rankPoints):null;
+  var html="Kamu: <b>"+esc(account?account.name:"")+"</b>"+
+    (myRank?' (<span style="color:'+myRank.cur.color+'">'+myRank.cur.name+
+      "</span> · "+account.rankPoints+" poin)":"")+" · Lawan: ";
   if(mp.connected&&mp.peerName){
-    line+="<b>"+esc(mp.peerName)+"</b>"+
-      (mp.peerPick?" — <b>"+esc(heroById(mp.peerPick).name)+"</b>":" — sedang memilih hero…");
-  }else line+="belum terhubung";
+    var pr=rankOf(mp.peerRank||0);
+    html+="<b>"+esc(mp.peerName)+"</b> ("+
+      '<span style="color:'+pr.cur.color+'">'+pr.cur.name+"</span> · "+
+      (mp.peerRank||0)+" poin)";
+  }else html+="belum terhubung";
   var mode=mp.role==="guest"&&mp.hostModeId?modeById(mp.hostModeId):currentMode;
-  line+="<br>Mode: <b>"+esc(mode.name)+"</b> ("+esc(mode.tag)+")"+
+  html+="<br>Mode: <b>"+esc(mode.name)+"</b> ("+esc(mode.tag)+")"+
     (mode.teamSize>1?" · sisa slot diisi bot":" · duel tanpa bot")+
-    (mp.role==="host"?" · kamu host (tim biru)":mp.role==="guest"?" · kamu tamu (tim merah)":"");
-  $("mp-picks-line").innerHTML=line;
+    (mp.role==="host"?" · kamu host (tim biru)":mp.role==="guest"?" · kamu tamu (tim merah)":"")+
+    "<br>Draft ban &amp; pilih hero sama seperti lawan bot.";
+  line.innerHTML=html;
 }
 function mpRender(){
   mpSetStatus(mp.status,mp.sub,mp.statusState);
@@ -9720,13 +9962,18 @@ function mpRender(){
   $("btn-mp-join").disabled=mp.active;
   $("mp-join-code").disabled=mp.active;
   var start=$("btn-mp-start");
-  var showStart=mp.active&&mp.role==="host"&&mp.connected&&!mp.inMatch;
+  var showStart=mp.active&&mp.connected&&!mp.inMatch&&!mp.inDraft;
   start.classList.toggle("show",showStart);
-  start.disabled=!(mp.peerPick&&mp.peerPick!==mp.myPick);
-  start.textContent=mp.peerPick&&mp.peerPick!==mp.myPick?
-    "MULAI PERTANDINGAN":"MENUNGGU LAWAN PILIH HERO…";
-  $("btn-mp-cancel").classList.toggle("show",mp.active&&!mp.inMatch);
-  mpRenderPicks();
+  if(mp.role==="host"){
+    start.disabled=false;
+    start.textContent="MULAI DRAFT — BAN & PILIH HERO";
+  }else{
+    start.disabled=true;
+    start.textContent="MENUNGGU HOST MULAI DRAFT…";
+  }
+  $("btn-mp-cancel").classList.toggle("show",mp.active&&!mp.inMatch&&!mp.inDraft);
+  mpRenderInfo();
+  updateMpConnUI();
   mpRefreshLobbyBtn();
 }
 function mpOpen(){
@@ -9743,6 +9990,9 @@ function mpOpen(){
   mpRender();
 }
 function mpDestroyNet(){
+  mpPingStop();
+  if(mp.draftWaitTimer){clearTimeout(mp.draftWaitTimer);mp.draftWaitTimer=null;}
+  if(mp.startWaitTimer){clearTimeout(mp.startWaitTimer);mp.startWaitTimer=null;}
   if(mp.helloTimer){clearInterval(mp.helloTimer);mp.helloTimer=null;}
   if(mp.inputTimer){clearInterval(mp.inputTimer);mp.inputTimer=null;}
   if(mp.joinTimer){clearTimeout(mp.joinTimer);mp.joinTimer=null;}
@@ -9756,7 +10006,10 @@ function mpResetSession(){
   mp.token++;
   mpDestroyNet();
   mp.active=false;mp.role=null;mp.code="";mp.queue=false;mp.searching=false;
-  mp.connected=false;mp.inMatch=false;mp.peerPick=null;mp.peerName="";
+  mp.connected=false;mp.inMatch=false;mp.inDraft=false;
+  mp.peerName="";mp.peerRank=0;mp.peerAvatar="es";mp.pingMs=null;
+  mp.draftSeq=0;mp.lastDraftSeq=0;mp.rematchMe=false;mp.rematchPeer=false;
+  mp.finalScore=null;
   mp.hostModeId=null;mp.atkHeld=false;mp.input={mx:0,mz:0,atk:false};
   mp.guestProj=[];mp.rainFx={};mp.lastShopKey="";mp.lastErr="";
   if(mp.prevMode){currentMode=mp.prevMode;mp.prevMode=null;
@@ -9766,6 +10019,7 @@ function mpResetSession(){
   mp.statusState="idle";
   if($("mp-overlay"))mpRender();
   mpRefreshLobbyBtn();
+  updateMpConnUI();
 }
 function mpCancel(msg,silent){
   if(mp.conn&&mp.conn.open)mpSend({t:"leave"});
@@ -9874,7 +10128,7 @@ function mpCreateRoom(){
   if(typeof Peer==="undefined"){mpSetStatus("Multiplayer belum bisa dimuat.","Butuh internet untuk memuat koneksi multiplayer.","err");mpRender();return;}
   var token=++mp.token;
   mp.active=true;mp.role="host";mp.queue=false;mp.searching=false;mp.connected=false;
-  mp.peerName="";mp.peerPick=null;
+  mp.peerName="";mp.peerRank=0;mp.peerAvatar="es";
   mpSetStatus("Membuat room…","Menyiapkan kode room untuk temanmu.","wait");
   mpRender();
   var attempt=function(n){
@@ -9883,7 +10137,7 @@ function mpCreateRoom(){
     mpMakePeer(MP_PREFIX+mp.code.toLowerCase(),token,function(peer){
       mpHostPeerReady(peer);
       mpSetStatus("Room siap — menunggu teman masuk.",
-        "Bagikan kode "+mp.code+" ke teman. Teman menekan MULTIPLAYER lalu Masuk Room pakai kode itu. Pilih heromu sambil menunggu.","wait");
+        "Bagikan kode "+mp.code+" ke teman. Teman menekan MULTIPLAYER lalu Masuk Room pakai kode itu. Begitu terhubung, kamu menekan MULAI DRAFT untuk ban & pilih hero.","wait");
       sfx(784,.14,"triangle",.07,1046);
       mpRender();
     },function(){
@@ -9908,7 +10162,7 @@ function mpConnectAsGuest(remoteId,token,onFail){
       mp.lastErr="";
       var hello=function(){
         if(token!==mp.token||mp.conn!==conn||mp.connected)return;
-        mpSend({t:"hello",v:1,name:account.name,pick:mp.myPick,queue:!!mp.queue});
+        mpSend({t:"hello",v:2,name:account.name,rank:account.rankPoints,avatar:account.avatar,queue:!!mp.queue});
       };
       hello();
       if(mp.helloTimer)clearInterval(mp.helloTimer);
@@ -9923,7 +10177,7 @@ function mpJoinRoom(){
   if(code.length<4){toast("Isi kode room dari temanmu dulu ya.");return;}
   var token=++mp.token;
   mp.active=true;mp.role="guest";mp.queue=false;mp.searching=false;mp.connected=false;
-  mp.code=code;mp.peerName="";mp.peerPick=null;
+  mp.code=code;mp.peerName="";mp.peerRank=0;mp.peerAvatar="es";
   mpSetStatus("Menghubungi room "+code+"…","Menunggu host menerima koneksimu.","wait");
   mpRender();
   mp.joinTimer=setTimeout(function(){
@@ -9945,9 +10199,9 @@ function mpQueueSearch(){
   if(typeof Peer==="undefined"){mpSetStatus("Multiplayer belum bisa dimuat.","Butuh internet untuk memuat koneksi multiplayer.","err");mpRender();return;}
   var token=++mp.token;
   mp.active=true;mp.queue=true;mp.searching=true;mp.role=null;mp.connected=false;
-  mp.code="";mp.peerName="";mp.peerPick=null;
+  mp.code="";mp.peerName="";mp.peerRank=0;mp.peerAvatar="es";
   mpSetStatus("Mencari lawan multiplayer otomatis…",
-    "Tanpa kode: kamu dipertemukan dengan pemain lain yang sama-sama mencari. Pilih heromu sambil menunggu.","wait");
+    "Tanpa kode: kamu dipertemukan dengan pemain lain yang sama-sama mencari. Begitu ketemu, langsung masuk draft ban & pilih hero.","wait");
   mpRender();
   mpQueueScan(1,token);
 }
@@ -9973,7 +10227,7 @@ function mpQueueScan(i,token){
     if(settled)return;settled=true;clearTimeout(claimTimer);
     mpHostPeerReady(peer);
     mpSetStatus("Mencari lawan multiplayer otomatis…",
-      "Kamu menunggu di antrean — pemain berikutnya yang mencari akan masuk otomatis sebagai lawanmu. Pilih heromu sambil menunggu.","wait");
+      "Kamu menunggu di antrean — pemain berikutnya yang mencari akan masuk otomatis sebagai lawanmu, lalu draft ban & pilih hero dimulai.","wait");
     mpRender();
   },function(){
     /* slot sudah ada host menunggu: gabung ke host itu */
@@ -10020,8 +10274,9 @@ function mpQueueJoin(i,token){
    Main Lawan Bot Sekarang. Kalau sampai waktunya habis nggak ada pemain
    online yang ketemu, antrean ditutup dan pertandingan otomatis lanjut
    lawan bot seperti biasa (mencari lawan bot -> ban -> draft) dengan
-   pesan jelas. Kalau ketemu pemain, lanjut multiplayer seperti sekarang
-   (pilih hero di popup MULTIPLAYER, slot kosong diisi bot).
+   pesan jelas. Kalau ketemu pemain, langsung masuk draft online yang
+   sama seperti lawan bot (ban bergiliran lalu pilih hero bergiliran,
+   slot kosong diisi bot).
    Mode Latihan/Duel tetap langsung lawan bot. Tombol MULTIPLAYER kode
    room tetap ada untuk main sama teman. */
 var PLAY_ONLINE_WAIT_MS=10000;
@@ -10100,13 +10355,20 @@ function playSearchTick(){
 }
 function playSearchFound(){
   if(!playSearch)return;
-  playSearchStopTimer();playSearch=null;
   sfx(880,.16,"triangle",.08,1318);
-  showScreen("screen-lobby");
-  refreshLobby();
-  $("mp-overlay").classList.add("open");
-  mpRender();
-  toast("Pemain online ditemukan: "+(mp.peerName||"lawan")+"! Pilih hero — slot kosong tetap diisi bot.");
+  if(mp.role==="host"){
+    playSearchStopTimer();playSearch=null;
+    toast("Pemain online ditemukan: "+(mp.peerName||"lawan")+"! Masuk draft ban & pilih hero.");
+    mpHostStartDraft();
+  }else{
+    /* tamu menunggu draftStart dari host (beberapa saat lagi) */
+    playSearchStopTimer();
+    $("online-status").textContent="Pemain online ditemukan: "+(mp.peerName||"lawan")+"!";
+    $("online-detail").textContent="Masuk draft ban & pilih hero yang sama seperti lawan bot…";
+    $("online-count").textContent="✓";
+    $("online-bar-fill").style.width="100%";
+    toast("Pemain online ditemukan: "+(mp.peerName||"lawan")+"! Masuk draft ban & pilih hero.");
+  }
 }
 function playSearchFallbackBot(notice){
   if(!playSearch)return;
@@ -10125,57 +10387,147 @@ function cancelPlaySearch(){
   if(ok)toast("Pencarian pemain online dibatalkan. Kamu kembali ke lobby.");
   return ok;
 }
-function mpAutoChangePick(){
-  for(var i=0;i<HEROES.length;i++){
-    if(HEROES[i].id!==mp.peerPick){mp.myPick=HEROES[i].id;break;}
-  }
-  if(account){account.lastHero=mp.myPick;saveAccount();}
-  mpSend({t:"pick",hero:mp.myPick});
-  toast("Hero kalian sama — heromu diganti ke "+heroById(mp.myPick).name+". Boleh ganti lagi di daftar hero.");
-}
 function mpOnData(data){
   if(!data||typeof data!=="object"||typeof data.t!=="string")return;
+  mp.lastDataAt=Date.now();
   if(data.t==="hello"&&mp.role==="host"){
+    if(mp.connected){
+      /* hello ulang dari tamu yang sama: balas welcome saja,
+         jangan mulai draft dua kali */
+      mpSend({t:"welcome",v:2,name:account.name,rank:account.rankPoints,
+        avatar:account.avatar,modeId:currentMode.id});
+      return;
+    }
     mp.peerName=String(data.name||"Teman").slice(0,16);
-    mp.peerPick=HEROES.some(function(h){return h.id===data.pick;})?data.pick:null;
+    mp.peerRank=Math.max(0,+data.rank||0);
+    mp.peerAvatar=avatarById(data.avatar).id;
     mp.connected=true;mp.searching=false;
     if(mp.joinTimer){clearTimeout(mp.joinTimer);mp.joinTimer=null;}
-    mpSend({t:"welcome",v:1,name:account.name,pick:mp.myPick,modeId:currentMode.id});
-    mpSetStatus("Terhubung dengan "+mp.peerName+"!",
-      "Masing-masing pilih hero (tidak boleh sama), lalu kamu sebagai host menekan MULAI PERTANDINGAN. Slot kosong diisi bot.","ok");
+    mpSend({t:"welcome",v:2,name:account.name,rank:account.rankPoints,
+      avatar:account.avatar,modeId:currentMode.id});
+    mpPingStart();
     sfx(880,.16,"triangle",.08,1318);
-    toast(mp.peerName+" masuk! Pilih hero lalu mulai pertandingan.");
-    if(playSearch)playSearchFound();
+    if(mp.queue){
+      mpSetStatus("Pemain online ditemukan: "+mp.peerName+"!",
+        "Masuk draft ban & pilih hero yang sama seperti lawan bot. Slot kosong diisi bot.","ok");
+      if(playSearch)playSearchFound();
+      else{
+        toast(mp.peerName+" masuk! Masuk draft ban & pilih hero.");
+        mpHostStartDraft();
+      }
+    }else{
+      mpSetStatus("Terhubung dengan "+mp.peerName+"!",
+        "Tekan MULAI DRAFT untuk fase ban & pilih hero bergiliran, sama seperti lawan bot. Slot kosong diisi bot.","ok");
+      toast(mp.peerName+" masuk! Tekan MULAI DRAFT untuk ban & pilih hero.");
+    }
     mpRender();
   }else if(data.t==="welcome"&&mp.role==="guest"){
+    if(mp.connected)return;
     mp.peerName=String(data.name||"Host").slice(0,16);
-    mp.peerPick=HEROES.some(function(h){return h.id===data.pick;})?data.pick:null;
+    mp.peerRank=Math.max(0,+data.rank||0);
+    mp.peerAvatar=avatarById(data.avatar).id;
     mp.hostModeId=MODES.some(function(m){return m.id===data.modeId;})?data.modeId:"casual";
     mp.connected=true;mp.searching=false;
     if(mp.joinTimer){clearTimeout(mp.joinTimer);mp.joinTimer=null;}
     if(mp.helloTimer){clearInterval(mp.helloTimer);mp.helloTimer=null;}
-    mpSetStatus("Terhubung dengan host "+mp.peerName+"!",
-      "Pilih heromu, lalu tunggu host menekan MULAI PERTANDINGAN. Kamu tim merah, slot kosong diisi bot.","ok");
+    mpPingStart();
     sfx(880,.16,"triangle",.08,1318);
-    toast("Terhubung dengan "+mp.peerName+"!");
-    if(mp.peerPick&&mp.myPick===mp.peerPick)mpAutoChangePick();
-    else mpSend({t:"pick",hero:mp.myPick});
-    if(playSearch)playSearchFound();
-    mpRender();
-  }else if(data.t==="pick"){
-    if(!HEROES.some(function(h){return h.id===data.hero;}))return;
-    mp.peerPick=data.hero;
-    if(data.hero===mp.myPick){
-      if(mp.role==="host"){
-        mp.peerPick=null;
-        mpSend({t:"pickReject",hero:data.hero});
-        mpSetStatus("Hero kalian sama.","Temanmu diminta memilih hero lain. Kamu tetap "+heroById(mp.myPick).name+".","wait");
-      }else mpAutoChangePick();
+    if(mp.queue){
+      mpSetStatus("Pemain online ditemukan: "+mp.peerName+"!",
+        "Masuk draft ban & pilih hero yang sama seperti lawan bot. Kamu tim merah, slot kosong diisi bot.","ok");
+      toast("Terhubung dengan "+mp.peerName+"! Masuk draft ban & pilih hero.");
+      if(mp.draftWaitTimer)clearTimeout(mp.draftWaitTimer);
+      mp.draftWaitTimer=setTimeout(mpDraftWaitTimeout,12000);
+      if(playSearch)playSearchFound();
+    }else{
+      mpSetStatus("Terhubung dengan host "+mp.peerName+"!",
+        "Tunggu host menekan MULAI DRAFT. Draft-nya sama seperti lawan bot: ban bergiliran lalu pilih hero. Kamu tim merah, slot kosong diisi bot.","ok");
+      toast("Terhubung dengan "+mp.peerName+"! Menunggu host mulai draft.");
     }
     mpRender();
-  }else if(data.t==="pickReject"&&mp.role==="guest"){
-    mpAutoChangePick();
-    mpRender();
+  }else if(data.t==="draftStart"&&mp.role==="guest"){
+    mpGuestStartDraft(data);
+  }else if(data.t==="draftState"&&mp.role==="guest"){
+    mpApplyDraftState(data);
+  }else if(data.t==="draftTick"&&mp.role==="guest"){
+    if(draft&&draft.online&&!draft.finished&&
+       data.phase===draft.phase&&data.banIndex===draft.banIndex&&
+       data.pickIndex===draft.pickIndex){
+      if(typeof data.seconds==="number")draft.seconds=Math.max(0,data.seconds);
+      if(typeof data.secondsMax==="number"&&data.secondsMax>0)
+        draft.secondsMax=data.secondsMax;
+      if(typeof data.chat==="string"&&data.chat&&
+         Date.now()>draft.localChatUntil){
+        var safeChat=mpSafeChatHTML(data.chat);
+        if(safeChat!==draft.chatHTML){
+          draft.chatHTML=safeChat;
+          $("chat-log").innerHTML=safeChat;
+        }
+      }
+      updateDraftTimer();
+    }
+  }else if(data.t==="draftBan"&&mp.role==="host"){
+    if(draft&&draft.online&&draft.phase==="ban"&&!draft.finished&&
+       draft.activeSlot&&draft.activeSlot.isRemote){
+      if(HEROES.some(function(h){return h.id===data.hero;})&&
+         unavailableHeroIds().indexOf(data.hero)<0){
+        applyBan(draft.activeSlot,data.hero,false);
+      }else{
+        mpSend({t:"draftReject",msg:"Hero itu sudah diban/diambil — pilih hero lain untuk diban ya."});
+        mpBroadcastDraftState();
+      }
+    }else mpBroadcastDraftState();
+  }else if(data.t==="draftPick"&&mp.role==="host"){
+    if(draft&&draft.online&&draft.phase==="pick"&&!draft.finished&&
+       draft.activeSlot&&draft.activeSlot.isRemote){
+      if(HEROES.some(function(h){return h.id===data.hero;})&&
+         unavailableHeroIds().indexOf(data.hero)<0){
+        applyPick(draft.activeSlot,data.hero,false);
+      }else{
+        mpSend({t:"draftReject",msg:"Hero itu sudah diban/diambil — pilih hero lain ya."});
+        mpBroadcastDraftState();
+      }
+    }else mpBroadcastDraftState();
+  }else if(data.t==="draftHover"){
+    if(draft&&draft.online&&!draft.finished&&
+       HEROES.some(function(h){return h.id===data.hero;})){
+      draft.hoverHero=data.hero;
+      renderDraftGrid();
+    }
+  }else if(data.t==="draftChat"){
+    if(draft&&draft.online&&typeof data.text==="string"){
+      setDraftChat("<b>"+esc(mp.peerName||"Lawan")+":</b> "+
+        esc(data.text.slice(0,80)));
+      if(mp.role==="host")mpBroadcastDraftState();
+    }
+  }else if(data.t==="draftReject"&&mp.role==="guest"){
+    if(draft)draft.intentSentFor="";
+    if(typeof data.msg==="string")toast(data.msg.slice(0,120));
+    if(draft)renderDraftAll();
+  }else if(data.t==="draftFail"&&mp.role==="guest"){
+    if(mp.draftWaitTimer){clearTimeout(mp.draftWaitTimer);mp.draftWaitTimer=null;}
+    if(playSearch){
+      playSearchFallbackBot("Draft online gagal dimulai — slot pemain digantikan bot. Pertandingan lawan bot dimulai!");
+    }else{
+      mpSetStatus("Draft online gagal dimulai.",
+        "Tetap terhubung — minta host menekan MULAI DRAFT lagi.","err");
+      mpRender();
+      toast("Draft online gagal dimulai.");
+    }
+  }else if(data.t==="ping"){
+    mpSend({t:"pong",at:data.at});
+  }else if(data.t==="pong"){
+    if(typeof data.at==="number"){
+      mp.pingMs=Math.max(0,Date.now()-data.at);
+      updateMpConnUI();
+    }
+  }else if(data.t==="rematch"){
+    mp.rematchPeer=true;
+    if(match&&match.over){
+      toast((mp.peerName||"Lawan")+" mau main lagi bersama!");
+      updateRematchUI();
+    }
+    mpMaybeStartRematch();
   }else if(data.t==="mode"&&mp.role==="guest"){
     if(MODES.some(function(m){return m.id===data.modeId;}))mp.hostModeId=data.modeId;
     mpRender();
@@ -10192,8 +10544,14 @@ function mpOnData(data){
   }else if(data.t==="start"&&mp.role==="guest"){
     mpGuestStart(data);
   }else if(data.t==="startFail"&&mp.role==="guest"){
-    mpSetStatus("Host gagal memulai pertandingan.","Tetap terhubung — minta host menekan MULAI PERTANDINGAN lagi.","err");
+    mp.inMatch=false;mp.inDraft=false;
+    if(mp.startWaitTimer){clearTimeout(mp.startWaitTimer);mp.startWaitTimer=null;}
+    if(draft&&draft.online){clearDraftTimers(draft);draft=null;}
+    mpSetStatus("Host gagal memulai pertandingan.","Tetap terhubung — minta host menekan MULAI DRAFT lagi.","err");
+    allowExplicitPlayExit();enterLobby();
+    $("mp-overlay").classList.add("open");
     mpRender();
+    toast("Host gagal memulai pertandingan — tetap terhubung, coba draft lagi ya.");
   }else if(data.t==="started"&&mp.role==="host"){
     mp.lastInputAt=Date.now();
   }else if(data.t==="input"&&mp.role==="host"&&mp.inMatch){
@@ -10214,6 +10572,8 @@ function mpOnData(data){
   }else if(data.t==="kill"&&mp.role==="guest"&&mp.inMatch){
     mpShowKill(data);
   }else if(data.t==="end"&&mp.role==="guest"&&mp.inMatch){
+    if(Array.isArray(data.score))
+      mp.finalScore=[+data.score[0]||0,+data.score[1]||0];
     if(match&&!match.over)endMatch(!data.winBlue);
   }else if(data.t==="leave"){
     mpPeerLeft();
@@ -10222,7 +10582,9 @@ function mpOnData(data){
 function mpHostKeepWaiting(msg){
   var c=mp.conn;mp.conn=null;
   if(c){try{c.close();}catch(e){}}
-  mp.connected=false;mp.peerName="";mp.peerPick=null;
+  mpPingStop();
+  mp.connected=false;mp.inDraft=false;
+  mp.peerName="";mp.peerRank=0;mp.peerAvatar="es";mp.pingMs=null;
   if(mp.queue&&mp.searching)
     mpSetStatus("Mencari lawan multiplayer otomatis…",
       msg+" Kamu tetap di antrean — pemain berikutnya akan masuk otomatis.","wait");
@@ -10233,13 +10595,27 @@ function mpHostKeepWaiting(msg){
   mpRender();
 }
 function mpPeerLeft(){
+  if(draft&&draft.online&&!mp.inMatch){
+    if(mp.role==="host")
+      mpDraftGuestLeft((mp.peerName||"Teman")+" keluar dari draft.");
+    else
+      mpDraftHostGone("Host keluar dari draft. Kamu kembali ke lobby — tekan PLAY untuk cari lawan lagi, kalau nggak ada digantikan bot.");
+    return;
+  }
+  if(mp.inMatch&&!match&&mp.role==="host"){
+    /* tamu pergi tepat sebelum pertandingan mulai: ditangani timer mulai */
+    mp.connected=false;return;
+  }
   if(mp.inMatch&&match&&!match.over){
     if(mp.role==="host")
       mpGuestLeftMatch((mp.peerName||"Teman")+" keluar — heronya diambil alih bot, pertandingan lanjut!");
     else mpHostGone("Host keluar dari pertandingan. Kamu kembali ke lobby.");
     return;
   }
-  if(mp.inMatch&&match&&match.over){mpResetSession();return;}
+  if(mp.inMatch&&match&&match.over){
+    mpPeerLeftAtResult((mp.peerName||"Lawan")+" keluar. Main lagi bersama tidak tersedia.");
+    return;
+  }
   if(mp.active&&mp.role==="host"&&!mp.inMatch){
     mpHostKeepWaiting((mp.peerName||"Lawan")+" keluar dari room.");
     return;
@@ -10253,7 +10629,20 @@ function mpPeerLeft(){
 function mpOnConnClose(conn){
   if(mp.conn!==conn)return;
   mp.conn=null;
-  if(mp.inMatch&&match&&match.over){mpResetSession();return;}
+  if(draft&&draft.online&&!mp.inMatch){
+    if(mp.role==="host")
+      mpDraftGuestLeft("Koneksi teman terputus saat draft.");
+    else
+      mpDraftHostGone("Koneksi ke host terputus saat draft. Kamu kembali ke lobby — tekan PLAY untuk cari lawan lagi, kalau nggak ada digantikan bot.");
+    return;
+  }
+  if(mp.inMatch&&!match&&mp.role==="host"){
+    mp.connected=false;return;
+  }
+  if(mp.inMatch&&match&&match.over){
+    mpPeerLeftAtResult("Koneksi lawan terputus. Main lagi bersama tidak tersedia.");
+    return;
+  }
   if(mp.inMatch&&match){
     if(mp.role==="host")
       mpGuestLeftMatch("Koneksi teman terputus — heronya diambil alih bot, pertandingan lanjut!");
@@ -10295,53 +10684,376 @@ function mpHostGone(msg){
   toast(msg);
   mpRender();
 }
-function mpBotSlots(size,isBlue,usedHeroes){
-  var names=shuffledNames(isBlue?BOT_NAMES_ALLY:BOT_NAMES_ENEMY,Math.max(0,size-1));
-  var pool=HEROES.filter(function(h){return usedHeroes.indexOf(h.id)<0;});
-  var slots=[];
-  for(var i=0;i<size-1;i++){
-    var hero=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
-    slots.push({name:names[i]||(isBlue?"BotTeman":"BotMusuh"),hero:hero.id});
-  }
-  return slots;
-}
 function mpClearBrokenMatch(){
   /* startMatch gagal di tengah jalan: buang match setengah jadi dan
      kunci sesi bermain, tapi koneksi multiplayer tetap hidup supaya
-     host bisa menekan MULAI lagi / tamu tetap terhubung */
+     bisa mencoba lagi / tamu tetap terhubung */
   if(match){match.running=false;match=null;}
   endPlaySession();leavingPlay=false;
 }
-function mpStartMatch(){
-  if(mp.role!=="host"||!mp.connected||mp.inMatch)return;
-  if(match||draft||playSession.active){toast("Selesaikan dulu yang sedang berjalan ya.");return;}
-  if(!mp.peerPick||mp.peerPick===mp.myPick){
-    toast("Tunggu lawan memilih hero yang berbeda dulu ya.");return;
+/* ---------- draft online: host otoritatif, tamu mengirim pilihan ---------- */
+function mpSendDraftIntent(obj){mpSend(obj);}
+function mpSafeChatHTML(html){
+  /* chat draft dari lawan adalah data peer: jangan pernah masuk innerHTML
+     mentah. Escape semua, lalu hidupkan lagi hanya tag <b> untuk nama. */
+  return esc(String(html||"").slice(0,300))
+    .replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>");
+}
+function mpBroadcastDraftState(){
+  if(!draft||!draft.online||!draft.isHost)return;
+  var activeTeam=-1,activeIndex=-1;
+  if(draft.activeSlot){
+    activeTeam=draft.activeSlot.team;
+    activeIndex=(activeTeam===0?draft.blue:draft.red).indexOf(draft.activeSlot);
+  }
+  mpSend({t:"draftState",seq:++mp.draftSeq,phase:draft.phase,
+    bans:draft.bans,banIndex:draft.banIndex,pickIndex:draft.pickIndex,
+    blueHeroes:draft.blue.map(function(s){return s.hero;}),
+    redHeroes:draft.red.map(function(s){return s.hero;}),
+    activeTeam:activeTeam,activeIndex:activeIndex,
+    seconds:draft.seconds,secondsMax:draft.secondsMax,
+    chat:draft.chatHTML,finished:!!draft.finished});
+}
+function mpBroadcastDraftTick(){
+  if(!draft||!draft.online||!draft.isHost||draft.finished)return;
+  mpSend({t:"draftTick",phase:draft.phase,banIndex:draft.banIndex,
+    pickIndex:draft.pickIndex,seconds:draft.seconds,
+    secondsMax:draft.secondsMax,chat:draft.chatHTML});
+}
+function mpApplyDraftState(data){
+  if(!draft||!draft.online||draft.isHost)return;
+  if(typeof data.seq==="number"){
+    if(data.seq<=mp.lastDraftSeq)return;
+    mp.lastDraftSeq=data.seq;
+  }
+  mp.lastDraftAt=Date.now();
+  var turnChanged=data.phase!==draft.phase||
+    data.banIndex!==draft.banIndex||data.pickIndex!==draft.pickIndex;
+  if(data.phase==="ban"||data.phase==="pick")draft.phase=data.phase;
+  if(Array.isArray(data.bans)){
+    draft.bans=data.bans.filter(function(b){
+      return b&&HEROES.some(function(h){return h.id===b.hero;});
+    }).map(function(b){
+      return{hero:b.hero,team:b.team===1?1:0,by:String(b.by||"Bot").slice(0,16)};
+    });
+  }
+  var applyHeroes=function(slots,heroes){
+    if(!Array.isArray(heroes))return;
+    slots.forEach(function(slot,i){
+      slot.hero=HEROES.some(function(h){return h.id===heroes[i];})?heroes[i]:null;
+    });
+  };
+  applyHeroes(draft.blue,data.blueHeroes);
+  applyHeroes(draft.red,data.redHeroes);
+  if(typeof data.banIndex==="number")draft.banIndex=data.banIndex;
+  if(typeof data.pickIndex==="number")draft.pickIndex=data.pickIndex;
+  if(data.activeTeam===0||data.activeTeam===1){
+    var col=data.activeTeam===0?draft.blue:draft.red;
+    draft.activeSlot=col[data.activeIndex]||null;
+  }else draft.activeSlot=null;
+  if(typeof data.seconds==="number")draft.seconds=Math.max(0,data.seconds);
+  if(typeof data.secondsMax==="number"&&data.secondsMax>0)
+    draft.secondsMax=data.secondsMax;
+  draft.locked=!!(draft.mySlot&&draft.mySlot.hero);
+  if(turnChanged){draft.hoverHero=null;draft.intentSentFor="";}
+  if(typeof data.chat==="string"&&data.chat&&
+     (turnChanged||Date.now()>draft.localChatUntil)){
+    draft.chatHTML=mpSafeChatHTML(data.chat);
+    $("chat-log").innerHTML=draft.chatHTML;
+  }
+  if(data.finished&&!draft.finished){
+    draft.finished=true;
+    draft.activeSlot=null;
+    if(draft.timer)clearInterval(draft.timer);
+    sfx(1046,.18,"triangle",.08,1318);
+    if(mp.startWaitTimer)clearTimeout(mp.startWaitTimer);
+    var thisDraft=draft;
+    mp.startWaitTimer=setTimeout(function(){
+      if(draft===thisDraft&&thisDraft.finished&&!mp.inMatch)
+        mpDraftHostGone("Host tidak memulai pertandingan setelah draft. Kamu kembali ke lobby.");
+    },15000);
+  }
+  renderDraftAll();
+}
+function mpHostStartDraft(){
+  if(mp.role!=="host"||!mp.connected||mp.inMatch||mp.inDraft)return false;
+  if(match||draft||playSession.active){
+    toast("Selesaikan dulu yang sedang berjalan ya.");return false;
   }
   var mode=currentMode,size=mode.teamSize;
-  var blue=[{name:account.name,hero:mp.myPick,isPlayer:true}]
-    .concat(mpBotSlots(size,true,[mp.myPick,mp.peerPick]));
-  var red=[{name:mp.peerName,hero:mp.peerPick,isRemote:true}]
-    .concat(mpBotSlots(size,false,[mp.myPick,mp.peerPick].concat(
-      blue.slice(1).map(function(s){return s.hero;}))));
-  mp.inMatch=true;mp.searching=false;
-  clearPlayResume();
-  mpSend({t:"start",v:1,modeId:mode.id,
-    blue:blue.map(function(s){return{name:s.name,hero:s.hero};}),
-    red:red.map(function(s){return{name:s.name,hero:s.hero};})});
-  var ok=false;
-  try{ok=startMatch(mode,blue,red);}catch(e){ok=false;}
-  if(!ok||!match){
-    mp.inMatch=false;mpClearBrokenMatch();
-    mpSend({t:"startFail"});
-    mpSetStatus("Gagal memulai pertandingan.","Tetap terhubung — coba tekan MULAI PERTANDINGAN lagi.","err");
-    mpRender();
+  var allyNames=shuffledNames(BOT_NAMES_ALLY,Math.max(0,size-1));
+  var enemyNames=shuffledNames(BOT_NAMES_ENEMY,Math.max(0,size-1));
+  var blueMeta=[{name:account.name,rank:account.rankPoints,
+    avatar:account.avatar,kind:"host"}].concat(
+    allyNames.map(function(n){return{name:n,kind:"bot"};}));
+  var redMeta=[{name:mp.peerName||"Teman",rank:mp.peerRank||0,
+    avatar:mp.peerAvatar||"es",kind:"guest"}].concat(
+    enemyNames.map(function(n){return{name:n,kind:"bot"};}));
+  mp.inDraft=true;mp.draftSeq=0;mp.rematchMe=false;mp.rematchPeer=false;
+  mpSend({t:"draftStart",v:2,modeId:mode.id,blue:blueMeta,red:redMeta});
+  $("mp-overlay").classList.remove("open");
+  if(playSearch){playSearchStopTimer();playSearch=null;}
+  var ok=startDraft(null,null,{online:true,isHost:true,modeId:mode.id,
+    blueMeta:blueMeta,redMeta:redMeta});
+  if(!ok){
+    mp.inDraft=false;
+    mpSend({t:"draftFail"});
+    toast("Draft online gagal dimulai — coba lagi ya.");
+    return false;
+  }
+  mpBroadcastDraftState();
+  mpSetStatus("Draft online melawan "+(mp.peerName||"teman")+" dimulai.",
+    "Fase ban lalu pilih hero bergiliran — tampilan sama seperti lawan bot.","ok");
+  return true;
+}
+function mpGuestStartDraft(data){
+  if(mp.role!=="guest"||!mp.connected)return;
+  if(match&&match.over)mpExitMatchKeepMp();
+  if(draft&&draft.online)return; /* draft yang sama sudah jalan */
+  if(match||draft)return;
+  var mode=modeById(data.modeId),size=mode.teamSize;
+  if(!Array.isArray(data.blue)||!Array.isArray(data.red)||
+     data.blue.length!==size||data.red.length!==size){
+    mpSetStatus("Data draft dari host tidak valid.",
+      "Minta host membuat room baru.","err");
+    mpRender();return;
+  }
+  if(mp.draftWaitTimer){clearTimeout(mp.draftWaitTimer);mp.draftWaitTimer=null;}
+  mp.prevMode=mp.prevMode||currentMode;
+  currentMode=mode;mp.hostModeId=mode.id;
+  mp.inDraft=true;mp.lastDraftSeq=0;mp.lastDraftAt=Date.now();
+  mp.rematchMe=false;mp.rematchPeer=false;
+  if(playSearch){playSearchStopTimer();playSearch=null;}
+  $("mp-overlay").classList.remove("open");
+  $("result-overlay").classList.remove("open");
+  var ok=startDraft(null,null,{online:true,isHost:false,modeId:mode.id,
+    blueMeta:data.blue,redMeta:data.red});
+  if(!ok){
+    mp.inDraft=false;
+    toast("Draft online gagal dimulai — kembali ke lobby ya.");
+    allowExplicitPlayExit();enterLobby();
     return;
   }
-  match.mpHost=true;
-  mp.lastInputAt=Date.now();mp.snapTimer=1;
-  $("mp-overlay").classList.remove("open");
-  mpRefreshLobbyBtn();
+  toast("Draft dimulai melawan "+(mp.peerName||"host")+" — fase ban dulu!");
+}
+function mpStartMatchFromDraft(mode,blue,red){
+  mp.inMatch=true;mp.inDraft=false;mp.searching=false;
+  mp.rematchMe=false;mp.rematchPeer=false;mp.finalScore=null;
+  clearPlayResume();
+  mpSend({t:"start",v:2,modeId:mode.id,
+    blue:blue.map(function(s){return{name:s.name,hero:s.hero};}),
+    red:red.map(function(s){return{name:s.name,hero:s.hero};})});
+  mpSetStatus("Pertandingan multiplayer melawan "+(mp.peerName||"teman")+" dimulai.",
+    "Slot kosong diisi bot. Selamat bertarung!","ok");
+  /* jeda sangat singkat supaya tamu menerima perintah mulai dan kedua
+     pertandingan mulai bersamaan dengan hero masing-masing */
+  setTimeout(function(){
+    if(!mp.inMatch||mp.role!=="host")return;
+    if(!mp.connected){
+      /* tamu putus tepat sebelum mulai: slotnya jadi bot, lanjut sendiri */
+      red.forEach(function(s){if(s.isRemote)s.isRemote=false;});
+      mp.inMatch=false;
+      mpResetSession();
+      var startedBot=false;
+      try{startedBot=startMatch(mode,blue,red);}catch(e){startedBot=false;}
+      if(startedBot)toast("Teman terputus sebelum mulai — slotnya digantikan bot, pertandingan lanjut!");
+      else{allowExplicitPlayExit();enterLobby();
+        toast("Pertandingan gagal dimulai — coba tekan PLAY lagi ya.");}
+      return;
+    }
+    var ok=false;
+    try{ok=startMatch(mode,blue,red);}catch(e){ok=false;}
+    if(!ok||!match){
+      mp.inMatch=false;mpClearBrokenMatch();
+      mpSend({t:"startFail"});
+      mpSetStatus("Gagal memulai pertandingan.",
+        "Tetap terhubung — tekan MULAI DRAFT lagi untuk mencoba ulang.","err");
+      allowExplicitPlayExit();enterLobby();
+      $("mp-overlay").classList.add("open");mpRender();
+      toast("Gagal memulai pertandingan — tetap terhubung, coba draft lagi ya.");
+      return;
+    }
+    match.mpHost=true;
+    mp.lastInputAt=Date.now();mp.snapTimer=1;
+    mpRefreshLobbyBtn();updateMpConnUI();
+  },350);
+}
+function mpDraftGuestLeft(msg){
+  /* host: tamu keluar/putus saat draft -> slotnya diambil alih bot,
+     draft dan pertandingan lanjut tanpa menunggu */
+  if(!draft||!draft.online||!draft.isHost)return false;
+  var slot=draft.remoteSlot;
+  var wasActive=slot&&draft.activeSlot===slot;
+  var guestName=slot?slot.name:(mp.peerName||"Teman");
+  if(slot){
+    slot.isRemote=false;
+    if(slot.name.indexOf("(Bot)")<0)
+      slot.name=(slot.name+" (Bot)").slice(0,16);
+  }
+  draft.online=false;draft.isHost=false;
+  draft.hoverHero=null;draft.remoteSlot=null;
+  mp.inDraft=false;
+  mpResetSession();
+  setDraftChat("<b>"+esc(msg)+"</b> Slot <b>"+esc(guestName)+
+    "</b> diambil alih bot — draft lanjut, pertandingan tetap jalan!");
+  toast(msg+" Slotnya diambil alih bot, draft lanjut!");
+  updateMpConnUI();
+  if(draft.finished){
+    /* timer selesai draft akan memulai pertandingan lawan bot */
+    renderDraftAll();savePlayResume();
+  }else if(wasActive){
+    if(draft.phase==="ban")beginBanTurn();
+    else beginPickTurn(draft);
+  }else{
+    renderDraftAll();savePlayResume();
+  }
+  return true;
+}
+function mpDraftHostGone(msg){
+  /* tamu: host keluar/putus saat draft -> kembali ke lobby dengan pesan jelas */
+  if(draft){clearDraftTimers(draft);draft=null;}
+  mp.inDraft=false;
+  if(mp.startWaitTimer){clearTimeout(mp.startWaitTimer);mp.startWaitTimer=null;}
+  if(mp.draftWaitTimer){clearTimeout(mp.draftWaitTimer);mp.draftWaitTimer=null;}
+  if(playSearch){playSearchStopTimer();playSearch=null;}
+  allowExplicitPlayExit();
+  mpResetSession();
+  enterLobby();
+  mpSetStatus(msg,
+    "Buat room, masuk pakai kode, atau cari lawan otomatis untuk bermain lagi.","err");
+  toast(msg);
+}
+function mpDraftCancelledLocal(){
+  if(mp.conn&&mp.conn.open)mpSend({t:"leave"});
+  mp.inDraft=false;
+  mpResetSession();
+  mpSetStatus("Draft online dibatalkan.",
+    "Buat room, masuk pakai kode, atau cari lawan otomatis untuk bermain lagi.","idle");
+  updateMpConnUI();
+}
+function mpDraftWatchdog(){
+  if(!draft||!draft.online||draft.isHost||draft.finished)return;
+  updateMpConnUI();
+  if(mp.lastDataAt&&Date.now()-mp.lastDataAt>15000)
+    mpDraftHostGone("Koneksi ke host terputus saat draft. Kamu kembali ke lobby — tekan PLAY untuk cari lawan lagi, kalau nggak ada digantikan bot.");
+}
+function mpDraftWaitTimeout(){
+  mp.draftWaitTimer=null;
+  if(mp.inDraft||mp.inMatch||!mp.connected)return;
+  if(playSearch){
+    playSearchFallbackBot("Pemain online ditemukan tapi draft gagal dimulai — slot pemain digantikan bot. Pertandingan lawan bot dimulai!");
+  }else{
+    mpResetSession();
+    mpSetStatus("Host tidak memulai draft.",
+      "Minta host menekan MULAI DRAFT, atau buat room / cari lawan lagi.","err");
+    mpRender();
+    toast("Host tidak memulai draft.");
+  }
+}
+/* ---------- status koneksi & ping ---------- */
+function mpPingStart(){
+  mpPingStop();
+  mp.lastDataAt=Date.now();mp.pingMs=null;
+  mp.pingTimer=setInterval(function(){
+    if(mp.connected)mpSend({t:"ping",at:Date.now()});
+    updateMpConnUI();
+  },2000);
+  mpSend({t:"ping",at:Date.now()});
+  updateMpConnUI();
+}
+function mpPingStop(){
+  if(mp.pingTimer){clearInterval(mp.pingTimer);mp.pingTimer=null;}
+}
+function mpConnText(){
+  var stale=mp.lastDataAt&&Date.now()-mp.lastDataAt>6000;
+  if(stale)return{cls:"bad",text:"Koneksi lemah — menyambung ulang…"};
+  if(mp.pingMs===null||mp.pingMs===undefined)
+    return{cls:"warn",text:"Terhubung — mengukur ping…"};
+  var q=mp.pingMs<120?"baik":mp.pingMs<300?"sedang":"lemah";
+  return{cls:q==="baik"?"":q==="sedang"?"warn":"bad",
+    text:"Terhubung · ping "+Math.round(mp.pingMs)+" ms · koneksi "+q};
+}
+function updateMpConnUI(){
+  var info=mpConnText();
+  var dc=$("draft-conn");
+  if(dc){
+    var show=!!(draft&&draft.online);
+    dc.className="draft-conn"+(show?" show":"")+(info.cls?" "+info.cls:"");
+    dc.innerHTML=show?'<span class="dot"></span>Online melawan '+
+      esc(mp.peerName||"teman")+" · "+esc(info.text.replace(/^Terhubung · /,"")):"";
+  }
+  var hud=$("hud-ping");
+  if(hud){
+    var showHud=!!(mp.inMatch&&match);
+    hud.style.display=showHud?"":"none";
+    if(showHud)hud.textContent=mp.pingMs===null||mp.pingMs===undefined?
+      "● ping…":"● "+Math.round(mp.pingMs)+" ms";
+  }
+  var line=$("mp-ping-line");
+  if(line)line.textContent=mp.connected?info.text:"";
+}
+/* ---------- main lagi bersama (rematch) ---------- */
+function mpExitMatchKeepMp(){
+  stopMvpConfetti();
+  $("result-overlay").classList.remove("open");
+  allowExplicitPlayExit();
+  cleanupMatch(true);
+  endPlaySession();
+  mp.inMatch=false;
+}
+function updateRematchUI(){
+  var btn=$("btn-result-rematch"),note=$("result-rematch-note");
+  if(!btn||!note)return;
+  if(!mp.inMatch||!match||!match.over){
+    btn.style.display="none";note.style.display="none";return;
+  }
+  btn.style.display="";note.style.display="";
+  var peer=mp.peerName||"lawan";
+  if(!mp.connected){
+    btn.disabled=true;btn.textContent="MAIN LAGI BERSAMA";
+    note.textContent=peer+" sudah keluar — main lagi bersama tidak tersedia. Kembali ke lobby untuk cari lawan baru.";
+  }else if(mp.rematchMe&&mp.rematchPeer){
+    btn.disabled=true;btn.textContent="MASUK DRAFT…";
+    note.textContent="Kalian berdua siap! Draft ban & pilih hero dimulai lagi…";
+  }else if(mp.rematchMe){
+    btn.disabled=true;btn.textContent="MENUNGGU LAWAN…";
+    note.textContent="Kamu siap main lagi. Menunggu "+peer+" menekan MAIN LAGI BERSAMA…";
+  }else if(mp.rematchPeer){
+    btn.disabled=false;btn.textContent="MAIN LAGI BERSAMA";
+    note.textContent=peer+" mau main lagi! Tekan MAIN LAGI BERSAMA untuk draft ulang.";
+  }else{
+    btn.disabled=false;btn.textContent="MAIN LAGI BERSAMA";
+    note.textContent="Main lagi bersama "+peer+" — draft ban & pilih hero diulang dari awal.";
+  }
+}
+function mpRematchPress(){
+  if(!mp.inMatch||!match||!match.over)return;
+  if(!mp.connected){
+    toast("Lawan sudah keluar — kembali ke lobby untuk cari lawan baru ya.");
+    updateRematchUI();return;
+  }
+  mp.rematchMe=true;
+  mpSend({t:"rematch"});
+  sfx(880,.14,"triangle",.07,1174);
+  updateRematchUI();
+  mpMaybeStartRematch();
+}
+function mpMaybeStartRematch(){
+  if(mp.role==="host"&&mp.rematchMe&&mp.rematchPeer&&mp.connected&&
+     match&&match.over){
+    mpExitMatchKeepMp();
+    mpHostStartDraft();
+  }
+}
+function mpPeerLeftAtResult(msg){
+  var peer=mp.peerName||"Lawan";
+  mpResetSession();
+  var btn=$("btn-result-rematch"),note=$("result-rematch-note");
+  if(btn){btn.style.display="";btn.disabled=true;
+    btn.textContent="MAIN LAGI BERSAMA";}
+  if(note){note.style.display="";
+    note.textContent=peer+" sudah keluar — main lagi bersama tidak tersedia. Kembali ke lobby untuk cari lawan baru.";}
+  toast(msg);
 }
 function mpGuestStart(data){
   var mode=modeById(data.modeId),size=mode.teamSize;
@@ -10350,14 +11062,17 @@ function mpGuestStart(data){
     data.blue.concat(data.red).every(function(s){
       return s&&HEROES.some(function(h){return h.id===s.hero;});
     });
-  if(!valid||match||draft){
+  if(!valid||match||(draft&&!draft.online)){
     mpSetStatus("Data pertandingan dari host tidak valid.","Minta host membuat room baru.","err");
     mpRender();
     return;
   }
-  mp.prevMode=currentMode;
+  if(draft){clearDraftTimers(draft);draft=null;}
+  if(mp.startWaitTimer){clearTimeout(mp.startWaitTimer);mp.startWaitTimer=null;}
+  mp.prevMode=mp.prevMode||currentMode;
   currentMode=mode;
-  mp.inMatch=true;mp.searching=false;
+  mp.inMatch=true;mp.inDraft=false;mp.searching=false;
+  mp.rematchMe=false;mp.rematchPeer=false;mp.finalScore=null;
   clearPlayResume();
   var blue=data.blue.map(function(s,i){
     return{name:String(s.name||"Bot").slice(0,16),hero:s.hero,isRemote:i===0};
@@ -10371,13 +11086,15 @@ function mpGuestStart(data){
   if(!ok||!match){
     mp.inMatch=false;mpClearBrokenMatch();
     if(mp.prevMode){currentMode=mp.prevMode;mp.prevMode=null;}
-    mpSetStatus("Gagal masuk pertandingan.","Tetap terhubung — minta host menekan MULAI PERTANDINGAN lagi.","err");
+    mpSetStatus("Gagal masuk pertandingan.","Tetap terhubung — minta host menekan MULAI DRAFT lagi.","err");
+    allowExplicitPlayExit();enterLobby();
     $("mp-overlay").classList.add("open");
     mpRender();
     return;
   }
   match.mpGuest=true;
   mp.lastSnapAt=Date.now();
+  updateMpConnUI();
   mp.lastLevel=match.player.level;
   mp.lastShopKey="";
   if(mp.inputTimer)clearInterval(mp.inputTimer);
@@ -10806,7 +11523,8 @@ $("btn-mp-create").addEventListener("click",function(){unlockAudio();mpCreateRoo
 $("btn-mp-queue").addEventListener("click",function(){unlockAudio();mpQueueSearch();});
 $("btn-mp-join").addEventListener("click",function(){unlockAudio();mpJoinRoom();});
 $("mp-join-code").addEventListener("keydown",function(e){if(e.key==="Enter")mpJoinRoom();});
-$("btn-mp-start").addEventListener("click",function(){unlockAudio();mpStartMatch();});
+$("btn-mp-start").addEventListener("click",function(){unlockAudio();mpHostStartDraft();});
+$("btn-result-rematch").addEventListener("click",function(){unlockAudio();mpRematchPress();});
 $("btn-mp-cancel").addEventListener("click",function(){
   mpCancel("Multiplayer dibatalkan. Tekan PLAY untuk cari pemain online otomatis — kalau nggak ada, digantikan bot.");
 });
