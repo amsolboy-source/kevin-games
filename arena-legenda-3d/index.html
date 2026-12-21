@@ -421,7 +421,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · login baru: kolom kosong, akun baru wajib kata sandi · <b>v21</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · login baru: kolom kosong, akun baru wajib kata sandi · HP otomatis mode ringan lancar · PC: klik kanan jalan, klik kiri serang, Q/E/R skill · <b>v22</b></div>
       <div id="mp-resume-banner" role="alert">
         <div id="mp-resume-text">Pertandingan multiplayer-mu masih berjalan.</div>
         <small id="mp-resume-sub">Sambung lagi sebelum bot mengambil alih hero-mu.</small>
@@ -1939,11 +1939,13 @@ html,body{height:100dvh}
       <button class="hud-icon-btn" id="btn-shop" title="Toko item" aria-label="Toko item"><span class="inline-ic" data-icon="cart"></span></button>
       <button class="hud-icon-btn" id="btn-pause" title="Jeda" aria-label="Jeda"><span class="inline-ic" data-icon="pause"></span></button>
     </div>
-    <div class="controls-help" id="controls-help" aria-label="Keterangan tombol komputer">
-      <div class="ch-title"><span class="inline-ic" data-icon="keyboard"></span> Tombol Komputer</div>
+    <div class="controls-help" id="controls-help" aria-label="Keterangan mouse dan tombol komputer">
+      <div class="ch-title"><span class="inline-ic" data-icon="keyboard"></span> Mouse &amp; Keyboard</div>
+      <div class="ch-row"><span class="keys"><kbd>Klik Kanan</kbd></span><span>Jalan ke titik</span></div>
+      <div class="ch-row"><span class="keys"><kbd>Klik Kiri</kbd></span><span>Serang musuh</span></div>
       <div class="ch-row"><span class="keys"><kbd data-key="KeyW">W</kbd><kbd data-key="KeyA">A</kbd><kbd data-key="KeyS">S</kbd><kbd data-key="KeyD">D</kbd></span><span>Gerak</span></div>
-      <div class="ch-row"><span class="keys"><kbd data-key="KeyJ">J</kbd></span><span>Serang</span><span class="keys"><kbd data-key="KeyK">K</kbd></span><span>Skill 1</span></div>
-      <div class="ch-row"><span class="keys"><kbd data-key="KeyL">L</kbd></span><span>Skill 2</span><span class="keys"><kbd data-key="KeyU">U</kbd></span><span>Ultimate</span></div>
+      <div class="ch-row"><span class="keys"><kbd data-key="KeyQ">Q</kbd><kbd data-key="KeyE">E</kbd><kbd data-key="KeyR">R</kbd></span><span>Skill 1 · 2 · Ult</span></div>
+      <div class="ch-row"><span class="keys"><kbd data-key="KeyJ">J</kbd></span><span>Serang</span><span class="keys"><kbd data-key="KeyK">K</kbd><kbd data-key="KeyL">L</kbd><kbd data-key="KeyU">U</kbd></span><span>Skill</span></div>
       <div class="ch-row"><span class="keys"><kbd data-key="KeyB">B</kbd></span><span>Recall</span><span class="keys"><kbd data-key="KeyT">T</kbd></span><span>Toko</span><span class="keys"><kbd data-key="KeyF">F</kbd><kbd data-key="KeyG">G</kbd></span><span>Aktif</span></div>
       <a class="kg-return kg-link" id="btn-kg-hud" href="https://kevingames.sinteniki.com/"><span class="inline-ic" data-icon="gamepad"></span> Kembali ke Menu Kevin Games</a>
     </div>
@@ -2439,13 +2441,45 @@ function isTouchDevice(){
   return !!((window.matchMedia&&window.matchMedia("(pointer:coarse)").matches)||
     ("ontouchstart" in window)||(navigator.maxTouchPoints||0)>0);
 }
+/* Deteksi HP/tablet untuk mode grafis ringan OTOMATIS (v22):
+   layar kecil, pointer kasar (sentuh) di layar tidak besar, atau
+   user-agent mobile. Laptop layar sentuh besar tetap mode PC. */
+var _mobileCacheKey="",_mobileCacheVal=false;
+function isMobileDevice(){
+  var w=window.innerWidth||0,h=window.innerHeight||0;
+  var key=w+"x"+h;
+  if(key===_mobileCacheKey)return _mobileCacheVal;
+  var minSide=Math.min(w,h),maxSide=Math.max(w,h);
+  var coarse=!!(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches);
+  var uaMobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"");
+  _mobileCacheKey=key;
+  _mobileCacheVal=uaMobile||(coarse&&maxSide<=1400&&minSide<=1024)||minSide<=640;
+  return _mobileCacheVal;
+}
+/* Kualitas yang BENAR-BENAR dipakai render. Di HP, default-nya
+   otomatis "low" (pixelRatio maks 1,25, tanpa shadowMap dinamis,
+   material Lambert/Basic, partikel lebih sedikit) supaya FPS
+   stabil. Tapi kalau pengguna SENDIRI memilih kualitas di
+   Pengaturan (qualityUserSet), pilihan itu selalu dihormati —
+   termasuk memilih Tinggi di HP. Antialias & tekstur tetap tajam
+   di semua mode, HUD DOM tidak pernah diturunkan resolusinya. */
+function effectiveQuality(){
+  if(settings.qualityUserSet)return settings.quality;
+  if(isMobileDevice())return "low";
+  return settings.quality;
+}
+function shadowsEnabledNow(){
+  return effectiveQuality()!=="low"&&
+    (typeof match==="undefined"||!match||(match.perfLevel||0)<4);
+}
 function defaultSettings(){
-  /* Default kualitas tinggi di semua perangkat (gambar tajam seperti
-     sebelum v19). Pilihan kualitas yang disimpan pengguna tetap
-     dihormati; lag dijaga cara lain (snapshot ramping, prediksi,
-     partikel pool, HUD/minimap jarang), bukan mengorbankan gambar. */
+  /* Default tersimpan "high", tapi di HP effectiveQuality()
+     otomatis memakai mode ringan (v22) selama pengguna belum
+     memilih kualitas sendiri. Begitu pengguna memilih di
+     Pengaturan, qualityUserSet=true dan pilihannya dihormati
+     persis, termasuk Tinggi di HP. */
   return{sound:true,music:true,mode:"casual",
-    quality:"high",
+    quality:"high",qualityUserSet:false,
     musicVol:80,sfxVol:80,announcerVol:95,vibrate:true,shake:true,
     particles:true,buttonSize:"normal",joySens:100,showNames:true,
     showHp:true,minimapSide:"left",cameraDist:"normal",showControls:true};
@@ -2460,6 +2494,12 @@ var settings=loadJSON(SET_KEY)||{};
     settings[k]=Math.max(0,Math.min(100,+settings[k]||0));});
   settings.joySens=Math.max(50,Math.min(160,+settings.joySens||100));
   if(["low","medium","high"].indexOf(settings.quality)<0)settings.quality="high";
+  /* pengaturan lama: kualitas Rendah/Sedang yang tersimpan pasti
+     pilihan pengguna sendiri; "high" lama belum tentu (itu default),
+     jadi di HP mode ringan otomatis tetap berlaku sampai pengguna
+     menekan sendiri tombol kualitas di Pengaturan */
+  if(settings.quality!=="high")settings.qualityUserSet=true;
+  if(typeof settings.qualityUserSet!=="boolean")settings.qualityUserSet=false;
   if(["small","normal","big"].indexOf(settings.buttonSize)<0)settings.buttonSize="normal";
   if(["left","right"].indexOf(settings.minimapSide)<0)settings.minimapSide="left";
   if(["near","normal","far"].indexOf(settings.cameraDist)<0)settings.cameraDist="normal";
@@ -2483,14 +2523,15 @@ function applySettings(){
   if(typeof renderer3d!=="undefined"&&renderer3d)applyGraphicsQuality();
 }
 function qualityPixelRatio(){
-  /* Resolusi render TAJAM (v20, mengembalikan ketajaman sebelum v19):
-     HP modern DPR-nya 2-3, jadi render di pixelRatio 1 apalagi 0,5
-     membuat gambar terlihat pixel/pecah saat diperbesar layar.
-     Tinggi = sampai 2x, Sedang = sampai 1,75x, Rendah (pilihan
-     pengguna sendiri) = sampai 1,25x. Adaptive performance hanya
-     boleh menurunkan sedikit (maksimal 25%) dengan batas bawah
-     1,4x, jadi gambar tidak pernah jadi pixel. */
-  var q=settings.quality,dpr=window.devicePixelRatio||1;
+  /* Resolusi render (v22): mode ringan HP otomatis =
+     Math.min(devicePixelRatio, 1.25) PERSIS, tidak diturunkan
+     lagi oleh adaptive performance, supaya tidak pixel seperti
+     keluhan v19. Antialias selalu nyala + tekstur tetap resolusi
+     penuh + HUD DOM tajam, jadi 1,25x tetap terlihat bersih.
+     Tinggi = sampai 2x, Sedang = sampai 1,75x; adaptive hanya
+     menurunkan sedikit (maks 25%, batas bawah 1,4x). */
+  var q=effectiveQuality(),dpr=window.devicePixelRatio||1;
+  if(q==="low")return Math.min(dpr,1.25);
   var base=q==="high"?Math.min(dpr,2)
         :q==="medium"?Math.min(dpr,1.75):Math.min(dpr,1.25);
   var lvl=(typeof match!=="undefined"&&match)?(match.perfLevel||0):0;
@@ -2499,14 +2540,19 @@ function qualityPixelRatio(){
 }
 function applyGraphicsQuality(){
   if(!renderer3d)return;
-  var q=settings.quality;
   renderer3d.setPixelRatio(qualityPixelRatio());
-  var lvl=(typeof match!=="undefined"&&match)?(match.perfLevel||0):0;
-  var shadows=q!=="low"&&lvl<4; /* bayangan hanya mati di level terdalam */
+  var shadows=shadowsEnabledNow();
+  /* shadowMap dinamis MATI di mode ringan HP (minion, cannon, dan
+     lingkungan tidak lagi dirender ke peta bayangan tiap frame);
+     gantinya bayangan lingkaran sederhana di bawah kaki unit */
   if(renderer3d.shadowMap.enabled!==shadows){
     renderer3d.shadowMap.enabled=shadows;
     if(match&&match.scene)match.scene.traverse(function(o){
       if(o.material)o.material.needsUpdate=true;});
+  }
+  if(match){
+    if(match.sun)match.sun.castShadow=shadows;
+    (match.blobShadows||[]).forEach(function(b){b.visible=!shadows;});
   }
   renderer3d.shadowMap.needsUpdate=true;
   resizeRenderer();
@@ -3633,7 +3679,7 @@ function howtoHTML(){
   "<li><b>Multiplayer:</b> tombol <b>MULTIPLAYER</b> di lobby untuk main bareng teman beda HP/browser. <b>Buat Room</b> dapat kode untuk dibagikan, teman <b>Masuk Room</b> pakai kode itu; atau tekan <b>Cari Lawan Multiplayer</b> untuk dipertemukan otomatis tanpa kode. Teman jadi lawan di tim merah, slot kosong tetap diisi bot. Layar pilih heronya sama seperti lawan bot: kalian bergiliran memban hero lalu memilih hero, pilihan lawan terlihat langsung, dan setelah pertandingan bisa main lagi bersama.</li>"+
   "<li><b>Musik:</b> di lobby musiknya santai, saat pertandingan berubah jadi lagu perang. Matikan/nyalakan lewat tombol <b>Musik</b> di lobby, jeda, atau Pengaturan.</li>"+
   "<li><b>Tujuan:</b> hancurkan <b>kristal inti musuh</b> sampai HP-nya habis untuk menang. Kristal tidak punya perisai — bisa diserang langsung, tapi cannon menjaga setiap lane, jadi temani minionmu menerobos.</li>"+
-  "<li><b>Tombol komputer:</b> gerak dengan <b>W A S D</b> atau <b>tombol panah</b> (langsung bisa, tanpa klik dulu), serang <b>J</b>, Skill 1 <b>K</b>, Skill 2 <b>L</b>, Ultimate <b>U</b>. Recall pulang ke markas dengan <b>B</b>, jeda dengan <b>Esc</b>.</li>"+
+  "<li><b>Mouse &amp; tombol komputer:</b> <b>klik kanan</b> di tanah untuk jalan ke titik itu (tahan &amp; geser juga bisa), <b>klik kiri</b> musuh (minion/hero/cannon/kristal) untuk menarget &amp; menyerang — hero mendekat sampai jangkauan lalu memukul terus. Gerak juga bisa <b>W A S D</b> / tombol panah (langsung bisa, tanpa klik dulu; gerak manual membatalkan perintah mouse). Skill 1 <b>Q</b>/<b>K</b>/<b>1</b>, Skill 2 <b>E</b>/<b>L</b>/<b>2</b>, Ultimate <b>R</b>/<b>U</b>/<b>3</b>, serang terdekat <b>J</b> atau klik tombol skill di layar. Recall <b>B</b>, jeda <b>Esc</b>. Di HP tetap pakai analog virtual &amp; tombol sentuh.</li>"+
   "<li><b>Minion</b> muncul berkala dan berjalan di lane — temani mereka menyerang cannon supaya kamu tidak ditembak cannon sendirian. Bot temanmu juga maju mengikuti lane mereka.</li>"+
   "<li><b>Ultimate</b> terbuka di level 4. Bunuh minion, monster jungle, dan hero musuh untuk naik level dan dapat gold.</li>"+
   "<li><b>Hewan jungle</b> punya nama &amp; healthbar di atas kepalanya: <b>Jungle Wolf</b>, <b>Stone Golem</b>, <b>Ember Fox</b>, <b>Crystal Turtle</b>, dan boss <b>River King</b>. Di minimap mereka ditandai logo gambar buatan sendiri — kalahkan untuk gold, XP, dan sembuh.</li>"+
@@ -3652,7 +3698,8 @@ function setSegRow(key,iconName,color,label,desc,options){
   var h='<div class="set-row"><span>'+ic(iconName,color)+'</span><div class="grow">'+label+
     (desc?'<p>'+desc+'</p>':'')+'</div><div class="seg" data-set-seg="'+key+'">';
   options.forEach(function(o){
-    h+='<button data-val="'+o[0]+'"'+(settings[key]===o[0]?' class="sel"':'')+'>'+o[1]+'</button>';
+    var selVal=key==="quality"?effectiveQuality():settings[key];
+    h+='<button data-val="'+o[0]+'"'+(selVal===o[0]?' class="sel"':'')+'>'+o[1]+'</button>';
   });
   return h+'</div></div>';
 }
@@ -3669,7 +3716,7 @@ function settingsHTML(){
     setToggleRow("music","music","#f5c542","Musik","Lobby santai, saat main lagu perang.")+
     setRangeRow("musicVol","music","#f5c542","Volume musik",0,150,"%")+
     '<div class="set-head">'+ic("star","#c084fc")+' Grafis & Tampilan</div>'+
-    setSegRow("quality","nova","#c084fc","Kualitas grafik","Tinggi = paling tajam + bayangan. Rendah = paling lancar.",
+    setSegRow("quality","nova","#c084fc","Kualitas grafik","Di HP otomatis Rendah biar lancar (resolusi 1,25x, bayangan lingkaran, tetap antialias & tekstur tajam). Pilih Tinggi sendiri kalau mau paling tajam + bayangan dinamis — pilihanmu selalu dihormati.",
       [["low","Rendah"],["medium","Sedang"],["high","Tinggi"]])+
     setSegRow("cameraDist","target","#38bdf8","Jarak kamera","Seberapa jauh kamera melihat arena.",
       [["near","Dekat"],["normal","Normal"],["far","Jauh"]])+
@@ -3683,7 +3730,7 @@ function settingsHTML(){
     setRangeRow("joySens","dash","#38bdf8","Sensitivitas joystick",50,160,"%")+
     setSegRow("minimapSide","target","#facc15","Posisi minimap","Peta kecil di kiri atau kanan atas.",
       [["left","Kiri"],["right","Kanan"]])+
-    setToggleRow("showControls","keyboard","#93c5fd","Panel Tombol Komputer","Keterangan WASD & J/K/L/U saat bermain.")+
+    setToggleRow("showControls","keyboard","#93c5fd","Panel Mouse & Keyboard","Keterangan klik mouse, WASD, Q/E/R & J/K/L/U saat bermain.")+
     setToggleRow("vibrate","bolt","#f472b6","Getaran HP","Bergetar saat kena serangan & membunuh hero.")+
     '<div class="set-head">'+ic("profile","#fb923c")+' Akun</div>'+
     '<div class="list-row"><div class="grow"><b>Akun: '+esc(account.name)+'</b><p>Tersimpan permanen di browser ini: gold '+account.gold+', diamond '+(account.diamond||0)+', XP, level, rank, hero terakhir, mode, pengaturan, dan riwayat. Buka lagi langsung masuk lobby.</p></div></div>'+
@@ -3718,7 +3765,9 @@ function bindSettings(body){
     var key=seg.getAttribute("data-set-seg");
     seg.querySelectorAll("button").forEach(function(b){
       b.addEventListener("click",function(){
-        settings[key]=b.getAttribute("data-val");saveSettings();applySettings();
+        settings[key]=b.getAttribute("data-val");
+        if(key==="quality")settings.qualityUserSet=true; /* pilihan sendiri: dihormati, termasuk Tinggi di HP */
+        saveSettings();applySettings();
         seg.querySelectorAll("button").forEach(function(o){o.classList.toggle("sel",o===b);});
         sfx(820,.07,"sine",.045);
         if(key==="quality")toast("Kualitas grafik: "+b.textContent+".");
@@ -3779,7 +3828,8 @@ function makeTexture(kind,base,accent,seed,rx,ry){
   var bigTex=(kind==="grass"||kind==="paving"||kind==="stone"||kind==="water"||
     kind==="wood"||kind==="bark"||kind==="leaf"||kind==="rock"||kind==="rune"||
     kind==="sand");
-  var S=settings.quality==="low"?160:(bigTex?320:224);
+  /* tekstur tetap tajam di mode ringan OTOMATIS HP; hanya Rendah pilihan sendiri yang mengecilkan tekstur */
+  var S=(settings.quality==="low"&&settings.qualityUserSet)?160:(bigTex?320:224);
   var cv=document.createElement("canvas");cv.width=cv.height=S;
   var x=cv.getContext("2d");
   var rng=mulberry(texHash(key)%2147483647||7);
@@ -4043,9 +4093,11 @@ function mat(color,opts){
     transparent:!!opts.transparent,
     opacity:opts.opacity!==undefined?opts.opacity:1};
   var m;
-  if(settings.quality==="low"){
+  if(effectiveQuality()==="low"){
+    /* mode ringan HP: Lambert untuk semua model (minion, cannon,
+       lingkungan, hero) — jauh lebih murah dari Standard/Phong */
     m=new THREE.MeshLambertMaterial(params);
-  }else if(settings.quality==="medium"){
+  }else if(effectiveQuality()==="medium"){
     params.shininess=opts.tex==="metal"||opts.tex==="crystal"?72:18;
     params.specular=new THREE.Color(opts.tex==="metal"?"#cbd5e1":"#334155");
     if(opts.flat||opts.tex==="crystal"||opts.tex==="rock")params.flatShading=true;
@@ -4766,7 +4818,7 @@ function renderPortraits(){
       scene.add(model);
       renderer.render(scene,camera);
       portraits[hero.id]=renderer.domElement.toDataURL("image/png");
-      scene.remove(model);
+      scene.remove(model);disposeObject3D(model);
     });
     renderer.dispose();
   }catch(e){/* potret cadangan memakai warna hero */}
@@ -4788,7 +4840,8 @@ function startHeroPreview(hero){
       var sun=new THREE.DirectionalLight(0xffffff,1.3);sun.position.set(3,6,4);heroPreview.scene.add(sun);
       var rim=new THREE.DirectionalLight(0xf5c542,.65);rim.position.set(-4,3,-3);heroPreview.scene.add(rim);
     }
-    if(heroPreview.model)heroPreview.scene.remove(heroPreview.model);
+    if(heroPreview.model){heroPreview.scene.remove(heroPreview.model);
+      disposeObject3D(heroPreview.model);}
     heroPreview.model=buildHeroModel(hero,0);
     heroPreview.model.traverse(function(o){o.castShadow=false;});
     heroPreview.scene.add(heroPreview.model);
@@ -5901,7 +5954,7 @@ function ensureRenderer(){
      bergerigi seperti pixel. Di GPU HP modern MSAA murah. */
   renderer3d=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
   renderer3d.setPixelRatio(qualityPixelRatio());
-  renderer3d.shadowMap.enabled=settings.quality!=="low";
+  renderer3d.shadowMap.enabled=effectiveQuality()!=="low"; /* HP otomatis: tanpa shadowMap dinamis */
   renderer3d.shadowMap.type=THREE.PCFShadowMap;
   renderer3d.shadowMap.autoUpdate=false; /* shadow diperbarui berkala di matchLoop */
   renderer3d.outputEncoding=THREE.sRGBEncoding;
@@ -5911,6 +5964,9 @@ function ensureRenderer(){
   }
   renderer3d.shadowMap.radius=2;
   $("game-wrap").appendChild(renderer3d.domElement);
+  /* klik kanan = perintah jalan (MOBA klasik): menu bawaan browser
+     tidak boleh muncul di canvas game */
+  renderer3d.domElement.addEventListener("contextmenu",function(e){e.preventDefault();});
   renderer3d.domElement.addEventListener("webglcontextlost",function(e){
     e.preventDefault();savePlayResume();
     toast("Grafis sempat terputus. Pertandinganmu tetap tersimpan dan dilanjutkan.");
@@ -5933,6 +5989,20 @@ function ensureRenderer(){
 }
 function resizeRenderer(){
   if(!renderer3d)return;
+  /* putar layar / ubah ukuran jendela bisa mengubah deteksi HP:
+     sesuaikan pixelRatio & bayangan kalau memang berubah */
+  var wantPR=qualityPixelRatio();
+  if(renderer3d.getPixelRatio&&Math.abs(renderer3d.getPixelRatio()-wantPR)>.001){
+    renderer3d.setPixelRatio(wantPR);
+    var sh=shadowsEnabledNow();
+    if(renderer3d.shadowMap.enabled!==sh){
+      renderer3d.shadowMap.enabled=sh;
+      if(match&&match.scene)match.scene.traverse(function(o){
+        if(o.material)o.material.needsUpdate=true;});
+      if(match&&match.sun)match.sun.castShadow=sh;
+      if(match)(match.blobShadows||[]).forEach(function(b){b.visible=!sh;});
+    }
+  }
   var w=Math.max(2,window.innerWidth||2),h=Math.max(2,window.innerHeight||2);
   renderer3d.setSize(w,h);
   if(match&&match.camera){
@@ -6003,10 +6073,10 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
   scene.add(new THREE.HemisphereLight(0xeaf4ff,0x2d5a34,.82));
   scene.add(new THREE.AmbientLight(0xdbeafe,.22));
   var sun=new THREE.DirectionalLight(0xfff0d0,1.42);
-  sun.position.set(45,80,25);sun.castShadow=true;
+  sun.position.set(45,80,25);sun.castShadow=effectiveQuality()!=="low";
   var rim=new THREE.DirectionalLight(0x93c5fd,.42);
   rim.position.set(-55,42,-45);scene.add(rim);
-  var shadowSize=settings.quality==="high"?(isTouchDevice()?768:1024):settings.quality==="medium"?640:512;
+  var shadowSize=effectiveQuality()==="high"?(isTouchDevice()?768:1024):effectiveQuality()==="medium"?640:512;
   sun.shadow.mapSize.set(shadowSize,shadowSize);
   sun.shadow.camera.left=-50;sun.shadow.camera.right=50;
   sun.shadow.camera.top=50;sun.shadow.camera.bottom=-50;
@@ -6020,6 +6090,7 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
     playerKillStreak:0,lastPlayerKillAt:-99,
     activeLanes:mode.lanes===1?[1]:[0,1,2],crystalOpen:[true,true], /* kristal inti TANPA perisai: selalu bisa diserang */
     joy:{x:0,z:0,active:false},keys:KEYS,lastTs:0,shake:0,ultWasReady:false,
+    mouseOrder:null,clickMarker:null,targetRing:null,projPool:{},blobShadows:[],
     delayedFx:[],telegraphs:[],arcs:[],cracks:[],coreFx:null,
     disconnectUnit:null,watchdogT:0,killZoomT:0,slowmoT:0,killFocus:null,
     feedTimer:0,objectiveTimer:0,objectiveDirty:true,hudTimer:0,minimapTimer:0,
@@ -6766,7 +6837,7 @@ function buildMap(scene){
     }
   });
   /* kunang-kunang melayang di jungle */
-  var fireflyCount=settings.quality==="low"?26:64;
+  var fireflyCount=effectiveQuality()==="low"?26:64;
   var fireflies=new THREE.Group();
   var ffGeo=new THREE.SphereGeometry(.13,6,5);
   var ffMat=new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a"),transparent:true,opacity:.9});
@@ -6931,6 +7002,48 @@ function updateHeroNamePlate(u){
   u.namePlate=plate;
   u.group.add(plate);
 }
+/* Bayangan lingkaran sederhana (blob shadow) di bawah kaki unit:
+   pengganti shadowMap dinamis di mode ringan HP. Geometri &
+   material dipakai bersama semua unit (satu draw murah per unit,
+   MeshBasicMaterial tanpa lighting). */
+var _blobGeo=null,_blobMat=null;
+function addBlobShadow(u){
+  if(!_blobGeo)_blobGeo=new THREE.CircleGeometry(1,24);
+  if(!_blobMat)_blobMat=new THREE.MeshBasicMaterial({color:0x0a1420,
+    transparent:true,opacity:.34,depthWrite:false});
+  var r=u.kind==="crystal"?4.3:u.kind==="cannon"?2.35:
+    u.kind==="hero"?1.05:u.kind==="monster"?1.2:.78;
+  var blob=new THREE.Mesh(_blobGeo,_blobMat);
+  blob.rotation.x=-Math.PI/2;
+  blob.position.y=.06;
+  blob.scale.set(r,r,1);
+  blob.renderOrder=2;
+  blob.castShadow=false;blob.receiveShadow=false;
+  blob.userData.shared=true; /* jangan di-dispose per unit */
+  blob.visible=!shadowsEnabledNow();
+  u.group.add(blob);
+  u.blobShadow=blob;
+  if(match){if(!match.blobShadows)match.blobShadows=[];match.blobShadows.push(blob);}
+  return blob;
+}
+/* Bersihkan geometri/material sebuah objek 3D dari memori GPU.
+   Objek bersama (blob shadow, geometri partikel pool) ditandai
+   userData.shared dan dilewati. Tekstur prosedural di-cache
+   bersama jadi map tidak di-dispose di sini. */
+function disposeObject3D(root){
+  if(!root)return;
+  root.traverse(function(o){
+    if(o.userData&&o.userData.shared)return;
+    if(o.geometry&&o.geometry!==_blobGeo&&
+       (typeof _particleGeo==="undefined"||o.geometry!==_particleGeo))
+      o.geometry.dispose();
+    if(o.material&&o.material!==_blobMat)
+      (Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){
+        if(m.map&&m.isSpriteMaterial)m.map.dispose();
+        m.dispose();
+      });
+  });
+}
 function baseUnit(kind,team,group){
   var u={kind:kind,team:team,group:group,hp:1,maxHp:1,atk:0,def:0,speed:0,range:2,
     atkSpeed:1,atkCd:0,dead:false,stunT:0,slowT:0,buffT:0,animT:0,animKind:"idle",
@@ -6958,6 +7071,8 @@ function baseUnit(kind,team,group){
     netX:undefined,netZ:undefined,netFacing:undefined};
   match.units.push(u);
   match.scene.add(group);
+  group.userData.unit=u; /* untuk picking klik mouse */
+  addBlobShadow(u);
   return u;
 }
 function addStructure(team,kind,x,z,hp){
@@ -7448,9 +7563,10 @@ function spawnParticles(x,y,z,color,count,speed,life,size,gravity){
   if(match.perfLevel>=3)count=Math.max(1,Math.ceil((count||10)*.3));
   else if(match.perfLevel>=2)count=Math.max(1,Math.ceil((count||10)*.45));
   else if(match.perfLevel>=1)count=Math.max(1,Math.ceil((count||10)*.7));
-  if(settings.quality==="low")count=Math.ceil((count||10)*.45);
+  if(effectiveQuality()==="low")count=Math.ceil((count||10)*.45); /* HP: partikel serangan dikurangi */
   count=count||10;speed=speed||5;life=life||.55;size=size||.16;
-  var cap=match.perfLevel>=3?55:match.perfLevel>=2?90:150;
+  var cap=match.perfLevel>=3?55:match.perfLevel>=2?90:
+    effectiveQuality()==="low"?85:150;
   if(!match.particlePool)match.particlePool=[];
   for(var i=0;i<count;i++){
     if(match.particles.length>=cap)break;
@@ -8114,28 +8230,63 @@ function killUnit(source,target){
   target.group.visible=true;
   if(target.hpBar)target.hpBar.group.visible=false;
 }
+/* Pool proyektil: mesh+halo (MeshBasicMaterial) dipakai ulang per
+   bentuk, jadi menembak tidak mengalokasi geometri/material baru
+   terus-menerus dan tidak ada memory leak. Ukuran diatur lewat
+   scale dari geometri satuan. */
+function projectileShapeKey(icon){
+  if(icon==="ice"||icon==="frost"||icon==="dagger"||icon==="arrow")return "cone";
+  if(icon==="bolt"||icon==="star"||icon==="nova")return "octa";
+  if(icon==="moon"||icon==="spin")return "torus";
+  if(icon==="leaf"||icon==="root")return "leaf";
+  return "sphere";
+}
+function makeProjectileMesh(shape){
+  var geo=shape==="cone"?new THREE.ConeGeometry(.72,3.4,8):
+    shape==="octa"?new THREE.OctahedronGeometry(1.35):
+    shape==="torus"?new THREE.TorusGeometry(1.15,.34,8,18):
+    shape==="leaf"?new THREE.ConeGeometry(1,2.4,7):
+    new THREE.SphereGeometry(1,12,10);
+  var mesh=new THREE.Mesh(geo,
+    new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a")}));
+  var halo=new THREE.Mesh(new THREE.SphereGeometry(2.1,10,8),
+    new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a"),
+      transparent:true,opacity:.26,depthWrite:false}));
+  mesh.add(halo);
+  mesh.castShadow=false;halo.castShadow=false;
+  return mesh;
+}
+function releaseProjectile(pr){
+  if(!pr||!pr.mesh)return;
+  var mesh=pr.mesh;
+  if(match&&match.scene)match.scene.remove(mesh);
+  mesh.visible=false;
+  mesh.rotation.set(0,0,0);
+  if(mesh.children[0])mesh.children[0].scale.setScalar(1);
+  if(match){
+    if(!match.projPool)match.projPool={};
+    var key=pr.shape||"sphere";
+    if(!match.projPool[key])match.projPool[key]=[];
+    var total=0;
+    Object.keys(match.projPool).forEach(function(k){total+=match.projPool[k].length;});
+    if(total<48){match.projPool[key].push(mesh);return;}
+  }
+  disposeObject3D(mesh); /* pool penuh: benar-benar dibersihkan */
+}
 function fireProjectile(source,target,opts){
   opts=opts||{};
   var sp=unitPos(source);
   var color=opts.color||(source.hero?source.hero.accent:"#fde68a");
-  var pSize=opts.size||.22,pGeo;
-  if(opts.icon==="ice"||opts.icon==="frost"||opts.icon==="dagger"||opts.icon==="arrow")
-    pGeo=new THREE.ConeGeometry(pSize*.72,pSize*3.4,8);
-  else if(opts.icon==="bolt"||opts.icon==="star"||opts.icon==="nova")
-    pGeo=new THREE.OctahedronGeometry(pSize*1.35);
-  else if(opts.icon==="moon"||opts.icon==="spin")
-    pGeo=new THREE.TorusGeometry(pSize*1.15,pSize*.34,8,18);
-  else if(opts.icon==="leaf"||opts.icon==="root")
-    pGeo=new THREE.ConeGeometry(pSize,pSize*2.4,7);
-  else pGeo=new THREE.SphereGeometry(pSize,12,10);
-  var mesh=new THREE.Mesh(pGeo,
-    new THREE.MeshBasicMaterial({color:new THREE.Color(color)}));
-  if(opts.dx||opts.dz)mesh.rotation.x=Math.PI/2;
+  var pSize=opts.size||.22;
+  var shape=projectileShapeKey(opts.icon);
+  if(!match.projPool)match.projPool={};
+  var mesh=(match.projPool[shape]||[]).pop()||makeProjectileMesh(shape);
+  mesh.material.color.set(color);
+  if(mesh.children[0])mesh.children[0].material.color.set(color);
+  mesh.scale.setScalar(pSize);
+  mesh.rotation.set(opts.dx||opts.dz?Math.PI/2:0,0,0);
+  mesh.visible=true;
   mesh.position.set(sp.x,opts.y||1.7,sp.z);
-  var halo=new THREE.Mesh(new THREE.SphereGeometry((opts.size||.22)*2.1,10,8),
-    new THREE.MeshBasicMaterial({color:new THREE.Color(color),transparent:true,opacity:.26,
-      depthWrite:false}));
-  mesh.add(halo);
   match.scene.add(mesh);
   spawnParticles(sp.x,opts.y||1.7,sp.z,color,5,2.2,.3,.13,0);
   match.projectiles.push({
@@ -8144,7 +8295,7 @@ function fireProjectile(source,target,opts){
     damage:opts.damage||source.atk,color:color,
     pierce:!!opts.pierce,life:opts.life||1.4,hitSet:{},
     splash:opts.splash||0,stun:opts.stun||0,trailT:0,icon:opts.icon||null,trailFlip:false,
-    size:opts.size||.22
+    shape:shape,size:opts.size||.22
   });
   if(source.kind==="cannon"){
     source.group.userData.recoil=1;
@@ -8664,7 +8815,8 @@ function updateBotHero(u,dt){
 }
 function updatePlayer(dt){
   var u=match.player;
-  if(!u||u.dead)return;
+  if(!u)return;
+  if(u.dead){if(match.mouseOrder)clearMouseOrder(false);return;}
   var mx=0,mz=0;
   if(match.joy.active&&(Math.abs(match.joy.x)>.12||Math.abs(match.joy.z)>.12)){
     mx=match.joy.x;mz=match.joy.z;
@@ -8685,6 +8837,9 @@ function updatePlayer(dt){
   }
   var len=Math.hypot(mx,mz);
   if(isFinite(len)&&len>.12){
+    /* gerak manual (WASD/panah/analog) selalu menang dan
+       membatalkan perintah mouse yang sedang berjalan */
+    if(match.mouseOrder)clearMouseOrder(false);
     mx/=Math.max(1,len);mz/=Math.max(1,len);
     var p=healUnitPos(u);
     var sp=finiteNum(u.speed,4)*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
@@ -8692,6 +8847,24 @@ function updatePlayer(dt){
     u.facing=Math.atan2(mx,mz);
     u.moving=true;
     u.recallT=0;
+  }else if(match.mouseOrder&&u.stunT<=0){
+    /* perintah mouse: klik kanan jalan ke titik, klik kiri
+       musuh = mendekat sampai jangkauan lalu basic attack */
+    var beforeX=unitPos(u).x,beforeZ=unitPos(u).z;
+    var res=executeMouseOrder(u,dt,match.mouseOrder,true);
+    if(res!=="active")clearMouseOrder(false);
+    else if(!match.joy.active){
+      var knob2=$("joy-knob"),joyEl2=$("joystick");
+      if(knob2&&joyEl2&&u.moving){
+        var ddx=unitPos(u).x-beforeX,ddz=unitPos(u).z-beforeZ;
+        var dl=Math.hypot(ddx,ddz);
+        if(dl>.0001){
+          var kmax2=joyEl2.clientWidth/2-16;
+          knob2.style.transform="translate(calc(-50% + "+(ddx/dl*kmax2*.82)+
+            "px),calc(-50% + "+(ddz/dl*kmax2*.82)+"px))";
+        }
+      }
+    }
   }
   if(KEYS["KeyJ"]){
     var target=nearestEnemy(u,Math.max(u.range+2.5,7),["hero","minion","monster","cannon","crystal"]);
@@ -8702,6 +8875,141 @@ function updatePlayer(dt){
         u.hero.accent,2.1,.3,1.25);
     }
   }
+}
+/* ================= KONTROL MOUSE (PC/laptop, v22) =================
+   Klik kanan tanah = hero jalan ke titik kursor + indikator
+   lingkaran. Klik kiri musuh = target basic attack (mendekat
+   sampai jangkauan, lalu memukul berulang). Perintah yang sama
+   dipakai pemain lokal (host/single), tamu multiplayer (dikirim
+   ke host lewat input + prediksi lokal), dan host untuk hero
+   tamu. Gerak manual WASD/analog membatalkan perintah mouse. */
+function clearMouseOrder(sendToHost){
+  if(!match)return;
+  var had=!!match.mouseOrder;
+  match.mouseOrder=null;
+  if(match.targetRing)match.targetRing.visible=false;
+  if(had&&sendToHost&&match.mpGuest&&typeof mp!=="undefined"&&mp)
+    mpSendInput(true);
+}
+function setMouseMoveOrder(x,z,showMarker){
+  if(!match||!match.player||match.player.dead)return false;
+  x=Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,finiteNum(x,0)));
+  z=Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,finiteNum(z,0)));
+  match.mouseOrder={type:"move",x:x,z:z};
+  match.player.recallT=0;
+  if(match.targetRing)match.targetRing.visible=false;
+  if(showMarker!==false)showClickMarker(x,z,"#4ade80");
+  if(match.mpGuest&&typeof mp!=="undefined"&&mp)mpSendInput(true);
+  return true;
+}
+function setMouseAttackOrder(target){
+  if(!match||!match.player||match.player.dead||!target||target.dead)return false;
+  if(!isEnemy(match.player,target))return false;
+  match.mouseOrder={type:"attack",uid:target.uid};
+  match.player.recallT=0;
+  var tp=unitPos(target);
+  showClickMarker(tp.x,tp.z,"#fb4d6d");
+  updateMouseFx(0); /* cincin target langsung terlihat */
+  if(match.mpGuest&&typeof mp!=="undefined"&&mp)mpSendInput(true);
+  else if(dist2d(unitPos(match.player),tp)-target.radius<=match.player.range)
+    basicAttack(match.player,target); /* sudah dalam jangkauan: langsung pukul */
+  return true;
+}
+function mouseOrderTarget(order){
+  if(!match||!order||order.type!=="attack")return null;
+  for(var i=0;i<match.units.length;i++)
+    if(match.units[i].uid===order.uid)return match.units[i];
+  return null;
+}
+/* Jalankan satu perintah mouse untuk unit u.
+   canAttack=false untuk prediksi tamu (damage tetap dari host).
+   Hasil: "active" masih berjalan, "done" sampai/target mati. */
+function executeMouseOrder(u,dt,order,canAttack){
+  if(!u||u.dead||!order)return "done";
+  var p=healUnitPos(u);
+  if(order.type==="move"){
+    var dx=order.x-p.x,dz=order.z-p.z;
+    if(Math.hypot(dx,dz)<.35)return "done";
+    moveToward(u,order.x,order.z,dt);
+    u.recallT=0;
+    return Math.hypot(order.x-p.x,order.z-p.z)<.35?"done":"active";
+  }
+  if(order.type==="attack"){
+    var target=mouseOrderTarget(order);
+    if(!target||target.dead||!isEnemy(u,target))return "done";
+    var tp=unitPos(target);
+    var d=dist2d(p,tp)-target.radius;
+    if(d<=u.range){
+      u.facing=Math.atan2(tp.x-p.x,tp.z-p.z);
+      u.moving=false;
+      if(canAttack)basicAttack(u,target);
+    }else{
+      moveToward(u,tp.x,tp.z,dt);
+      u.recallT=0;
+    }
+    return "active";
+  }
+  return "done";
+}
+/* indikator lingkaran kecil di titik klik (dipakai ulang, bukan
+   alokasi baru tiap klik): hijau = jalan, merah = serang */
+function showClickMarker(x,z,color){
+  if(!match||!match.scene)return;
+  if(!match.clickMarker){
+    var group=new THREE.Group();
+    var ring=new THREE.Mesh(new THREE.RingGeometry(.55,.78,32),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(color),
+        transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false}));
+    ring.rotation.x=-Math.PI/2;
+    var dot=new THREE.Mesh(new THREE.CircleGeometry(.16,20),
+      new THREE.MeshBasicMaterial({color:new THREE.Color(color),
+        transparent:true,opacity:.95,side:THREE.DoubleSide,depthWrite:false}));
+    dot.rotation.x=-Math.PI/2;dot.position.y=.01;
+    ring.renderOrder=13;dot.renderOrder=13;
+    group.add(ring,dot);
+    group.position.y=.24;
+    match.scene.add(group);
+    match.clickMarker={mesh:group,ring:ring,dot:dot,life:0,maxLife:.55};
+  }
+  var cm=match.clickMarker;
+  cm.mesh.position.set(x,.24,z);
+  cm.ring.material.color.set(color);
+  cm.dot.material.color.set(color);
+  cm.life=cm.maxLife;
+  cm.mesh.visible=true;
+  cm.mesh.scale.setScalar(.5);
+}
+function updateMouseFx(dt){
+  if(!match)return;
+  var cm=match.clickMarker;
+  if(cm&&cm.life>0){
+    cm.life-=dt;
+    var t=1-Math.max(0,cm.life)/cm.maxLife;
+    cm.mesh.scale.setScalar(.5+t*1.15);
+    cm.ring.material.opacity=.95*(1-t);
+    cm.dot.material.opacity=.95*(1-t);
+    if(cm.life<=0)cm.mesh.visible=false;
+  }
+  /* cincin target merah mengikuti musuh yang diklik kiri */
+  var order=match.mouseOrder;
+  var target=order&&order.type==="attack"?mouseOrderTarget(order):null;
+  if(target&&!target.dead){
+    if(!match.targetRing){
+      var tr=new THREE.Mesh(new THREE.RingGeometry(.86,1,36),
+        new THREE.MeshBasicMaterial({color:new THREE.Color("#fb4d6d"),
+          transparent:true,opacity:.9,side:THREE.DoubleSide,depthWrite:false}));
+      tr.rotation.x=-Math.PI/2;
+      tr.renderOrder=12;
+      match.scene.add(tr);
+      match.targetRing=tr;
+    }
+    var tp=unitPos(target);
+    var pulse=1+Math.sin(match.time*7)*.07;
+    var rr=(target.radius+.55)*pulse;
+    match.targetRing.position.set(tp.x,.22,tp.z);
+    match.targetRing.scale.set(rr,rr,1);
+    match.targetRing.visible=true;
+  }else if(match.targetRing)match.targetRing.visible=false;
 }
 /* ===== ANIMASI HALUS: easing + damping antar pose =====
    Pose target dihitung dari fase (idle/run/attack/cast/ult/death),
@@ -8778,6 +9086,7 @@ function animateUnit(u,dt){
   /* ---- mati: jatuh berakselerasi, memantul kecil, lalu tenggelam ---- */
   if(u.dead){
     var deathT=u.deathT||0;
+    if(u.blobShadow)u.blobShadow.visible=false;
     if(u.group.userData.aura)u.group.userData.aura.visible=false;
     if(u.group.userData.teamRing)u.group.userData.teamRing.visible=false;
     if(u.group.userData.campRing)u.group.userData.campRing.visible=false;
@@ -8823,6 +9132,7 @@ function animateUnit(u,dt){
     return;
   }
   u.group.rotation.x=0;u.group.rotation.z=0;u.group.position.y=0;
+  if(u.blobShadow)u.blobShadow.visible=!shadowsEnabledNow();
   if(u.group.userData.aura)u.group.userData.aura.visible=true;
   if(u.group.userData.teamRing)u.group.userData.teamRing.visible=true;
   if(u.group.userData.campRing)u.group.userData.campRing.visible=true;
@@ -9157,11 +9467,11 @@ function updateProjectiles(dt){
           spawnParticles(tp.x,1.6,tp.z,pr.color,12,5,.5,.18);
         }
         dealDamage(pr.source,pr.target,pr.damage,{color:pr.color});
-        match.scene.remove(m);match.projectiles.splice(i,1);continue;
+        releaseProjectile(pr);match.projectiles.splice(i,1);continue;
       }
       m.position.x+=dx/d*step;m.position.y+=dy/d*step;m.position.z+=dz/d*step;
     }else if(pr.target&&pr.target.dead){
-      match.scene.remove(m);match.projectiles.splice(i,1);continue;
+      releaseProjectile(pr);match.projectiles.splice(i,1);continue;
     }else{
       var prevX=m.position.x,prevZ=m.position.z;
       m.position.x+=pr.dx*pr.speed*dt;
@@ -9182,7 +9492,7 @@ function updateProjectiles(dt){
         }
       }
       if(hitSomething&&!pr.pierce){
-        match.scene.remove(m);match.projectiles.splice(i,1);continue;
+        releaseProjectile(pr);match.projectiles.splice(i,1);continue;
       }
     }
     m.rotation.y+=dt*11;m.rotation.z+=dt*7;
@@ -9192,7 +9502,7 @@ function updateProjectiles(dt){
     }
     pr.trailT-=dt;
     if(pr.trailT<=0){
-      pr.trailT=.024;
+      pr.trailT=effectiveQuality()==="low"?.05:.024; /* jejak proyektil lebih jarang di HP */
       pr.trailFlip=!pr.trailFlip;
       spawnParticles(m.position.x,m.position.y,m.position.z,
         pr.icon&&pr.trailFlip?"#ffffff":pr.color,pr.icon?3:1,.35,.42,pr.icon?.16:.13,0);
@@ -9201,11 +9511,12 @@ function updateProjectiles(dt){
           pr.icon==="flame"?"#f97316":"#fde047",1,.8,.3,.12,2);
     }
     if(pr.life<=0||Math.abs(m.position.x)>MAP_HALF+6||Math.abs(m.position.z)>MAP_HALF+6){
-      match.scene.remove(m);match.projectiles.splice(i,1);
+      releaseProjectile(pr);match.projectiles.splice(i,1);
     }
   }
 }
 function updateFx(dt){
+  updateMouseFx(dt);
   var i;
   if(match.delayedFx)for(i=match.delayedFx.length-1;i>=0;i--){
     var dfx=match.delayedFx[i];
@@ -9233,7 +9544,7 @@ function updateFx(dt){
   for(i=match.rings.length-1;i>=0;i--){
     var r=match.rings[i];
     r.life-=dt;
-    if(r.life<=0){match.scene.remove(r.mesh);match.rings.splice(i,1);continue;}
+    if(r.life<=0){match.scene.remove(r.mesh);disposeObject3D(r.mesh);match.rings.splice(i,1);continue;}
     var t=1-r.life/r.maxLife;
     var scale=.4+t*r.maxR;
     r.mesh.scale.set(scale,scale,1);
@@ -9241,7 +9552,7 @@ function updateFx(dt){
   }
   if(match.telegraphs)for(i=match.telegraphs.length-1;i>=0;i--){
     var tg=match.telegraphs[i];tg.life-=dt;
-    if(tg.life<=0){match.scene.remove(tg.mesh);match.telegraphs.splice(i,1);continue;}
+    if(tg.life<=0){match.scene.remove(tg.mesh);disposeObject3D(tg.mesh);match.telegraphs.splice(i,1);continue;}
     var tk=1-tg.life/tg.maxLife;
     tg.fill.material.opacity=.14+.3*tk;
     tg.edge.material.opacity=.92*(1-tk*.55);
@@ -9250,7 +9561,7 @@ function updateFx(dt){
   }
   if(match.arcs)for(i=match.arcs.length-1;i>=0;i--){
     var arc=match.arcs[i];arc.life-=dt;
-    if(arc.life<=0){match.scene.remove(arc.mesh);match.arcs.splice(i,1);continue;}
+    if(arc.life<=0){match.scene.remove(arc.mesh);disposeObject3D(arc.mesh);match.arcs.splice(i,1);continue;}
     var ak=1-arc.life/arc.maxLife;
     arc.mesh.rotation.z+=arc.spin*dt*7.5;
     arc.mesh.scale.setScalar(1+ak*.55);
@@ -9258,7 +9569,7 @@ function updateFx(dt){
   }
   if(match.cracks)for(i=match.cracks.length-1;i>=0;i--){
     var cr=match.cracks[i];cr.life-=dt;
-    if(cr.life<=0){match.scene.remove(cr.mesh);match.cracks.splice(i,1);continue;}
+    if(cr.life<=0){match.scene.remove(cr.mesh);disposeObject3D(cr.mesh);match.cracks.splice(i,1);continue;}
     cr.mat.opacity=.85*Math.min(1,cr.life/.45);
   }
   for(i=match.rains.length-1;i>=0;i--){
@@ -9283,7 +9594,7 @@ function updateFx(dt){
   if(match.beams)for(i=match.beams.length-1;i>=0;i--){
     var bm=match.beams[i];
     bm.life-=dt;
-    if(bm.life<=0){match.scene.remove(bm.mesh);match.beams.splice(i,1);continue;}
+    if(bm.life<=0){match.scene.remove(bm.mesh);disposeObject3D(bm.mesh);match.beams.splice(i,1);continue;}
     var bt=bm.life/bm.maxLife;
     bm.mesh.material.opacity=.55*Math.min(1,bt*2.2);
     bm.mesh.rotation.y+=dt*5;
@@ -9514,7 +9825,13 @@ function matchLoop(ts){
     if(u.dead){
       u.deathT=(u.deathT||0)+dt;
       if(u.kind==="minion"&&u.deathT>1.1){
+        /* minion mati dibersihkan total dari scene + memori GPU */
         match.scene.remove(u.group);
+        disposeObject3D(u.group);
+        if(match.blobShadows&&u.blobShadow){
+          var bi=match.blobShadows.indexOf(u.blobShadow);
+          if(bi>=0)match.blobShadows.splice(bi,1);
+        }
         var deadIdx=match.units.indexOf(u);
         if(deadIdx>=0)match.units.splice(deadIdx,1);
         return;
@@ -10134,13 +10451,15 @@ $("btn-recall").addEventListener("click",function(){
   spawnRing(unitPos(u).x,unitPos(u).z,"#7dd3fc",3.6,.8);
   sfx(659,.25,"sine",.06,988);
 });
-/* keyboard komputer: WASD + tombol panah gerak, J serang, K skill 1,
-   L skill 2, U ultimate, B recall, Esc jeda. Bekerja langsung saat
+/* keyboard komputer: WASD + tombol panah gerak, J serang,
+   Q/K/1 skill 1, E/L/2 skill 2, R/U/3 ultimate, B recall, Esc jeda.
+   Bekerja langsung saat
    pertandingan tanpa klik khusus: fokus dikunci ke layar game, tombol
    dibaca dari e.code maupun e.key (keyboard apa pun), halaman tidak
    ikut scroll, dan tidak bentrok dengan input nama/chat. */
 function normalizeKey(e){
   var byKey={w:"KeyW",a:"KeyA",s:"KeyS",d:"KeyD",j:"KeyJ",k:"KeyK",l:"KeyL",
+    q:"KeyQ",e:"KeyE",r:"KeyR","1":"Digit1","2":"Digit2","3":"Digit3",
     u:"KeyU",b:"KeyB",f:"KeyF",g:"KeyG",t:"KeyT",arrowup:"ArrowUp",arrowdown:"ArrowDown",
     arrowleft:"ArrowLeft",arrowright:"ArrowRight",escape:"Escape",esc:"Escape"," ":"Space"};
   if(e.key&&byKey[String(e.key).toLowerCase()])return byKey[String(e.key).toLowerCase()];
@@ -10169,7 +10488,8 @@ window.addEventListener("keydown",function(e){
     return;
   }
   var gameKeys=["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft",
-    "ArrowRight","KeyJ","KeyK","KeyL","KeyU","KeyB","KeyF","KeyG","KeyT","Space"];
+    "ArrowRight","KeyJ","KeyK","KeyL","KeyU","KeyQ","KeyE","KeyR",
+    "Digit1","Digit2","Digit3","KeyB","KeyF","KeyG","KeyT","Space"];
   if(gameKeys.indexOf(code)>=0)e.preventDefault(); /* halaman tidak scroll/zoom */
   if(code==="Escape"){
     e.preventDefault();
@@ -10185,8 +10505,11 @@ window.addEventListener("keydown",function(e){
   if(anyOverlayOpen()||match.paused||match.over){clearKeys();return;}
   if(code){KEYS[code]=true;highlightKey(code,true);}
   if(e.repeat)return;
-  if(code==="KeyK"||code==="KeyL"||code==="KeyU"){
-    var skillIdx=code==="KeyK"?0:code==="KeyL"?1:2;
+  if(code==="KeyK"||code==="KeyL"||code==="KeyU"||
+     code==="KeyQ"||code==="KeyE"||code==="KeyR"||
+     code==="Digit1"||code==="Digit2"||code==="Digit3"){
+    var skillIdx=(code==="KeyK"||code==="KeyQ"||code==="Digit1")?0:
+      (code==="KeyL"||code==="KeyE"||code==="Digit2")?1:2;
     if(match.mpGuest)mpSend({t:"skill",index:skillIdx});
     else castSkill(match.player,skillIdx);
   }
@@ -10221,6 +10544,133 @@ $("screen-game").addEventListener("pointerdown",function(e){
   if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   focusGame();
 });
+/* ================= MOUSE PC: klik kanan jalan, klik kiri serang =================
+   Hanya pointer mouse/pen di canvas arena (bukan tombol HUD,
+   joystick, minimap, atau overlay). Sentuhan HP tidak berubah:
+   analog virtual + tombol skill tetap seperti sebelumnya. */
+var _mouseRay=null,_mouseNdc=null,_groundPlane=null,_groundHit=null;
+function mouseGroundPoint(e){
+  if(!match||!match.camera||!renderer3d)return null;
+  if(!_mouseRay){
+    _mouseRay=new THREE.Raycaster();
+    _mouseNdc=new THREE.Vector2();
+    _groundPlane=new THREE.Plane(new THREE.Vector3(0,1,0),0);
+    _groundHit=new THREE.Vector3();
+  }
+  var rect=renderer3d.domElement.getBoundingClientRect();
+  if(!rect.width||!rect.height)return null;
+  _mouseNdc.x=((e.clientX-rect.left)/rect.width)*2-1;
+  _mouseNdc.y=-((e.clientY-rect.top)/rect.height)*2+1;
+  _mouseRay.setFromCamera(_mouseNdc,match.camera);
+  if(!_mouseRay.ray.intersectPlane(_groundPlane,_groundHit))return null;
+  return{x:Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,_groundHit.x)),
+         z:Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,_groundHit.z))};
+}
+function mousePickEnemy(e){
+  if(!match||!match.player)return null;
+  var player=match.player;
+  var foes=match.units.filter(function(u){
+    return !u.dead&&isEnemy(player,u)&&
+      ["hero","minion","monster","cannon","crystal"].indexOf(u.kind)>=0;
+  });
+  if(!foes.length)return null;
+  /* 1) raycast model 3D musuh yang benar-benar diklik */
+  var ground=mouseGroundPoint(e); /* sekaligus menyiapkan _mouseRay */
+  if(_mouseRay){
+    var groups=foes.map(function(u){return u.group;});
+    var hits=_mouseRay.intersectObjects(groups,true);
+    for(var i=0;i<hits.length;i++){
+      var node=hits[i].object;
+      while(node&&!(node.userData&&node.userData.unit))node=node.parent;
+      if(node&&node.userData.unit&&!node.userData.unit.dead)
+        return node.userData.unit;
+    }
+  }
+  /* 2) cadangan: musuh terdekat dari kursor di layar (klik dekat
+     badan/nameplate tetap kena, terutama minion kecil) */
+  var w=window.innerWidth,h=window.innerHeight,best=null,bestScore=1;
+  var v=new THREE.Vector3();
+  foes.forEach(function(u){
+    var up=unitPos(u);
+    var aimY=u.kind==="crystal"?3.6:u.kind==="cannon"?2.6:1.25;
+    v.set(up.x,aimY,up.z).project(match.camera);
+    if(v.z>1)return;
+    var sx=(v.x*.5+.5)*w,sy=(-v.y*.5+.5)*h;
+    var threshold=Math.min(115,Math.max(46,(u.radius+1)*26));
+    var score=Math.hypot(e.clientX-sx,e.clientY-sy)/threshold;
+    if(score<bestScore){bestScore=score;best=u;}
+  });
+  if(best)return best;
+  /* 3) cadangan terakhir: titik tanah sangat dekat kaki musuh */
+  if(ground){
+    var bestD=1e9;
+    foes.forEach(function(u){
+      var d=dist2d(ground,unitPos(u))-u.radius;
+      if(d<1.6&&d<bestD){bestD=d;best=u;}
+    });
+  }
+  return best;
+}
+function mouseOrderAllowed(e){
+  if(currentScreen!=="screen-game"||!match||match.paused||match.over)return false;
+  if(!match.player||match.player.dead)return false;
+  if(anyOverlayOpen())return false;
+  if(e.pointerType&&e.pointerType!=="mouse"&&e.pointerType!=="pen")return false;
+  /* hanya klik yang mengenai canvas arena, bukan HUD/tombol/minimap */
+  if(!renderer3d||e.target!==renderer3d.domElement)return false;
+  return true;
+}
+var _rightMouseHeld=false,_rightMousePointerId=null,_rightDragAt=0;
+$("screen-game").addEventListener("contextmenu",function(e){
+  e.preventDefault(); /* menu klik kanan browser tidak pernah muncul di game */
+});
+$("screen-game").addEventListener("pointerdown",function(e){
+  if(e.button===2){
+    e.preventDefault();
+    if(!mouseOrderAllowed(e))return;
+    var gp=mouseGroundPoint(e);
+    if(gp&&setMouseMoveOrder(gp.x,gp.z,true)){
+      _rightMouseHeld=true;_rightMousePointerId=e.pointerId;
+      _rightDragAt=Date.now();
+      sfx(660,.05,"sine",.025,880);
+    }
+  }else if(e.button===0){
+    if(!mouseOrderAllowed(e))return;
+    var foe=mousePickEnemy(e);
+    if(foe&&setMouseAttackOrder(foe))sfx(520,.06,"triangle",.03,390);
+    /* klik kiri di tanah kosong: tidak mengubah perintah
+       (jalan tetap klik kanan / WASD, skill tetap tombol/Q/E/R) */
+  }
+});
+$("screen-game").addEventListener("pointermove",function(e){
+  /* tahan klik kanan + geser: tujuan jalan mengikuti kursor */
+  if(!_rightMouseHeld||e.pointerId!==_rightMousePointerId)return;
+  if(e.buttons!==undefined&&!(e.buttons&2)){_rightMouseHeld=false;return;}
+  if(!mouseOrderAllowed(e))return;
+  var now=Date.now();
+  if(now-_rightDragAt<70)return;
+  _rightDragAt=now;
+  var gp=mouseGroundPoint(e);
+  if(gp)setMouseMoveOrder(gp.x,gp.z,true);
+});
+["pointerup","pointercancel"].forEach(function(ev){
+  $("screen-game").addEventListener(ev,function(e){
+    if(e.button===2||e.pointerId===_rightMousePointerId){
+      _rightMouseHeld=false;_rightMousePointerId=null;
+    }
+  });
+});
+window.addEventListener("blur",function(){_rightMouseHeld=false;});
+/* hook kecil untuk double-check otomatis (probe): keadaan grafis
+   efektif + perintah mouse tanpa mengubah gameplay */
+window.ArenaLegendaDebug={
+  isMobileDevice:isMobileDevice,
+  effectiveQuality:effectiveQuality,
+  qualityPixelRatio:qualityPixelRatio,
+  getRenderer:function(){return renderer3d;},
+  getMatch:function(){return match;},
+  getSettings:function(){return settings;}
+};
 /* jeda & keluar */
 function refreshPauseSound(){
   $("btn-pause-sound").innerHTML=ic(settings.sound?"sound":"mute")+
@@ -10288,6 +10738,18 @@ function cleanupMatch(keepMp){
   setMusicFactor(1);
   if(match){
     match.running=false;
+    match.mouseOrder=null;
+    /* pool yang tidak sedang di scene juga dibersihkan memorinya */
+    if(match.projPool)Object.keys(match.projPool).forEach(function(k){
+      match.projPool[k].forEach(function(m){disposeObject3D(m);});
+    });
+    if(match.particlePool)match.particlePool.forEach(function(m){
+      if(m.material)m.material.dispose();
+    });
+    if(typeof mp!=="undefined"&&mp&&mp.guestProjPool){
+      mp.guestProjPool.forEach(function(m){disposeObject3D(m);});
+      mp.guestProjPool=[];
+    }
     var floaters=$("floaters");
     floaters.innerHTML="";
     if(renderer3d&&match.scene){
@@ -11395,7 +11857,7 @@ var mp={active:false,role:null,peer:null,conn:null,pendingConn:null,code:"",queu
   searching:false,connected:false,inMatch:false,inDraft:false,myPick:"arjuna",
   peerName:"",peerRank:0,peerAvatar:"es",hostModeId:null,
   status:"Belum terhubung.",sub:"",statusState:"idle",
-  input:{mx:0,mz:0,atk:false},atkHeld:false,inputTimer:null,joinTimer:null,
+  input:{mx:0,mz:0,atk:false,mtx:null,mtz:null,mtgt:null},atkHeld:false,inputTimer:null,joinTimer:null,
   scanTimer:null,lastInputAt:0,lastSnapAt:0,snapTimer:0,token:0,prevMode:null,
   queueJoinIndex:0,guestProj:[],lastLevel:1,lastShopKey:"",rainFx:{},
   helloTimer:null,lastErr:"",pingTimer:null,pingMs:null,lastDataAt:0,
@@ -11524,7 +11986,8 @@ function mpPrepareLocalSimulation(){
   match.mpGuest=false;
   match.mpLocalTakeover=true;
   mpPrepareLocalFields();
-  (mp.guestProj||[]).forEach(function(gp){match.scene.remove(gp.mesh);});
+  (mp.guestProj||[]).forEach(function(gp){
+    match.scene.remove(gp.mesh);disposeObject3D(gp.mesh);});
   mp.guestProj=[];mp.rainFx={};
   match.rains=[];
 }
@@ -11601,7 +12064,7 @@ function mpBeginDisconnect(reason,startedAt){
     deadline:start+MP_DISCONNECT_MS,unitUid:remote.uid,botTaken:false,
     lastSecond:-1};
   mp.connected=false;
-  mp.input={mx:0,mz:0,atk:false};mp.atkHeld=false;
+  mp.input={mx:0,mz:0,atk:false,mtx:null,mtz:null,mtgt:null};mp.atkHeld=false;
   remote.disconnected=true;
   remote.disconnectDeadline=mp.disconnect.deadline;
   remote.moving=false;remote.recallT=0;remote.target=null;
@@ -12057,7 +12520,7 @@ function mpResetSession(){
   mp.peerName="";mp.peerRank=0;mp.peerAvatar="es";mp.pingMs=null;
   mp.draftSeq=0;mp.lastDraftSeq=0;mp.rematchMe=false;mp.rematchPeer=false;
   mp.finalScore=null;
-  mp.hostModeId=null;mp.atkHeld=false;mp.input={mx:0,mz:0,atk:false};
+  mp.hostModeId=null;mp.atkHeld=false;mp.input={mx:0,mz:0,atk:false,mtx:null,mtz:null,mtgt:null};
   mp.guestProj=[];mp.rainFx={};mp.lastShopKey="";mp.lastErr="";
   mp.matchId=null;mp.resumeToken=null;mp.hostPeerId="";mp.queueSlot=0;
   mp.modeId=null;mp.slotsBlue=null;mp.slotsRed=null;mp.disconnect=null;mp.pendingConn=null;
@@ -12736,6 +13199,14 @@ function mpOnData(data,conn){
     mp.input.mx=Math.max(-1,Math.min(1,+data.mx||0));
     mp.input.mz=Math.max(-1,Math.min(1,+data.mz||0));
     mp.input.atk=!!data.atk;
+    /* perintah mouse tamu (host lama mengabaikan field ini,
+       tamu lama tidak mengirimnya = null = tidak ada perintah) */
+    mp.input.mtx=isFinite(+data.mtx)&&data.mtx!==null&&data.mtx!==undefined?
+      Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,+data.mtx)):null;
+    mp.input.mtz=isFinite(+data.mtz)&&data.mtz!==null&&data.mtz!==undefined?
+      Math.max(-MAP_HALF+2,Math.min(MAP_HALF-2,+data.mtz)):null;
+    mp.input.mtgt=isFinite(+data.mtgt)&&data.mtgt!==null&&data.mtgt!==undefined?
+      Math.floor(+data.mtgt):null;
     mp.lastInputAt=Date.now();
   }else if((data.t==="skill"||data.t==="recall"||data.t==="active"||
             data.t==="buy"||data.t==="sell")&&mp.role==="host"&&mp.inMatch){
@@ -13082,7 +13553,7 @@ function mpStartMatchFromDraft(mode,blue,red){
     mpSaveResumeSession(true);
     match.mpWaitUntil=Date.now()+9000;
     mp.lastInputAt=Date.now();mp.lastDataAt=Date.now();mp.snapTimer=1;
-    mp.input={mx:0,mz:0,atk:false};
+    mp.input={mx:0,mz:0,atk:false,mtx:null,mtz:null,mtgt:null};
     showFeed("Menunggu teman masuk pertandingan… hero kamu sudah siap di base!");
     mpRefreshLobbyBtn();updateMpConnUI();
   },350);
@@ -13351,9 +13822,20 @@ function mpSendInput(force){
   if(!mp.inMatch||mp.role!=="guest"||!match||match.over)return;
   var v=mpLocalMove();
   var atk=mp.atkHeld||!!KEYS["KeyJ"];
-  if(anyOverlayOpen()){v={mx:0,mz:0};atk=false;}
+  /* perintah mouse tamu ikut dikirim ke host: klik kanan = titik
+     tujuan, klik kiri = uid musuh target. Gerak manual/overlay
+     membatalkannya, sama seperti di lokal. */
+  var order=match.mouseOrder||null;
+  if(anyOverlayOpen()){v={mx:0,mz:0};atk=false;order=null;}
+  if((Math.abs(v.mx)>.12||Math.abs(v.mz)>.12)&&order){
+    match.mouseOrder=null;order=null;
+    if(match.targetRing)match.targetRing.visible=false;
+  }
+  var mtx=order&&order.type==="move"?Math.round(order.x*10)/10:null;
+  var mtz=order&&order.type==="move"?Math.round(order.z*10)/10:null;
+  var mtgt=order&&order.type==="attack"?order.uid:null;
   var mx=Math.round(v.mx*100)/100,mz=Math.round(v.mz*100)/100;
-  var key=mx+","+mz+","+(atk?1:0);
+  var key=mx+","+mz+","+(atk?1:0)+","+mtx+","+mtz+","+mtgt;
   var now=Date.now();
   /* Input yang sama tidak dikirim berulang-ulang membanjiri antrean
      koneksi reliable (itu yang membuat gerakan tamu telat saat lag):
@@ -13364,11 +13846,15 @@ function mpSendInput(force){
     if(key!==mp.lastInputKey&&now-(mp.lastInputSentAt||0)<33)return;
   }
   mp.lastInputKey=key;mp.lastInputSentAt=now;
-  mpSend({t:"input",mx:mx,mz:mz,atk:atk});
+  mpSend({t:"input",mx:mx,mz:mz,atk:atk,mtx:mtx,mtz:mtz,mtgt:mtgt});
 }
 function updateRemotePlayer(dt){
   var u=mpRemoteUnit();
-  if(!u||u.dead||u.disconnected)return;
+  if(!u)return;
+  if(u.dead||u.disconnected){
+    mp.input.mtx=null;mp.input.mtz=null;mp.input.mtgt=null;
+    return;
+  }
   /* input terakhir sudah basi (tamu ngelag): hero berhenti di tempat,
      tidak lari terus ke satu arah dan tidak divonis keluar */
   var inputFresh=Date.now()-(mp.lastInputAt||0)<1500;
@@ -13376,6 +13862,8 @@ function updateRemotePlayer(dt){
       mz=inputFresh?finiteNum(mp.input.mz,0):0;
   var len=Math.hypot(mx,mz);
   if(isFinite(len)&&len>.12){
+    /* gerak manual tamu membatalkan perintah mouse-nya */
+    mp.input.mtx=null;mp.input.mtz=null;mp.input.mtgt=null;
     mx/=Math.max(1,len);mz/=Math.max(1,len);
     var p=healUnitPos(u);
     var sp=finiteNum(u.speed,4)*(u.buffT>0?1.22:1)*(u.slowT>0?.55:1);
@@ -13383,6 +13871,18 @@ function updateRemotePlayer(dt){
     u.facing=Math.atan2(mx,mz);
     u.moving=true;
     u.recallT=0;
+  }else if(inputFresh&&u.stunT<=0&&
+      (mp.input.mtgt!==null&&mp.input.mtgt!==undefined||
+       mp.input.mtx!==null&&mp.input.mtx!==undefined&&
+       mp.input.mtz!==null&&mp.input.mtz!==undefined)){
+    /* klik kanan/kiri tamu dijalankan host untuk hero tamu:
+       jalan ke titik, atau mendekat + basic attack target */
+    var remoteOrder=mp.input.mtgt!==null&&mp.input.mtgt!==undefined?
+      {type:"attack",uid:mp.input.mtgt}:
+      {type:"move",x:mp.input.mtx,z:mp.input.mtz};
+    if(executeMouseOrder(u,dt,remoteOrder,true)!=="active"){
+      mp.input.mtx=null;mp.input.mtz=null;mp.input.mtgt=null;
+    }
   }
   if(inputFresh&&mp.input.atk){
     var target=nearestEnemy(u,Math.max(u.range+2.5,7),
@@ -13665,6 +14165,11 @@ function mpApplySnapshot(data){
     var mu=match.units[i];
     if(mu.kind==="minion"&&!seen[mu.uid]){
       match.scene.remove(mu.group);
+      disposeObject3D(mu.group);
+      if(match.blobShadows&&mu.blobShadow){
+        var gbi=match.blobShadows.indexOf(mu.blobShadow);
+        if(gbi>=0)match.blobShadows.splice(gbi,1);
+      }
       match.units.splice(i,1);
     }
   }
@@ -13709,19 +14214,27 @@ function mpApplySnapshot(data){
   var projs=(Array.isArray(data.projs)?data.projs:[]).filter(function(pr){
     return Array.isArray(pr)&&isFinite(+pr[0])&&isFinite(+pr[2]);
   });
+  if(!mp.guestProjPool)mp.guestProjPool=[];
   while(mp.guestProj.length<projs.length){
-    var mesh=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),
-      new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a")}));
-    var halo=new THREE.Mesh(new THREE.SphereGeometry(.46,10,8),
-      new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a"),
-        transparent:true,opacity:.26,depthWrite:false}));
-    mesh.add(halo);
+    var mesh=mp.guestProjPool.pop();
+    if(!mesh){
+      mesh=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),
+        new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a")}));
+      var halo=new THREE.Mesh(new THREE.SphereGeometry(.46,10,8),
+        new THREE.MeshBasicMaterial({color:new THREE.Color("#fde68a"),
+          transparent:true,opacity:.26,depthWrite:false}));
+      mesh.add(halo);
+    }
+    mesh.visible=true;
     match.scene.add(mesh);
     mp.guestProj.push({mesh:mesh,tx:0,ty:1.7,tz:0});
   }
   while(mp.guestProj.length>projs.length){
     var old=mp.guestProj.pop();
     match.scene.remove(old.mesh);
+    old.mesh.visible=false;
+    if(mp.guestProjPool.length<40)mp.guestProjPool.push(old.mesh);
+    else disposeObject3D(old.mesh);
   }
   projs.forEach(function(pr,i){
     var gp=mp.guestProj[i];
@@ -13770,14 +14283,23 @@ function mpGuestFrame(dt){
   var player=match.player;
   /* prediksi gerak hero sendiri supaya terasa responsif, snapshot mengoreksi */
   if(player)player.moving=false;
+  if(player&&player.dead&&match.mouseOrder)clearMouseOrder(true);
   if(player&&!player.dead&&player.stunT<=0&&!anyOverlayOpen()){
     var v=mpLocalMove();
     if(Math.hypot(v.mx,v.mz)>.12){
+      if(match.mouseOrder)clearMouseOrder(true); /* manual membatalkan mouse */
       var pp=healUnitPos(player);
       var sp=finiteNum(player.speed,4)*(player.slowT>0?.55:1);
       pp.x+=v.mx*sp*dt;pp.z+=v.mz*sp*dt;
       player.facing=Math.atan2(v.mx,v.mz);
       player.moving=true;
+      clampToMap(player);
+    }else if(match.mouseOrder){
+      /* prediksi perintah mouse tamu supaya hero langsung bergerak;
+         host menjalankan perintah yang sama & snapshot mengoreksi.
+         Serangan tidak dihitung lokal (canAttack=false). */
+      if(executeMouseOrder(player,dt,match.mouseOrder,false)!=="active")
+        clearMouseOrder(true);
       clampToMap(player);
     }
   }
