@@ -355,7 +355,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · <b>v19</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · <b>v20</b></div>
       <div id="mp-resume-banner" role="alert">
         <div id="mp-resume-text">Pertandingan multiplayer-mu masih berjalan.</div>
         <small id="mp-resume-sub">Sambung lagi sebelum bot mengambil alih hero-mu.</small>
@@ -2374,11 +2374,12 @@ function isTouchDevice(){
     ("ontouchstart" in window)||(navigator.maxTouchPoints||0)>0);
 }
 function defaultSettings(){
-  /* HP/tablet default kualitas sedang (Phong + resolusi ringan) supaya
-     tidak ngelag; desktop tetap tinggi. Pengguna bisa menaikkan sendiri
-     di Pengaturan, dan adaptive performance tetap menjaga FPS. */
+  /* Default kualitas tinggi di semua perangkat (gambar tajam seperti
+     sebelum v19). Pilihan kualitas yang disimpan pengguna tetap
+     dihormati; lag dijaga cara lain (snapshot ramping, prediksi,
+     partikel pool, HUD/minimap jarang), bukan mengorbankan gambar. */
   return{sound:true,music:true,mode:"casual",
-    quality:isTouchDevice()?"medium":"high",
+    quality:"high",
     musicVol:80,sfxVol:80,announcerVol:95,vibrate:true,shake:true,
     particles:true,buttonSize:"normal",joySens:100,showNames:true,
     showHp:true,minimapSide:"left",cameraDist:"normal",showControls:true};
@@ -2416,19 +2417,26 @@ function applySettings(){
   if(typeof renderer3d!=="undefined"&&renderer3d)applyGraphicsQuality();
 }
 function qualityPixelRatio(){
+  /* Resolusi render TAJAM (v20, mengembalikan ketajaman sebelum v19):
+     HP modern DPR-nya 2-3, jadi render di pixelRatio 1 apalagi 0,5
+     membuat gambar terlihat pixel/pecah saat diperbesar layar.
+     Tinggi = sampai 2x, Sedang = sampai 1,75x, Rendah (pilihan
+     pengguna sendiri) = sampai 1,25x. Adaptive performance hanya
+     boleh menurunkan sedikit (maksimal 25%) dengan batas bawah
+     1,4x, jadi gambar tidak pernah jadi pixel. */
   var q=settings.quality,dpr=window.devicePixelRatio||1;
-  var base=q==="high"?Math.min(dpr,isTouchDevice()?1.25:1.5)
-        :q==="medium"?Math.min(dpr,isTouchDevice()?1:1.15):.85;
+  var base=q==="high"?Math.min(dpr,2)
+        :q==="medium"?Math.min(dpr,1.75):Math.min(dpr,1.25);
   var lvl=(typeof match!=="undefined"&&match)?(match.perfLevel||0):0;
-  var scale=[1,.85,.7,.58,.5][Math.min(4,lvl)];
-  return Math.max(.5,base*scale);
+  var scale=[1,.92,.85,.8,.75][Math.min(4,lvl)];
+  return Math.max(base*scale,Math.min(base,1.4));
 }
 function applyGraphicsQuality(){
   if(!renderer3d)return;
   var q=settings.quality;
   renderer3d.setPixelRatio(qualityPixelRatio());
   var lvl=(typeof match!=="undefined"&&match)?(match.perfLevel||0):0;
-  var shadows=q!=="low"&&lvl<2;
+  var shadows=q!=="low"&&lvl<4; /* bayangan hanya mati di level terdalam */
   if(renderer3d.shadowMap.enabled!==shadows){
     renderer3d.shadowMap.enabled=shadows;
     if(match&&match.scene)match.scene.traverse(function(o){
@@ -3684,8 +3692,7 @@ function makeTexture(kind,base,accent,seed,rx,ry){
   var bigTex=(kind==="grass"||kind==="paving"||kind==="stone"||kind==="water"||
     kind==="wood"||kind==="bark"||kind==="leaf"||kind==="rock"||kind==="rune"||
     kind==="sand");
-  var S=settings.quality==="high"?(bigTex?320:224):
-    settings.quality==="medium"?(bigTex?256:192):160;
+  var S=settings.quality==="low"?160:(bigTex?320:224);
   var cv=document.createElement("canvas");cv.width=cv.height=S;
   var x=cv.getContext("2d");
   var rng=mulberry(texHash(key)%2147483647||7);
@@ -3929,7 +3936,7 @@ function makeTexture(kind,base,accent,seed,rx,ry){
   /* anisotropy tinggi + mipmap trilinear: tekstur lantai yang dilihat
      miring dari kamera pertandingan tidak berkedip/pecah (glitch) */
   tex.anisotropy=(typeof renderer3d!=="undefined"&&renderer3d)?
-    Math.min(isTouchDevice()?4:8,renderer3d.capabilities.getMaxAnisotropy()):4;
+    Math.min(8,renderer3d.capabilities.getMaxAnisotropy()):8;
   tex.generateMipmaps=true;
   tex.minFilter=THREE.LinearMipmapLinearFilter;
   tex.magFilter=THREE.LinearFilter;
@@ -4656,6 +4663,7 @@ function renderPortraits(){
     var renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});
     renderer.outputEncoding=THREE.sRGBEncoding;
     if(THREE.ACESFilmicToneMapping!==undefined)renderer.toneMapping=THREE.ACESFilmicToneMapping;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
     renderer.setSize(200,200);
     var scene=new THREE.Scene();
     var camera=new THREE.PerspectiveCamera(34,1,.1,50);
@@ -4684,6 +4692,7 @@ function startHeroPreview(hero){
       heroPreview.renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
       heroPreview.renderer.outputEncoding=THREE.sRGBEncoding;
       if(THREE.ACESFilmicToneMapping!==undefined)heroPreview.renderer.toneMapping=THREE.ACESFilmicToneMapping;
+      heroPreview.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
       heroPreview.renderer.setSize(300,340,false);
       heroPreview.scene=new THREE.Scene();
       heroPreview.camera=new THREE.PerspectiveCamera(36,300/340,.1,50);
@@ -5801,7 +5810,9 @@ function applyMatchResume(data){
 }
 function ensureRenderer(){
   if(renderer3d)return renderer3d;
-  renderer3d=new THREE.WebGLRenderer({antialias:settings.quality==="high"&&!isTouchDevice(),powerPreference:"high-performance"});
+  /* antialias SELALU nyala (termasuk HP): tanpa ini tepi model
+     bergerigi seperti pixel. Di GPU HP modern MSAA murah. */
+  renderer3d=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
   renderer3d.setPixelRatio(qualityPixelRatio());
   renderer3d.shadowMap.enabled=settings.quality!=="low";
   renderer3d.shadowMap.type=THREE.PCFShadowMap;
@@ -5926,7 +5937,7 @@ function startMatch(mode,blueSlots,redSlots,resumeData){
     disconnectUnit:null,watchdogT:0,killZoomT:0,slowmoT:0,killFocus:null,
     feedTimer:0,objectiveTimer:0,objectiveDirty:true,hudTimer:0,minimapTimer:0,
     resumeTimer:0,loopActive:false,resumed:!!resumeData,frameCount:0,
-    perfEma:16,perfT:0,perfLevel:0,perfGoodT:0
+    perfEma:16,perfT:0,perfLevel:0,perfGoodT:0,perfBadT:0,perfWarmT:0
   };
   buildMap(scene);
   /* dekorasi map itu statis: matriksnya dihitung sekali saja, tidak
@@ -9282,27 +9293,36 @@ function matchLoop(ts){
   var dt=Math.max(0,Math.min(.05,frameMs/1000||.016));
   match.lastTs=ts;
   match.frameCount++;
-  /* adaptive performance: HP lambat otomatis menurunkan resolusi
-     render, frekuensi shadow, dan partikel agar pertandingan tetap
-     lancar; perangkat kuat tetap kualitas penuh */
+  /* Adaptive performance yang SOPAN (v20): gambar tajam adalah
+     prioritas. Level hanya turun bila FPS benar-benar jeblok
+     (rata-rata frame >34ms, di bawah ~29 FPS) TERUS-MENERUS selama
+     ~3,3 detik, dan penurunannya pun sedikit (lihat
+     qualityPixelRatio: maksimal -25%, batas bawah 1,4x). Begitu FPS
+     pulih (frame <21ms), level naik lagi tiap ~1,1 detik sampai
+     kualitas penuh. v19 dulu turun tiap 1,1 detik sampai resolusi
+     setengah dan hampir tidak pernah naik lagi, makanya pixel. */
   match.perfEma=match.perfEma*.92+Math.min(120,frameMs)*.08;
   match.perfT+=Math.min(2,frameMs/1000);
+  match.perfWarmT=(match.perfWarmT||0)+Math.min(2,frameMs/1000);
   if(match.perfT>1.1){
     match.perfT=0;
-    if(match.perfEma>27&&match.perfLevel<4){
-      /* FPS rendah: turunkan resolusi render bertahap; mulai level 2
-         bayangan dimatikan (applyGraphicsQuality), partikel & minimap
-         ikut diringankan di tempatnya masing-masing */
-      match.perfLevel++;
+    if(match.perfWarmT<4){
+      /* detik-detik awal pertandingan (memuat map/efek pertama)
+         tidak boleh memvonis perangkat lambat */
+      match.perfBadT=0;match.perfGoodT=0;
+    }else if(match.perfEma>34&&match.perfLevel<4){
+      match.perfBadT=(match.perfBadT||0)+1.1;
       match.perfGoodT=0;
-      if(renderer3d)applyGraphicsQuality();
-    }else if(match.perfEma<16.5&&match.perfLevel>0){
-      match.perfGoodT+=1.1;
-      if(match.perfGoodT>8){
-        match.perfGoodT=0;match.perfLevel--;
+      if(match.perfBadT>=3.3){
+        match.perfBadT=0;
+        match.perfLevel++;
         if(renderer3d)applyGraphicsQuality();
       }
-    }else match.perfGoodT=0;
+    }else if(match.perfEma<21&&match.perfLevel>0){
+      match.perfBadT=0;
+      match.perfLevel--;
+      if(renderer3d)applyGraphicsQuality();
+    }else{match.perfBadT=0;match.perfGoodT=0;}
   }
   /* tab sempat tertidur/terjeda lama (layar mati, pindah aplikasi,
      jank berat): jangan langsung menganggap lawan putus — beri
