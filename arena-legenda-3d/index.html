@@ -421,7 +421,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · login baru: kolom kosong, akun baru wajib kata sandi · HP otomatis mode ringan lancar · PC: klik kanan jalan, klik kiri serang, Q/E/R skill · <b>v22</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · login baru: kolom kosong, akun baru wajib kata sandi · HP otomatis mode ringan lancar · PC: klik kanan jalan, klik kiri serang, Q/E/R skill · AI bot taktis: mundur saat HP di bawah 25%, tidak tower-dive tanpa minion, incar hero HP terendah, hero jarak jauh jaga jarak, skill besar disimpan untuk musuh sekarat · <b>v23</b></div>
       <div id="mp-resume-banner" role="alert">
         <div id="mp-resume-text">Pertandingan multiplayer-mu masih berjalan.</div>
         <small id="mp-resume-sub">Sambung lagi sebelum bot mengambil alih hero-mu.</small>
@@ -3680,7 +3680,7 @@ function howtoHTML(){
   "<li><b>Musik:</b> di lobby musiknya santai, saat pertandingan berubah jadi lagu perang. Matikan/nyalakan lewat tombol <b>Musik</b> di lobby, jeda, atau Pengaturan.</li>"+
   "<li><b>Tujuan:</b> hancurkan <b>kristal inti musuh</b> sampai HP-nya habis untuk menang. Kristal tidak punya perisai — bisa diserang langsung, tapi cannon menjaga setiap lane, jadi temani minionmu menerobos.</li>"+
   "<li><b>Mouse &amp; tombol komputer:</b> <b>klik kanan</b> di tanah untuk jalan ke titik itu (tahan &amp; geser juga bisa), <b>klik kiri</b> musuh (minion/hero/cannon/kristal) untuk menarget &amp; menyerang — hero mendekat sampai jangkauan lalu memukul terus. Gerak juga bisa <b>W A S D</b> / tombol panah (langsung bisa, tanpa klik dulu; gerak manual membatalkan perintah mouse). Skill 1 <b>Q</b>/<b>K</b>/<b>1</b>, Skill 2 <b>E</b>/<b>L</b>/<b>2</b>, Ultimate <b>R</b>/<b>U</b>/<b>3</b>, serang terdekat <b>J</b> atau klik tombol skill di layar. Recall <b>B</b>, jeda <b>Esc</b>. Di HP tetap pakai analog virtual &amp; tombol sentuh.</li>"+
-  "<li><b>Minion</b> muncul berkala dan berjalan di lane — temani mereka menyerang cannon supaya kamu tidak ditembak cannon sendirian. Bot temanmu juga maju mengikuti lane mereka.</li>"+
+  "<li><b>Minion</b> muncul berkala dan berjalan di lane — temani mereka menyerang cannon supaya kamu tidak ditembak cannon sendirian. Bot teman dan lawan bermain taktis: mundur ke markas saat HP di bawah 25%, tidak menyerang cannon/kristal sendirian tanpa minion di depan, mengincar hero HP terendah, membersihkan minion yang mengancam kristal, hero jarak jauh menjaga jarak, dan skill besar disimpan untuk menghabisi musuh HP di bawah 40%.</li>"+
   "<li><b>Ultimate</b> terbuka di level 4. Bunuh minion, monster jungle, dan hero musuh untuk naik level dan dapat gold.</li>"+
   "<li><b>Hewan jungle</b> punya nama &amp; healthbar di atas kepalanya: <b>Jungle Wolf</b>, <b>Stone Golem</b>, <b>Ember Fox</b>, <b>Crystal Turtle</b>, dan boss <b>River King</b>. Di minimap mereka ditandai logo gambar buatan sendiri — kalahkan untuk gold, XP, dan sembuh.</li>"+
   "<li><b>Pengaturan</b> lengkap di menu Pengaturan: kualitas grafik, volume musik/suara/announcer, getaran, ukuran tombol, sensitivitas joystick, nama &amp; healthbar, posisi minimap, jarak kamera, dan lain-lain. Semua tersimpan otomatis.</li>"+
@@ -7063,6 +7063,7 @@ function baseUnit(kind,team,group){
     sideOff:0,laneOffset:0,goalDist:0,stuckT:0,stuckX:0,stuckZ:0,
     stuckChecks:0,marchAssistT:0,sideStepT:0,sideStepDx:0,sideStepDz:0,
     aiCheckT:0,aiLastX:0,aiLastZ:0,aiWantMove:false,aggro:null,home:null,isBoss:false,
+    aiAimTarget:null,aiCastFacing:null,aiRetreatT:0,aiRecallRetryAt:0,
     /* posisi terakhir yang valid: kalau suatu perhitungan menghasilkan
        NaN/Infinity, unit dipulihkan ke sini — bukan hilang dari map,
        bukan menumpuk di tengah, dan kamera tidak ikut rusak */
@@ -8352,9 +8353,13 @@ function castSkill(u,index){
   var p=unitPos(u);
   var color=u.hero.accent;
   var dmg=u.atk*(u.rageT>0?1.35:1)*power*u.skillPowerMult*(1+(u.level-1)*.06);
-  /* arah hadap: ke musuh terdekat bila ada */
-  var near=nearestEnemy(u,17,["hero","minion","monster","cannon","crystal"]);
-  if(near&&kind!=="heal"&&kind!=="buff"){
+  /* arah hadap: bot membidik target prioritasnya (hero HP terendah),
+     pemain ke musuh terdekat bila ada */
+  var near=(u.aiAimTarget&&!u.aiAimTarget.dead&&isEnemy(u,u.aiAimTarget))?
+    u.aiAimTarget:nearestEnemy(u,17,["hero","minion","monster","cannon","crystal"]);
+  if(typeof u.aiCastFacing==="number"&&isFinite(u.aiCastFacing)){
+    u.facing=u.aiCastFacing; /* bot dash kabur ke arah markas sendiri */
+  }else if(near&&kind!=="heal"&&kind!=="buff"){
     var np=unitPos(near);
     u.facing=Math.atan2(np.x-p.x,np.z-p.z);
   }
@@ -8463,8 +8468,17 @@ function moveToward(u,tx,tz,dt,speedMult){
     if(od<o.radius+3.1&&od>.01){
       var dot=(mx*ox+mz*oz)/od;
       if(dot>.3){
-        var side=(mx*oz-mz*ox)>=0?1:-1;
-        mx+=(-oz/od)*side*1.5;mz+=(ox/od)*side*1.5;
+        /* struktur hampir tepat di depan (mis. cannon di tengah lane):
+           sisi belok harus konsisten per unit, kalau mengikuti tanda
+           cross product yang nyaris nol arah belok berbalik tiap frame
+           dan unit terkunci berosilasi di badan cannon */
+        var cross=(mx*oz-mz*ox)/od;
+        /* arah tangen dipilih yang searah tujuan (mengelilingi struktur
+           sambil tetap maju), bukan yang melawan arah jalan */
+        var side=Math.abs(cross)<.3?(((u.uid||0)%2===0)?1:-1)
+                                   :(cross>=0?-1:1);
+        var strength=1.5+Math.max(0,o.radius+1.6-od)*1.1;
+        mx+=(-oz/od)*side*strength;mz+=(ox/od)*side*strength;
         var ml=Math.hypot(mx,mz)||1;mx/=ml;mz/=ml;
       }
     }
@@ -8625,25 +8639,317 @@ function botMove(u,tx,tz,dt,speedMult){
   u.aiWantMove=true;
   return moveToward(u,tx,tz,dt,speedMult);
 }
-/* AI hero bot (teman & musuh): selalu maju mengikuti lane-nya, menyerang
-   minion/hero/cannon/kristal, mundur saat HP rendah, lalu kembali lagi. */
+/* ================= AI BOT TAKTIS (v23, tingkat Sedang tetap) =================
+   Berlaku untuk bot rekan, bot lawan, dan bot pengisi/pengganti
+   multiplayer di sisi host (semua lewat updateBotHero yang sama).
+   Tidak ada menu pilihan kesulitan: reaksi & akurasi memakai
+   parameter Sedang yang tetap di bawah ini.
+   - HP < 25%: berhenti menyerang, mundur ke belakang minion lalu
+     ke markas (recall bila sudah aman) sampai HP pulih > 85%.
+   - Tidak tower-dive: tidak masuk/menyerang cannon atau kristal
+     musuh tanpa minion sekutu di depan dalam jangkauan cannon.
+   - Prioritas: bersihkan minion yang mengancam kristal sendiri,
+     lalu hero musuh HP terendah dalam jangkauan.
+   - Hero jarak jauh (Marksman/Mage/Support) kiting menjaga jarak.
+   - Skill hanya bila target dalam jangkauan efektif; skill damage
+     besar (power >= 2) & ultimate disimpan untuk hero musuh
+     HP < 40%, kecuali pertahanan diri saat sekarat. */
+var BOT_AI={retreatHp:.25,healedHp:.85,finishHp:.40,
+  reactionMin:.38,reactionVar:.28,heroAggro:18,minionAggro:16,
+  crystalThreat:32};
+function botHpFrac(u){return u&&u.maxHp>0?u.hp/u.maxHp:1;}
+function botIsRanged(u){
+  return u.range>5.5||!!(u.hero&&(u.hero.role==="Marksman"||
+    u.hero.role==="Mage"||u.hero.role==="Support"));
+}
+/* minion sekutu yang jadi tameng di depan bot terhadap struktur:
+   untuk cannon minion harus sudah di dalam jangkauan cannon,
+   untuk kristal minion harus dekat kristal; dan posisinya lebih
+   dekat ke struktur daripada bot (di depan, bukan di belakang) */
+function botMinionShield(u,structure){
+  if(!structure||structure.dead)return null;
+  var sp=unitPos(structure),p=unitPos(u);
+  var botDist=dist2d(p,sp),best=null,bestDist=1e9;
+  for(var i=0;i<match.units.length;i++){
+    var m=match.units[i];
+    if(m.kind!=="minion"||m.team!==u.team||m.dead)continue;
+    var md=dist2d(unitPos(m),sp);
+    var inRange=structure.kind==="cannon"?(md-(m.radius||0)<structure.range):md<22;
+    if(inRange&&md<botDist+1&&md<bestDist){best=m;bestDist=md;}
+  }
+  return best;
+}
+/* cannon musuh yang jangkauannya sedang dimasuki bot tanpa tameng */
+function botDangerCannon(u){
+  var p=unitPos(u),best=null,bestDist=1e9;
+  for(var i=0;i<match.units.length;i++){
+    var o=match.units[i];
+    if(o.kind!=="cannon"||o.team===u.team||o.dead)continue;
+    var d=dist2d(p,unitPos(o));
+    if(d-(u.radius||0)<o.range+1.2&&d<bestDist&&!botMinionShield(u,o)){
+      best=o;bestDist=d;
+    }
+  }
+  return best;
+}
+/* cannon musuh yang akan mengancam titik tujuan tanpa tameng minion */
+function botCannonThreatForPoint(u,x,z){
+  for(var i=0;i<match.units.length;i++){
+    var o=match.units[i];
+    if(o.kind!=="cannon"||o.team===u.team||o.dead)continue;
+    var op=unitPos(o);
+    if(Math.hypot(x-op.x,z-op.z)-(u.radius||0)<o.range+1.2&&
+       !botMinionShield(u,o))return o;
+  }
+  return null;
+}
+/* mundur keluar jangkauan cannon ke titik aman sisi markas sendiri */
+function botEscapeCannon(u,cannon,dt){
+  var cp=unitPos(cannon);
+  var base=u.team===0?BASE_BLUE:BASE_RED;
+  var dx=base.x-cp.x,dz=base.z-cp.z,len=Math.hypot(dx,dz)||1;
+  var hold=cannon.range+6;
+  botMove(u,cp.x+dx/len*hold,cp.z+dz/len*hold,dt,1.08);
+}
+function botSkillReady(u,index){
+  if(!u.hero||!u.hero.skills||!u.hero.skills[index])return false;
+  if(index===2&&u.level<4)return false;
+  var cd=u.skillCd?finiteNum(u.skillCd[index],0):0;
+  return cd<=0&&finiteNum(u.mana,0)>=u.hero.skills[index][5];
+}
+/* jangkauan efektif tiap jenis skill, sesuai mekanik castSkill:
+   shot meluncur jauh, rain jatuh 8,5 di depan radius 7,2,
+   dash melesat +-6,8, burst/stun area di sekeliling bot */
+function botSkillInRange(u,index,target){
+  if(!target||target.dead||!u.hero||!u.hero.skills[index])return false;
+  var kind=u.hero.skills[index][1];
+  var center=dist2d(unitPos(u),unitPos(target));
+  var tr=target.radius||0;
+  if(kind==="shot")return center<=17;
+  if(kind==="rain")return center>=2&&center<=15;
+  if(kind==="dash")return center>=3.2&&center<=9.2;
+  if(kind==="burst")return center<=(index===2?7.5:5.6)+tr-.5;
+  if(kind==="stun")return center<=6.2+tr-.5;
+  return false;
+}
+function botSkillSafeToCast(u,index,target){
+  var kind=u.hero.skills[index][1];
+  if((target.kind==="cannon"||target.kind==="crystal")&&
+     !botMinionShield(u,target))return false; /* jangan dive struktur */
+  if(kind==="dash"){
+    if(botIsRanged(u))return false; /* hero jarak jauh jangan menempel */
+    var p=unitPos(u),tp=unitPos(target);
+    var dx=tp.x-p.x,dz=tp.z-p.z,len=Math.hypot(dx,dz)||1;
+    if(botCannonThreatForPoint(u,p.x+dx/len*6.8,p.z+dz/len*6.8))
+      return false; /* dash tidak boleh mendarat di jangkauan cannon */
+  }
+  return true;
+}
+function botCastAimed(u,index,target){
+  /* akurasi Sedang: bidik target prioritas, bukan musuh terdekat */
+  u.aiAimTarget=target||null;
+  var ok=castSkill(u,index);
+  u.aiAimTarget=null;
+  return ok;
+}
+function botCastDashAway(u,index){
+  var p=unitPos(u),base=u.team===0?BASE_BLUE:BASE_RED;
+  u.facing=Math.atan2(base.x-p.x,base.z-p.z);
+  u.aiCastFacing=u.facing;u.aiAimTarget=null;
+  var ok=castSkill(u,index);
+  u.aiCastFacing=null;
+  return ok;
+}
+function botTryHealOrBuff(u,defensive){
+  if(!u.hero||!u.hero.skills)return false;
+  var p=unitPos(u),healIdx=-1,ultHealIdx=-1,buffIdx=-1;
+  u.hero.skills.forEach(function(s,i){
+    if(s[1]==="heal"){if(i===2)ultHealIdx=i;else healIdx=i;}
+    else if(s[1]==="buff")buffIdx=i;
+  });
+  function lowestAlly(radius){
+    var best=null,bestFrac=2;
+    match.units.forEach(function(o){
+      if(o.kind!=="hero"||o.team!==u.team||o.dead)return;
+      if(dist2d(p,unitPos(o))>radius)return;
+      var f=botHpFrac(o);
+      if(f<bestFrac){bestFrac=f;best=o;}
+    });
+    return best;
+  }
+  if(ultHealIdx>=0&&botSkillReady(u,ultHealIdx)){
+    var crit=lowestAlly(11);
+    if(crit&&botHpFrac(crit)<.42)return botCastAimed(u,ultHealIdx,null);
+  }
+  if(healIdx>=0&&botSkillReady(u,healIdx)){
+    var hurt=lowestAlly(8.5);
+    if(hurt&&botHpFrac(hurt)<.62)return botCastAimed(u,healIdx,null);
+  }
+  if(buffIdx>=0&&botSkillReady(u,buffIdx)){
+    var enemyNear=nearestEnemy(u,11,["hero","minion"]);
+    if(enemyNear&&(defensive||botHpFrac(u)<.68||enemyNear.kind==="hero"))
+      return botCastAimed(u,buffIdx,null);
+  }
+  return false;
+}
+/* keputusan skill dengan reaksi Sedang tetap (+-0,38-0,66 detik) */
+function botTrySkills(u,dt,ctx){
+  ctx=ctx||{};
+  u.aiTimer=finiteNum(u.aiTimer,0)-dt;
+  if(u.aiTimer>0)return false;
+  u.aiTimer=BOT_AI.reactionMin+Math.random()*BOT_AI.reactionVar;
+  if(!u.hero||!u.hero.skills)return false;
+  var p=unitPos(u),hpFrac=botHpFrac(u);
+  var lowHero=ctx.lowHero&&!ctx.lowHero.dead?ctx.lowHero:null;
+  var target=ctx.target&&!ctx.target.dead?ctx.target:null;
+  /* dash kabur: saat mundur dikejar, atau hero jarak jauh ditempel
+     musuh jarak dekat — dash ke arah markas, bukan ke musuh */
+  var dashIdx=-1;
+  u.hero.skills.forEach(function(s,i){if(s[1]==="dash")dashIdx=i;});
+  if(dashIdx>=0&&botSkillReady(u,dashIdx)&&target&&target.kind==="hero"){
+    var targetDist=dist2d(p,unitPos(target));
+    if((ctx.defensive&&targetDist<=6.5)||
+       (botIsRanged(u)&&targetDist<=4.5&&hpFrac<.7)){
+      var base=u.team===0?BASE_BLUE:BASE_RED;
+      var bdx=base.x-p.x,bdz=base.z-p.z,bl=Math.hypot(bdx,bdz)||1;
+      var landX=p.x+bdx/bl*6.8,landZ=p.z+bdz/bl*6.8;
+      if(ctx.defensive||!botCannonThreatForPoint(u,landX,landZ))
+        return botCastDashAway(u,dashIdx);
+    }
+  }
+  if(botTryHealOrBuff(u,!!ctx.defensive))return true;
+  var i,index,skill,kind,big;
+  /* 1) skill damage besar / ultimate: simpan untuk menghabisi hero
+        musuh HP < 40%; pengecualian hanya pertahanan diri sekarat */
+  var bigOrder=[2,0,1];
+  for(i=0;i<bigOrder.length;i++){
+    index=bigOrder[i];skill=u.hero.skills[index];
+    if(!skill)continue;
+    kind=skill[1];big=index===2||skill[4]>=2;
+    if(!big||kind==="heal"||kind==="buff")continue;
+    if(!botSkillReady(u,index))continue;
+    var finish=lowHero&&botHpFrac(lowHero)<BOT_AI.finishHp?lowHero:null;
+    var selfDefense=!finish&&hpFrac<BOT_AI.retreatHp&&target&&
+      (target.kind==="hero"||target.kind==="minion")&&kind!=="dash"&&
+      dist2d(p,unitPos(target))<=9;
+    var aim=finish||(selfDefense?target:null);
+    if(aim&&botSkillInRange(u,index,aim)&&botSkillSafeToCast(u,index,aim))
+      return botCastAimed(u,index,aim);
+  }
+  /* 2) skill biasa: hanya bila target dalam jangkauan efektif */
+  var order=[0,1,2];
+  for(i=0;i<order.length;i++){
+    index=order[i];skill=u.hero.skills[index];
+    if(!skill)continue;
+    kind=skill[1];big=index===2||skill[4]>=2;
+    if(big||kind==="heal"||kind==="buff")continue;
+    if(!botSkillReady(u,index))continue;
+    if(ctx.defensive&&kind!=="stun"&&kind!=="burst")continue;
+    var aim2=lowHero&&botSkillInRange(u,index,lowHero)?lowHero:target;
+    if(!aim2)continue;
+    if(botSkillInRange(u,index,aim2)&&botSkillSafeToCast(u,index,aim2))
+      return botCastAimed(u,index,aim2);
+  }
+  return false;
+}
+/* mundur saat sekarat: berlindung di belakang minion bila dikejar,
+   lalu pulang ke markas (recall bila sudah aman) dan sembuh di sana */
+function botRetreat(u,dt,base,lane,prog,myMinions){
+  var p=unitPos(u);
+  u.aiRetreatT=(u.aiRetreatT||0)+dt;
+  var pursuer=nearestEnemy(u,10,["hero","minion"]);
+  botTrySkills(u,dt,{defensive:true,target:pursuer,
+    lowHero:pursuer&&pursuer.kind==="hero"&&
+      botHpFrac(pursuer)<BOT_AI.finishHp?pursuer:null});
+  if(dist2d(p,base)<=7){
+    /* sudah di area sembuh markas: diam sampai HP pulih */
+    u.facing=lerpAngle(u.facing,Math.atan2(base.x-p.x,base.z-p.z),dt*3);
+    return;
+  }
+  var enemyHeroNear=nearestEnemy(u,19,["hero"]);
+  var danger=botDangerCannon(u);
+  if(enemyHeroNear&&myMinions.length){
+    var frontDist=null;
+    myMinions.forEach(function(m){
+      if(frontDist===null)frontDist=m.laneDist;
+      else frontDist=u.team===0?Math.max(frontDist,m.laneDist)
+                               :Math.min(frontDist,m.laneDist);
+    });
+    var behindDist=frontDist+(u.team===0?-6:6);
+    var botAhead=u.team===0?prog.dist>behindDist+2:prog.dist<behindDist-2;
+    if(botAhead){
+      var L=laneLength(lane);
+      behindDist=Math.max(8,Math.min(L-8,behindDist));
+      var pt=lanePointAt(lane,behindDist);
+      botMove(u,pt.x,pt.z,dt,1.08); /* ke belakang garis minion dulu */
+      return;
+    }
+  }
+  var now=finiteNum(match.time,0);
+  var enemyMinionNear=nearestEnemy(u,13,["minion"]);
+  if(!enemyHeroNear&&!enemyMinionNear&&!danger&&u.aiRetreatT>1.1&&
+     dist2d(p,base)>26&&now>=(u.aiRecallRetryAt||0)){
+    u.recallT=3; /* recall pulang; kena serangan = batal, lalu jalan */
+    u.aiRecallRetryAt=now+5;
+    u.aiWantMove=false;
+    return;
+  }
+  if(prog.distToLane>9){
+    var backDist=u.team===0?Math.max(8,prog.dist-14)
+                           :Math.min(laneLength(lane)-8,prog.dist+14);
+    var backPt=lanePointAt(lane,backDist);
+    botMove(u,backPt.x,backPt.z,dt,1.08);
+  }else botMove(u,base.x,base.z,dt,1.08);
+}
+/* AI hero bot (teman & musuh): maju mengikuti lane-nya, bertarung
+   taktis seperti pemain manusia, mundur saat sekarat, lalu kembali. */
 function updateBotHero(u,dt){
   var p=unitPos(u);
   var base=u.team===0?BASE_BLUE:BASE_RED;
   var enemyBase=u.team===0?BASE_RED:BASE_BLUE;
-  var hpFrac=u.hp/u.maxHp;
+  var hpFrac=botHpFrac(u);
   var lane=LANES[u.lane],L=laneLength(lane);
   var prog=laneProgressAt(lane,p.x,p.z);
 
-  /* anti-nyangkut: kalau ingin bergerak tapi posisi hampir tidak berubah,
-     geser menyamping sebentar menuju garis lane */
+  /* mundur saat HP di bawah 25% persis; kembali setelah pulih */
+  if(hpFrac<BOT_AI.retreatHp)u.retreating=true;
+  if(u.retreating&&hpFrac>BOT_AI.healedHp){
+    u.retreating=false;u.aiRetreatT=0;
+  }
+
+  /* garis depan minion sendiri + cannon musuh pertama di lane ini */
+  var myMinions=match.units.filter(function(o){
+    return o.kind==="minion"&&o.team===u.team&&o.lane===u.lane&&!o.dead;
+  });
+  var frontDist=null;
+  myMinions.forEach(function(m){
+    if(frontDist===null)frontDist=m.laneDist;
+    else frontDist=u.team===0?Math.max(frontDist,m.laneDist)
+                             :Math.min(frontDist,m.laneDist);
+  });
+  var enemyCannon=null,enemyCannonDist=null;
+  match.units.forEach(function(o){
+    if(o.kind!=="cannon"||o.team!==1-u.team||o.dead||o.lane!==u.lane)return;
+    var d=laneProgressAt(lane,unitPos(o).x,unitPos(o).z).dist;
+    if(enemyCannon===null||(u.team===0?d<enemyCannonDist:d>enemyCannonDist)){
+      enemyCannon=o;enemyCannonDist=d;
+    }
+  });
+  var crystal=match.crystals?match.crystals[1-u.team]:null;
+  var crystalAlive=!!(crystal&&!crystal.dead);
+  var safeDist=enemyCannon?
+    (u.team===0?enemyCannonDist-25:enemyCannonDist+25):
+    (u.team===0?L-18:18);
+  var cannonShield=enemyCannon?botMinionShield(u,enemyCannon):null;
+
+  /* anti-nyangkut: kalau ingin bergerak tapi posisi hampir tidak
+     berubah, geser menyamping sebentar menuju garis lane */
   u.aiCheckT=(u.aiCheckT||0)+dt;
   if(u.aiCheckT>=.8){
     var moved=Math.hypot(p.x-(u.aiLastX||p.x),p.z-(u.aiLastZ||p.z));
     if(u.aiWantMove&&moved<.65){
       u.stuckChecks=(u.stuckChecks||0)+1;
       if(u.stuckChecks>=2){
-        /* macet dua kali: paksa jalan ke titik lane di depan selama 1 detik */
         u.marchAssistT=1;u.stuckChecks=0;u.sideStepT=0;u.target=null;
       }else if(u.sideStepT<=0){
         var dirSign=Math.random()<.5?1:-1;
@@ -8655,13 +8961,36 @@ function updateBotHero(u,dt){
     u.aiCheckT=0;u.aiLastX=p.x;u.aiLastZ=p.z;
   }
   u.aiWantMove=false;
+
+  if(u.retreating){
+    u.marchAssistT=0;u.target=null;
+    if(u.sideStepT>0){
+      u.sideStepT-=dt;
+      botMove(u,base.x,base.z,dt,1.15); /* nyangkut saat mundur: tetap pulang */
+      return;
+    }
+    botRetreat(u,dt,base,lane,prog,myMinions);
+    return;
+  }
   if(u.marchAssistT>0){
     u.marchAssistT-=dt;
     var assistDist=prog.dist+(u.team===0?20:-20);
+    if(enemyCannon&&!cannonShield)
+      assistDist=u.team===0?Math.min(assistDist,safeDist)
+                           :Math.max(assistDist,safeDist);
     assistDist=Math.max(10,Math.min(L-10,assistDist));
     var assistPt=lanePointAt(lane,assistDist);
     botMove(u,assistPt.x+(-assistPt.dz)*(u.laneOffset||0),
       assistPt.z+(assistPt.dx)*(u.laneOffset||0),dt,1.35);
+    return;
+  }
+  /* jangan diam di jangkauan cannon musuh tanpa tameng minion */
+  var dangerCannon=botDangerCannon(u);
+  if(dangerCannon){
+    u.target=null;
+    var inRange=nearestEnemy(u,u.range,["hero","minion"]);
+    if(inRange)basicAttack(u,inRange); /* tembak sambil mundur keluar */
+    botEscapeCannon(u,dangerCannon,dt);
     return;
   }
   if(u.sideStepT>0){
@@ -8670,47 +8999,10 @@ function updateBotHero(u,dt){
     return;
   }
 
-  /* mundur & sembuh di markas, lalu berangkat lagi */
-  if(hpFrac<.27)u.retreating=true;
-  if(u.retreating&&hpFrac>.85)u.retreating=false;
-  if(u.retreating){
-    if(dist2d(p,base)>6.5){
-      if(prog.distToLane>9){
-        var backDist=u.team===0?Math.max(8,prog.dist-14):Math.min(L-8,prog.dist+14);
-        var backPt=lanePointAt(lane,backDist);
-        botMove(u,backPt.x,backPt.z,dt,1.05);
-      }else botMove(u,base.x,base.z,dt,1.05);
-    }
-    return;
-  }
-
-  /* garis depan minion sendiri + cannon musuh pertama di lane ini */
-  var myMinions=match.units.filter(function(o){
-    return o.kind==="minion"&&o.team===u.team&&o.lane===u.lane&&!o.dead;
-  });
-  var frontDist=null;
-  myMinions.forEach(function(m){
-    if(frontDist===null)frontDist=m.laneDist;
-    else frontDist=u.team===0?Math.max(frontDist,m.laneDist):Math.min(frontDist,m.laneDist);
-  });
-  var enemyCannon=null,enemyCannonDist=null;
-  match.units.forEach(function(o){
-    if(o.kind!=="cannon"||o.team!==1-u.team||o.dead||o.lane!==u.lane)return;
-    var d=laneProgressAt(lane,unitPos(o).x,unitPos(o).z).dist;
-    if(enemyCannon===null||(u.team===0?d<enemyCannonDist:d>enemyCannonDist)){
-      enemyCannon=o;enemyCannonDist=d;
-    }
-  });
-  var crystal=match.crystals[1-u.team];
-  var crystalAlive=crystal&&!crystal.dead; /* tanpa perisai: selalu bisa diserang */
-
-  /* Titik tujuan lane hanya boleh MAJU, tidak pernah ditarik mundur ke base
-     oleh gelombang minion baru. Sejak detik pertama bot march ke garis depan:
-     target awal naik mengikuti waktu sampai titik aman sebelum cannon musuh,
-     lalu mengikuti garis depan minion/cannon/kristal. */
-  var safeDist=enemyCannon?
-    (u.team===0?enemyCannonDist-25:enemyCannonDist+25):
-    (u.team===0?L-18:18);
+  /* Titik tujuan lane hanya boleh MAJU, tidak pernah ditarik mundur
+     ke base oleh gelombang minion baru. Tapi titik efektif selalu
+     ditahan di titik aman cannon selama belum ada minion tameng di
+     dalam jangkauan cannon, jadi bot tidak pernah dive sendirian. */
   var desiredDist;
   if(frontDist!==null)desiredDist=u.team===0?frontDist-3:frontDist+3;
   else desiredDist=safeDist;
@@ -8719,82 +9011,116 @@ function updateBotHero(u,dt){
     if(u.team===0)desiredDist=Math.max(desiredDist,Math.min(safeDist,marchDist));
     else desiredDist=Math.min(desiredDist,Math.max(safeDist,L-marchDist));
   }
-  /* jangan lewati titik aman cannon sendirian kecuali minion sudah di depan */
-  var minionsAhead=frontDist!==null&&
-    (u.team===0?frontDist>safeDist:frontDist<safeDist);
-  if(enemyCannon&&!minionsAhead){
-    desiredDist=u.team===0?Math.min(desiredDist,safeDist):Math.max(desiredDist,safeDist);
+  if(enemyCannon&&!cannonShield){
+    desiredDist=u.team===0?Math.min(desiredDist,safeDist)
+                          :Math.max(desiredDist,safeDist);
   }
   desiredDist=Math.max(14,Math.min(L-14,desiredDist));
   if(typeof u.goalDist!=="number"||!isFinite(u.goalDist))u.goalDist=prog.dist;
-  u.goalDist=u.team===0?Math.max(u.goalDist,desiredDist):Math.min(u.goalDist,desiredDist);
+  u.goalDist=u.team===0?Math.max(u.goalDist,desiredDist)
+                       :Math.min(u.goalDist,desiredDist);
   u.goalDist=Math.max(14,Math.min(L-14,u.goalDist));
   var goalDist=u.goalDist;
+  if(enemyCannon&&!cannonShield)
+    goalDist=u.team===0?Math.min(goalDist,safeDist):Math.max(goalDist,safeDist);
+  if(crystalAlive&&!enemyCannon&&!botMinionShield(u,crystal)){
+    var crystalHold=u.team===0?L-27:27;
+    goalDist=u.team===0?Math.min(goalDist,crystalHold)
+                       :Math.max(goalDist,crystalHold);
+  }
   var goalPt=lanePointAt(lane,goalDist);
   var goalX=goalPt.x+(-goalPt.dz)*(u.laneOffset||0);
   var goalZ=goalPt.z+(goalPt.dx)*(u.laneOffset||0);
 
-  /* cari target tempur */
-  var enemyHero=nearestEnemy(u,16,["hero"]);
-  var enemyMinion=nearestEnemy(u,16,["minion"]);
-  var monster=nearestEnemy(u,9.5,["monster"]);
-  var minionsNear=function(target,r){
-    return myMinions.some(function(m){return dist2d(unitPos(m),unitPos(target))<r;});
-  };
-  var cannonTarget=null;
-  if(enemyCannon&&dist2d(p,unitPos(enemyCannon))<34&&
-     (minionsNear(enemyCannon,20)||hpFrac>.72||enemyCannon.hp<enemyCannon.maxHp*.25))
-    cannonTarget=enemyCannon;
-  var crystalTarget=null;
-  if(crystalAlive&&dist2d(p,unitPos(crystal))<38&&
-     (!enemyCannon||minionsNear(crystal,24)||hpFrac>.8))
-    crystalTarget=crystal;
-
-  /* pakai skill dengan masuk akal */
-  u.aiTimer-=dt;
-  var fightTarget=enemyHero||enemyMinion;
-  if(u.aiTimer<=0){
-    u.aiTimer=.65+Math.random()*.75;
-    var kinds=[u.hero.skills[0][1],u.hero.skills[1][1],u.hero.skills[2][1]];
-    var allyLow=match.units.some(function(o){
-      return o.kind==="hero"&&o.team===u.team&&!o.dead&&o.hp/o.maxHp<.55&&
-        dist2d(p,unitPos(o))<10;
+  /* --- prioritas target --- */
+  var ownCrystal=match.crystals?match.crystals[u.team]:null;
+  var threatMinion=null,threatCrystalDist=1e9;
+  if(ownCrystal&&!ownCrystal.dead){
+    match.units.forEach(function(o){
+      if(o.kind!=="minion"||o.team===u.team||o.dead)return;
+      var cd=dist2d(unitPos(o),unitPos(ownCrystal));
+      var bd=dist2d(p,unitPos(o));
+      if(cd<BOT_AI.crystalThreat&&(bd<48||cd<20)){
+        if(cd<threatCrystalDist-2||
+           (Math.abs(cd-threatCrystalDist)<=2&&threatMinion&&
+            o.hp<threatMinion.hp)){
+          threatMinion=o;threatCrystalDist=cd;
+        }
+      }
     });
-    var enemiesNear=match.units.filter(function(o){
-      return isEnemy(u,o)&&(o.kind==="hero"||o.kind==="minion")&&
-        dist2d(p,unitPos(o))<9.5;
-    }).length;
-    if((kinds[0]==="heal"||kinds[1]==="heal")&&allyLow){
-      castSkill(u,kinds[0]==="heal"?0:1);
-    }else if(fightTarget&&u.level>=4&&u.skillCd[2]<=0&&
-        (enemyHero||enemiesNear>=3)&&Math.random()<.8){
-      castSkill(u,2);
-    }else if(fightTarget&&u.skillCd[0]<=0&&kinds[0]!=="heal"&&Math.random()<.82){
-      castSkill(u,0);
-    }else if(fightTarget&&u.skillCd[1]<=0&&kinds[1]!=="heal"&&Math.random()<.68){
-      castSkill(u,1);
-    }
   }
+  var enemyHeroes=match.units.filter(function(o){
+    return o.kind==="hero"&&o.team!==u.team&&!o.dead&&
+      dist2d(p,unitPos(o))<=BOT_AI.heroAggro;
+  }).sort(function(a,b){
+    var fa=botHpFrac(a),fb=botHpFrac(b);
+    if(fa!==fb)return fa-fb;                 /* HP terendah dulu */
+    if(a.hp!==b.hp)return a.hp-b.hp;
+    return dist2d(p,unitPos(a))-dist2d(p,unitPos(b));
+  });
+  var enemyHero=enemyHeroes.length?enemyHeroes[0]:null;
+  var lowHero=enemyHero&&botHpFrac(enemyHero)<BOT_AI.finishHp?enemyHero:null;
+  var enemyMinions=match.units.filter(function(o){
+    return o.kind==="minion"&&o.team!==u.team&&!o.dead&&
+      dist2d(p,unitPos(o))<=BOT_AI.minionAggro;
+  }).sort(function(a,b){
+    var fa=botHpFrac(a),fb=botHpFrac(b);
+    if(fa!==fb)return fa-fb;
+    return dist2d(p,unitPos(a))-dist2d(p,unitPos(b));
+  });
+  var enemyMinion=enemyMinions.length?enemyMinions[0]:null;
+  var monster=nearestEnemy(u,9.5,["monster"]);
+  var cannonTarget=enemyCannon&&cannonShield&&
+    dist2d(p,unitPos(enemyCannon))<36?enemyCannon:null;
+  var crystalTarget=crystalAlive&&botMinionShield(u,crystal)&&
+    dist2d(p,unitPos(crystal))<40?crystal:null;
 
   var target=null;
-  if(enemyHero&&(dist2d(p,unitPos(enemyHero))<13.5||hpFrac>.42))target=enemyHero;
+  if(threatMinion&&!(lowHero&&
+      dist2d(p,unitPos(lowHero))-(lowHero.radius||0)<=u.range+1.5))
+    target=threatMinion; /* kristal sendiri terancam: bersihkan dulu */
+  else if(enemyHero&&(dist2d(p,unitPos(enemyHero))<=14.5||
+      hpFrac>.42||lowHero))target=enemyHero;
   else if(enemyMinion)target=enemyMinion;
   else if(cannonTarget)target=cannonTarget;
   else if(crystalTarget)target=crystalTarget;
-  else if(monster&&hpFrac>.5)target=monster;
-  else if(enemyCannon&&Math.hypot(goalX-p.x,goalZ-p.z)<=2.4&&hpFrac>.45)target=enemyCannon;
-  else if(crystalAlive&&!enemyCannon&&Math.hypot(goalX-p.x,goalZ-p.z)<=2.4)target=crystal;
+  else if(monster&&hpFrac>.55)target=monster;
+  u.target=target;
+
+  botTrySkills(u,dt,{target:target,lowHero:lowHero});
 
   if(target){
     var tp=unitPos(target);
-    var d=dist2d(p,tp)-target.radius;
-    if(d<=u.range){
-      basicAttack(u,target);
-      if(u.range>5&&d<4.2&&(target.kind==="hero"||target.kind==="minion")){
-        /* hero jarak jauh menjaga jarak sambil menembak */
-        botMove(u,p.x+(p.x-tp.x),p.z+(p.z-tp.z),dt,.72);
+    var dEdge=dist2d(p,tp)-(target.radius||0);
+    var ranged=botIsRanged(u);
+    var desired=ranged?Math.max(5.8,u.range-.7):Math.max(1.6,u.range-.25);
+    if(target.kind==="cannon"||target.kind==="crystal")
+      desired=ranged?u.range-.4:u.range-.2;
+    else if(target.kind==="minion"&&ranged)
+      desired=Math.max(5.5,u.range-1.4);
+    if(dEdge<=u.range)basicAttack(u,target);
+    if(ranged&&(target.kind==="hero"||target.kind==="minion")&&
+       dEdge<desired-1.1){
+      /* kiting: mundur menjauhi musuh sambil tetap menembak,
+         condong ke markas sendiri agar tidak masuk area bahaya */
+      var ax=p.x-tp.x,az=p.z-tp.z,al=Math.hypot(ax,az)||1;
+      ax/=al;az/=al;
+      var bx=base.x-p.x,bz=base.z-p.z,bl=Math.hypot(bx,bz)||1;
+      var kx=ax+bx/bl*.55,kz=az+bz/bl*.55,kl=Math.hypot(kx,kz)||1;
+      var destX=p.x+kx/kl*8,destZ=p.z+kz/kl*8;
+      if(botCannonThreatForPoint(u,destX,destZ)){destX=base.x;destZ=base.z;}
+      botMove(u,destX,destZ,dt,1.02);
+      return;
+    }
+    if(dEdge>desired){
+      var threatCannon=botCannonThreatForPoint(u,tp.x,tp.z);
+      if(threatCannon&&dEdge>u.range){
+        /* target di dalam jangkauan cannon tanpa tameng: tahan di
+           luar, jangan kejar masuk (anti tower-dive) */
+        botEscapeCannon(u,threatCannon,dt);
+        u.facing=lerpAngle(u.facing,Math.atan2(tp.x-p.x,tp.z-p.z),dt*6);
+        return;
       }
-    }else{
       botMove(u,tp.x,tp.z,dt);
     }
     return;
@@ -10038,6 +10364,7 @@ function respawnUnit(u){
     var pos=heroSpawnPos(u.team,idx);
     unitPos(u).x=pos.x;unitPos(u).z=pos.z;
     u.retreating=false;u.sideStepT=0;u.aiCheckT=0;u.aiWantMove=false;
+    u.aiAimTarget=null;u.aiCastFacing=null;u.aiRetreatT=0;u.aiRecallRetryAt=0;u.recallT=0;
     u.stuckChecks=0;u.marchAssistT=0;
     u.goalDist=laneProgressAt(LANES[u.lane],pos.x,pos.z).dist;
     u.aiLastX=pos.x;u.aiLastZ=pos.z;u.aiTimer=.2;
