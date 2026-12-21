@@ -52,25 +52,72 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
   background-image:radial-gradient(2px 2px at 12% 22%,#bfe3ff 50%,transparent 51%),radial-gradient(2px 2px at 82% 16%,#ffe9a8 50%,transparent 51%),
   radial-gradient(1.6px 1.6px at 66% 34%,#bfe3ff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 28% 12%,#fff 50%,transparent 51%),
   radial-gradient(2px 2px at 92% 44%,#bfe3ff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 44% 8%,#ffe9a8 50%,transparent 51%)}
-/* ---------- buat akun ---------- */
+/* ---------- login & buat akun (kartu di tengah, logo di atas) ---------- */
 #screen-account,#screen-login{align-items:center;justify-content:center;padding:64px 16px calc(18px + var(--bottom-pad))}
-.account-card{position:relative;z-index:2;width:min(460px,100%);max-height:100%;overflow-y:auto;background:var(--panel);
-  border:1px solid var(--line);border-radius:22px;padding:22px 22px 18px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
-.game-logo{text-align:center;margin-bottom:4px}
+.auth-wrap{position:relative;z-index:2;width:min(420px,100%);max-height:100%;overflow-y:auto;
+  padding:2px 2px 6px;scrollbar-width:none}
+.auth-wrap::-webkit-scrollbar{display:none}
+.game-logo{text-align:center;margin-bottom:16px}
 .game-logo .crest{font-size:34px;line-height:1}
-.game-logo h1{font-size:clamp(28px,7vw,38px);letter-spacing:1px;
-  background:linear-gradient(180deg,#fff6d8,#f5c542 55%,#b97e10);-webkit-background-clip:text;background-clip:text;color:transparent}
-.game-logo p{margin:2px 0 0;color:var(--muted);font-weight:600;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
-.account-card h2{text-align:center;font-size:20px;margin:14px 0 2px}
-.account-card .sub{text-align:center;color:var(--muted);margin:0 0 14px;font-size:15px;font-weight:600}
-.field-label{font-weight:700;letter-spacing:1px;font-size:13px;color:var(--muted);text-transform:uppercase;margin:12px 0 6px}
-#acc-name,.login-input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
-  background:rgba(4,9,24,.75);color:var(--text);font-size:19px;font-weight:700;outline:none}
-#acc-name:focus,.login-input:focus{border-color:var(--gold)}
-#login-error{color:#fda4af;font-weight:800;text-align:center;min-height:22px;margin:10px 0 0;font-size:15px}
-.login-alt{display:block;width:100%;margin-top:10px;padding:13px;border-radius:14px;font-size:17px;font-weight:800;
-  background:rgba(255,255,255,.07);border:1.5px solid var(--line);color:var(--text)}
+.game-logo h1{font-size:clamp(30px,8vw,44px);letter-spacing:1px;
+  background:linear-gradient(180deg,#fff6d8,#f5c542 55%,#b97e10);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 10px rgba(0,0,0,.55))}
+.game-logo p{margin:3px 0 0;color:var(--muted);font-weight:600;letter-spacing:2.5px;font-size:12px;text-transform:uppercase}
+.account-card{width:100%;background:rgba(9,16,38,.86);border:1px solid rgba(148,184,255,.30);
+  border-radius:18px;padding:24px 26px 20px;box-shadow:0 24px 60px rgba(0,0,0,.55);backdrop-filter:blur(10px)}
+.account-card h2{text-align:center;font-size:25px;margin:0 0 4px}
+.account-card .sub{text-align:center;color:var(--muted);margin:0 0 8px;font-size:14.5px;font-weight:600;line-height:1.45}
+.field-label{font-weight:700;letter-spacing:1px;font-size:13px;color:var(--muted);text-transform:uppercase;margin:16px 0 8px}
+#acc-name,.login-input{display:block;width:100%;margin-top:12px;padding:13px 14px;border-radius:10px;
+  border:1px solid rgba(148,184,255,.32);background:rgba(255,255,255,.08);
+  color:var(--text);font-size:17px;font-weight:600;outline:none}
+#acc-name::placeholder,.login-input::placeholder{color:rgba(178,196,230,.75);font-weight:600}
+#acc-name:focus,.login-input:focus{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.pass-wrap{position:relative;margin-top:12px}
+.pass-wrap .login-input{margin-top:0;padding-right:54px}
+.pass-toggle{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px;height:42px;
+  display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--muted)}
+.pass-toggle svg{width:23px;height:23px}
+.pass-toggle .eye-off{display:none}
+.pass-toggle.on{color:var(--gold)}
+.pass-toggle.on .eye{display:none}
+.pass-toggle.on .eye-off{display:block}
+#login-error,.auth-error{color:#fda4af;font-weight:800;text-align:center;min-height:22px;margin:10px 0 0;font-size:15px}
+.auth-switch{margin-top:18px;text-align:center;color:var(--muted);font-weight:600;font-size:15px}
+.login-alt{display:block;width:100%;margin-top:10px;padding:13px;border-radius:10px;font-size:17px;font-weight:800;
+  background:rgba(255,255,255,.05);border:1.5px solid rgba(148,184,255,.45);color:var(--text)}
 .login-alt:active{transform:translateY(2px)}
+/* layar buat akun lebih ringkas: logo judul saja, avatar kecil */
+#screen-account .game-logo{margin-bottom:10px}
+#screen-account .game-logo .crest,#screen-account .game-logo p{display:none}
+#screen-account .account-card{padding:19px 24px 16px}
+#screen-account .account-card h2{font-size:23px}
+#screen-account #acc-name,#screen-account .login-input{padding:11px 13px;margin-top:10px}
+#screen-account .pass-wrap{margin-top:10px}
+#screen-account .pass-wrap .login-input{margin-top:0}
+#screen-account .auth-error{min-height:20px;margin-top:7px}
+#screen-account .field-label{margin:11px 0 7px}
+#screen-account .avatar-grid{gap:8px}
+#screen-account .avatar-opt{padding:6px 2px;font-size:11.5px}
+#screen-account .avatar-opt .ava{width:40px!important;height:40px!important}
+#screen-account .btn-gold{margin-top:13px;padding:13px}
+#screen-account .auth-switch{margin-top:13px}
+#screen-account .login-alt{padding:11px;margin-top:8px}
+#screen-account .acc-note{margin-top:9px}
+@media (max-height:600px){
+  .game-logo{margin-bottom:9px}
+  #screen-login .game-logo p,#screen-account .game-logo p{display:none}
+  .account-card{padding:17px 22px 15px}
+}
+@media (max-height:440px){
+  #screen-login .game-logo .crest,#screen-account .game-logo .crest{display:none}
+  .game-logo{margin-bottom:6px}
+  .game-logo h1{font-size:23px}
+  .account-card h2{font-size:19px}
+  #acc-name,.login-input{padding:9px 12px;font-size:16px;margin-top:9px}
+  .pass-wrap{margin-top:9px}
+  .pass-wrap .login-input{margin-top:0}
+}
 .avatar-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .avatar-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:14px;
   border:2px solid transparent;background:rgba(255,255,255,.04);font-size:12px;font-weight:700;color:var(--muted)}
@@ -80,10 +127,11 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
 .ava{border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;
   border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 -8px 14px rgba(0,0,0,.35),0 4px 12px rgba(0,0,0,.4)}
 .ava svg{width:62%;height:62%}
-.btn-gold{display:block;width:100%;margin-top:18px;padding:15px;border-radius:14px;font-size:20px;font-weight:800;
+.btn-gold{display:block;width:100%;margin-top:16px;padding:15px;border-radius:10px;font-size:20px;font-weight:800;
   font-family:"Chakra Petch",sans-serif;letter-spacing:1px;color:#3a2602;
   background:linear-gradient(180deg,#ffe9a8,#f5c542 55%,#d99a16);box-shadow:0 8px 22px rgba(245,197,66,.35),inset 0 1px 0 #fff8}
 .btn-gold:active{transform:translateY(2px)}
+.btn-gold:disabled{opacity:.55}
 .acc-note{text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;margin:12px 0 0}
 .admin-badge{display:inline-block;padding:1px 8px;border-radius:6px;background:linear-gradient(180deg,#ffe9a8,#f5c542);
   color:#3a2602;font-size:11px;font-weight:800;letter-spacing:1.5px;vertical-align:2px}
@@ -265,23 +313,28 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
 <section class="screen" id="screen-login">
   <div class="arena-bg"></div>
   <a class="kg-btn kg-link" href="https://kevingames.sinteniki.com/"><span class="inline-ic" data-icon="gamepad"></span> Kembali ke Menu Kevin Games</a>
-  <div class="account-card">
+  <div class="auth-wrap">
     <div class="game-logo">
       <div class="crest"><span class="inline-ic" data-icon="swords"></span></div>
       <h1>ARENA LEGENDA 3D</h1>
       <p>Taklukkan Kristal Musuh</p>
     </div>
-    <h2>Login</h2>
-    <p class="sub" id="login-sub">Login sebagai admin dengan kata sandinya, atau buat akun pemain baru untukmu sendiri.</p>
-    <div class="field-label">Nama Pemain</div>
-    <input class="login-input" id="login-name" maxlength="16" value="admin" autocomplete="username">
-    <div class="field-label">Kata Sandi</div>
-    <input class="login-input" id="login-pass" type="password" maxlength="64" placeholder="Kata sandi admin" autocomplete="current-password">
-    <p id="login-error" role="alert"></p>
-    <button class="btn-gold" id="btn-login">MASUK</button>
-    <button class="login-alt" id="btn-login-continue" style="display:none">LANJUT</button>
-    <button class="login-alt" id="btn-login-create">BUAT AKUN BARU</button>
-    <p class="acc-note">Sesi login tersimpan di browser ini — tidak perlu login ulang tiap dibuka. Logout ada di Profil &amp; Pengaturan.</p>
+    <div class="account-card">
+      <h2>Log In</h2>
+      <p class="sub" id="login-sub">Masukkan nama pengguna dan kata sandimu untuk masuk.</p>
+      <input class="login-input" id="login-name" maxlength="16" placeholder="Nama pengguna" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <div class="pass-wrap">
+      <input class="login-input" id="login-pass" type="password" maxlength="64" placeholder="Kata sandi" autocomplete="current-password">
+      <button type="button" class="pass-toggle" data-target="login-pass" aria-label="Tampilkan kata sandi"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.9 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button>
+    </div>
+      <p id="login-error" role="alert"></p>
+      <button class="btn-gold" id="btn-login">Log In</button>
+      <div class="auth-switch" id="login-switch">
+        <span>Belum punya akun?</span>
+        <button class="login-alt" id="btn-login-create">Buat Akun</button>
+      </div>
+      <p class="acc-note">Sesi login tersimpan di browser ini. Logout ada di Profil &amp; Pengaturan.</p>
+    </div>
   </div>
 </section>
 
@@ -289,21 +342,34 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
 <section class="screen" id="screen-account">
   <div class="arena-bg"></div>
   <a class="kg-btn kg-link" href="https://kevingames.sinteniki.com/"><span class="inline-ic" data-icon="gamepad"></span> Kembali ke Menu Kevin Games</a>
-  <div class="account-card">
+  <div class="auth-wrap">
     <div class="game-logo">
       <div class="crest"><span class="inline-ic" data-icon="swords"></span></div>
       <h1>ARENA LEGENDA 3D</h1>
       <p>Taklukkan Kristal Musuh</p>
     </div>
-    <h2>Buat Akun</h2>
-    <p class="sub">Buat sekali saja — setelah itu akunmu tersimpan dan langsung masuk lobby setiap dibuka. Nama admin khusus pemilik game, masuknya lewat Login pakai kata sandi.</p>
-    <div class="field-label">Nama Pemain</div>
-    <input id="acc-name" maxlength="16" value="admin" autocomplete="off">
-    <div class="field-label">Pilih Avatar</div>
-    <div class="avatar-grid" id="acc-avatars"></div>
-    <button class="btn-gold" id="btn-create-account">BUAT AKUN &amp; MASUK</button>
-    <button class="login-alt" id="btn-account-login">SUDAH PUNYA AKUN? LOGIN</button>
-    <p class="acc-note">Akun &amp; progres tersimpan permanen di browser ini — hanya hilang kalau akun dihapus.</p>
+    <div class="account-card">
+      <h2>Buat Akun</h2>
+      <p class="sub">Kata sandi wajib diisi (minimal 4 karakter), dipakai setiap kali login.</p>
+      <input id="acc-name" maxlength="16" placeholder="Nama pengguna" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <div class="pass-wrap">
+      <input class="login-input" id="acc-pass" type="password" maxlength="64" placeholder="Kata sandi" autocomplete="new-password">
+      <button type="button" class="pass-toggle" data-target="acc-pass" aria-label="Tampilkan kata sandi"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.9 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button>
+    </div>
+    <div class="pass-wrap">
+      <input class="login-input" id="acc-pass2" type="password" maxlength="64" placeholder="Ulangi kata sandi" autocomplete="new-password">
+      <button type="button" class="pass-toggle" data-target="acc-pass2" aria-label="Tampilkan kata sandi"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.9 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button>
+    </div>
+      <p class="auth-error" id="acc-error" role="alert"></p>
+      <div class="field-label">Pilih Avatar</div>
+      <div class="avatar-grid" id="acc-avatars"></div>
+      <button class="btn-gold" id="btn-create-account">Buat Akun</button>
+      <div class="auth-switch">
+        <span>Sudah punya akun?</span>
+        <button class="login-alt" id="btn-account-login">Log In</button>
+      </div>
+      <p class="acc-note">Akun &amp; progres tersimpan di browser ini.</p>
+    </div>
   </div>
 </section>
 
@@ -315,7 +381,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
     <button class="profile-chip" id="btn-profile-chip">
       <span class="ava" id="lobby-ava"></span>
       <span>
-        <span class="pname" id="lobby-name">admin</span> <span class="admin-badge" id="lobby-admin">ADMIN</span>
+        <span class="pname" id="lobby-name">Pemain</span> <span class="admin-badge" id="lobby-admin" style="display:none">ADMIN</span>
         <div class="plevel" id="lobby-level">Level 1</div>
         <div class="xpbar"><i id="lobby-xp" style="width:0%"></i></div>
       </span>
@@ -355,7 +421,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · <b>v20</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · login baru: kolom kosong, akun baru wajib kata sandi · <b>v21</b></div>
       <div id="mp-resume-banner" role="alert">
         <div id="mp-resume-text">Pertandingan multiplayer-mu masih berjalan.</div>
         <small id="mp-resume-sub">Sambung lagi sebelum bot mengambil alih hero-mu.</small>
@@ -3227,23 +3293,45 @@ function renderAccountAvatars(){
     box.appendChild(b);
   });
 }
+function accError(msg){
+  $("acc-error").textContent=msg;
+  sfx(220,.18,"sawtooth",.06,147);
+  toast(msg);
+}
 $("btn-create-account").addEventListener("click",function(){
   if(account){ /* akun lama tetap dipakai, tidak ditimpa */
     if(sessionValid())enterLobby();else showLogin();
     return;
   }
   var name=($("acc-name").value||"").trim();
-  if(!name){toast("Isi nama pemainmu dulu ya.");return;}
+  var pass=$("acc-pass").value||"";
+  var pass2=$("acc-pass2").value||"";
+  $("acc-error").textContent="";
+  if(!name){accError("Isi nama penggunamu dulu ya.");$("acc-name").focus();return;}
   if(name.toLowerCase()==="admin"){
-    $("login-name").value="admin";
     showLogin();
-    toast("Akun admin masuk lewat Login pakai kata sandinya ya.");
+    toast("Nama admin khusus pemilik game — masuk lewat Log In pakai kata sandinya ya.");
     return;
   }
-  account=newAccount(name.slice(0,16),selectedAvatar);
-  saveAccount();setSession(account.name);unlockAudio();
-  toast("Selamat datang, "+account.name+"! Akunmu tersimpan.");
-  enterLobby();
+  if(pass.length<4){
+    accError("Kata sandi wajib diisi, minimal 4 karakter.");
+    $("acc-pass").focus();return;
+  }
+  if(pass!==pass2){
+    accError("Ulangi kata sandi tidak sama. Coba lagi ya.");
+    $("acc-pass2").value="";$("acc-pass2").focus();return;
+  }
+  var btn=$("btn-create-account");
+  btn.disabled=true;btn.textContent="Membuat akun…";
+  var acc=newAccount(name.slice(0,16),selectedAvatar);
+  setAccountPassword(acc,pass,function(){
+    btn.disabled=false;btn.textContent="Buat Akun";
+    account=acc;
+    saveAccount();setSession(account.name);unlockAudio();
+    $("acc-pass").value="";$("acc-pass2").value="";
+    toast("Selamat datang, "+account.name+"! Akunmu tersimpan.");
+    enterLobby();
+  });
 });
 /* ================= LOBBY ================= */
 var LOBBY_MENUS=[
@@ -3664,9 +3752,8 @@ function bindSettings(body){
         account=null;selectedAvatar="es";
         settings=defaultSettings();currentMode=modeById("casual");applySettings();
         refreshMusicButtons();setMusicMode("lobby");
-        $("acc-name").value="admin";renderAccountAvatars();
         $("panel-overlay").classList.remove("open");
-        showScreen("screen-account");
+        showCreateAccount("");
         toast("Akun dihapus. Buat akun baru untuk bermain lagi.");
       });
   });
@@ -10937,7 +11024,15 @@ $("btn-result-lobby").addEventListener("click",function(){
    Ini gerbang login lokal di browser, bukan autentikasi server.
    Sesi login tersimpan di browser supaya tidak login ulang tiap dibuka;
    logout ada di Profil & Pengaturan. Pemain baru tetap bisa membuat
-   akun sendiri dari layar login. */
+   akun sendiri dari layar login.
+   v21: kolom nama tidak pernah terisi otomatis (kosong + placeholder,
+   termasuk nama admin). Semua akun BARU wajib kata sandi (minimal 4
+   karakter + konfirmasi), disimpan hanya sebagai hash bersalt
+   (PBKDF2-HMAC-SHA256; cadangan hash SHA-256 berulang) di akun
+   localStorage yang sama — kata sandi aslinya tidak pernah disimpan.
+   Akun lama yang sudah terlanjur ada tanpa kata sandi tetap bisa masuk
+   seperti biasa dan progresnya tidak hilang; akun admin yang sudah ada
+   tetap satu, avatar es, rank Silver, login seperti sekarang. */
 var SESSION_KEY="arenaLegenda3D.session.v1";
 var ADMIN_PASS_SALT="arena-legenda-admin-v1";
 var ADMIN_PASS_PBKDF2="2503eac9a92fb95a278246e09f38f65d152814e8d71a355a924592f11a9a6686";
@@ -11018,6 +11113,66 @@ function adminPassOk(pass,cb){
     setTimeout(function(){cb(adminPassHashFallback(pass)===ADMIN_PASS_HASH);},30);
   }
 }
+/* ---- kata sandi akun pemain (v21) ---- */
+function utf8Str(s){try{return unescape(encodeURIComponent(s));}catch(e){return String(s);}}
+function randomSaltHex(){
+  try{
+    var b=new Uint8Array(16);crypto.getRandomValues(b);
+    return Array.prototype.map.call(b,function(x){
+      return (x<16?"0":"")+x.toString(16);}).join("");
+  }catch(e){
+    var out="";
+    for(var i=0;i<32;i++)out+="0123456789abcdef"[Math.floor(Math.random()*16)];
+    return out;
+  }
+}
+function userPassHashFallback(pass,salt){
+  var h=sha256Hex(salt+":"+utf8Str(pass));
+  for(var i=1;i<10000;i++)h=sha256Hex(h+":"+salt);
+  return h;
+}
+function userPassHashPbkdf2(pass,salt,cb){
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.importKey&&window.TextEncoder)){
+    cb(null);return;
+  }
+  var enc=new TextEncoder();
+  crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"])
+    .then(function(key){
+      return crypto.subtle.deriveBits(
+        {name:"PBKDF2",salt:enc.encode("arena-legenda-user:"+salt),
+         iterations:120000,hash:"SHA-256"},key,256);
+    })
+    .then(function(bits){
+      cb(Array.prototype.map.call(new Uint8Array(bits),function(b){
+        return (b<16?"0":"")+b.toString(16);}).join(""));
+    })
+    .catch(function(){cb(null);});
+}
+function accountHasPassword(acc){return !!(acc&&acc.passSalt&&acc.passHash);}
+function setAccountPassword(acc,pass,cb){
+  var salt=randomSaltHex();
+  acc.passSalt=salt;
+  acc.passHashFallback=userPassHashFallback(pass,salt);
+  userPassHashPbkdf2(pass,salt,function(hex){
+    if(hex){acc.passHash=hex;acc.passAlgo="pbkdf2";}
+    else{acc.passHash=acc.passHashFallback;acc.passAlgo="sha256x";}
+    cb();
+  });
+}
+function userPassOk(acc,pass,cb){
+  if(!accountHasPassword(acc)){cb(true);return;}
+  if(acc.passAlgo==="pbkdf2"){
+    userPassHashPbkdf2(pass,acc.passSalt,function(hex){
+      if(hex)cb(hex===acc.passHash);
+      else cb(!!acc.passHashFallback&&
+              userPassHashFallback(pass,acc.passSalt)===acc.passHashFallback);
+    });
+  }else{
+    setTimeout(function(){
+      cb(userPassHashFallback(pass,acc.passSalt)===acc.passHash);
+    },30);
+  }
+}
 function cleanupAdminDuplicates(){
   try{
     var keys=[];
@@ -11052,31 +11207,50 @@ function sessionValid(){
   if(!account)return false;
   if(s&&s.name&&s.name===account.name)return true;
   if(s&&s.loggedOut)return false;
-  if(String(account.name).toLowerCase()!=="admin"){
+  if(String(account.name).toLowerCase()!=="admin"&&!accountHasPassword(account)){
     setSession(account.name); /* akun pemain lama tanpa kata sandi: tetap langsung masuk */
     return true;
   }
   return false;
 }
+function resetPassToggles(){
+  document.querySelectorAll(".pass-toggle").forEach(function(b){
+    var inp=$(b.getAttribute("data-target"));
+    if(inp)inp.type="password";
+    b.classList.remove("on");
+    b.setAttribute("aria-label","Tampilkan kata sandi");
+  });
+}
 function renderLogin(){
   var sub=$("login-sub"),err=$("login-error");
   if(err)err.textContent="";
-  var cont=$("btn-login-continue"),create=$("btn-login-create");
-  if(account&&String(account.name).toLowerCase()==="admin"){
-    sub.textContent="Masuk sebagai admin dengan kata sandinya. Sesi tersimpan, jadi tidak perlu login ulang tiap dibuka.";
-    $("login-name").value="admin";
-    cont.style.display="none";create.style.display="none";
-  }else if(account){
-    sub.textContent="Akun "+account.name+" tersimpan di browser ini. Lanjut sebagai "+account.name+", atau login sebagai admin.";
-    $("login-name").value=account.name;
-    cont.style.display="";cont.textContent="LANJUT SEBAGAI "+account.name.toUpperCase();
-    create.style.display="none";
-  }else{
-    sub.textContent="Login sebagai admin dengan kata sandinya, atau buat akun pemain baru untukmu sendiri.";
-    if(!$("login-name").value)$("login-name").value="admin";
-    cont.style.display="none";create.style.display="";
-  }
+  /* kolom selalu mulai kosong — tidak terisi nama siapa pun, termasuk admin */
+  $("login-name").value="";
   $("login-pass").value="";
+  resetPassToggles();
+  if(account&&String(account.name).toLowerCase()==="admin"){
+    sub.textContent="Masukkan nama pengguna dan kata sandimu untuk masuk.";
+    $("login-switch").style.display="none";
+  }else if(account&&accountHasPassword(account)){
+    sub.textContent="Akun "+account.name+" tersimpan di browser ini. Masukkan nama pengguna dan kata sandimu.";
+    $("login-switch").style.display="none";
+  }else if(account){
+    sub.textContent="Akun "+account.name+" tersimpan di browser ini. Masukkan nama penggunamu untuk lanjut.";
+    $("login-switch").style.display="none";
+  }else{
+    sub.textContent="Masukkan nama pengguna dan kata sandimu untuk masuk.";
+    $("login-switch").style.display="";
+  }
+}
+function showCreateAccount(carryName){
+  closeAllOverlays();dismissConfirm();
+  $("acc-name").value=(carryName||"").slice(0,16);
+  $("acc-pass").value="";$("acc-pass2").value="";
+  $("acc-error").textContent="";
+  resetPassToggles();
+  selectedAvatar="es";renderAccountAvatars();
+  showScreen("screen-account");
+  setMusicMode("lobby");
 }
 function showLogin(){
   closeAllOverlays();dismissConfirm();
@@ -11094,9 +11268,9 @@ function enterAfterLogin(){
   }
   if(!restored)enterLobby();
 }
-function loginError(msg){
+function loginError(msg,keepPass){
   $("login-error").textContent=msg;
-  $("login-pass").value="";
+  if(!keepPass)$("login-pass").value="";
   sfx(220,.18,"sawtooth",.06,147);
   toast(msg);
 }
@@ -11125,30 +11299,44 @@ function ensureAdminThenEnter(){
 function doLogin(){
   var name=($("login-name").value||"").trim();
   var pass=$("login-pass").value||"";
-  if(!name){loginError("Isi nama pemain dulu ya.");return;}
+  $("login-error").textContent="";
+  if(!name){loginError("Isi nama pengguna dulu ya.",true);$("login-name").focus();return;}
   if(name.toLowerCase()==="admin"){
+    if(!pass){loginError("Masukkan kata sandimu dulu ya.",true);$("login-pass").focus();return;}
     var btn=$("btn-login");
-    btn.disabled=true;btn.textContent="MEMERIKSA…";
+    btn.disabled=true;btn.textContent="Memeriksa…";
     adminPassOk(pass,function(ok){
-      btn.disabled=false;btn.textContent="MASUK";
-      if(!ok){loginError("Nama atau kata sandi salah. Coba lagi ya.");return;}
+      btn.disabled=false;btn.textContent="Log In";
+      if(!ok){loginError("Nama pengguna atau kata sandi salah. Coba lagi ya.");return;}
       ensureAdminThenEnter();
     });
     return;
   }
-  if(account&&account.name===name){
+  if(account&&account.name.toLowerCase()===name.toLowerCase()){
+    if(accountHasPassword(account)){
+      if(!pass){loginError("Masukkan kata sandi akunmu dulu ya.",true);$("login-pass").focus();return;}
+      var btn2=$("btn-login");
+      btn2.disabled=true;btn2.textContent="Memeriksa…";
+      userPassOk(account,pass,function(ok){
+        btn2.disabled=false;btn2.textContent="Log In";
+        if(!ok){loginError("Nama pengguna atau kata sandi salah. Coba lagi ya.");return;}
+        setSession(account.name);
+        toast("Selamat datang kembali, "+account.name+"!");
+        enterAfterLogin();
+      });
+      return;
+    }
+    /* akun lama yang sudah terlanjur ada tanpa kata sandi: masuk seperti biasa */
     setSession(account.name);
     toast("Selamat datang kembali, "+account.name+"!");
     enterAfterLogin();
     return;
   }
   if(account){
-    loginError("Akun yang tersimpan di browser ini adalah "+account.name+". Lanjut sebagai "+account.name+" atau login sebagai admin.");
+    loginError("Akun yang tersimpan di browser ini adalah "+account.name+". Masuk dengan nama itu ya.",true);
     return;
   }
-  $("acc-name").value=name.slice(0,16);
-  selectedAvatar="es";renderAccountAvatars();
-  showScreen("screen-account");
+  showCreateAccount(name);
   toast("Belum ada akun "+name+" — buat akunmu dulu ya.");
 }
 function doLogout(){
@@ -11162,18 +11350,28 @@ function doLogout(){
 $("btn-login").addEventListener("click",doLogin);
 $("login-pass").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
 $("login-name").addEventListener("keydown",function(e){if(e.key==="Enter")$("login-pass").focus();});
-$("btn-login-continue").addEventListener("click",function(){
-  if(!account)return;
-  setSession(account.name);
-  enterAfterLogin();
-});
 $("btn-login-create").addEventListener("click",function(){
   clearPlayResume();
-  $("acc-name").value="";
-  selectedAvatar="es";renderAccountAvatars();
-  showScreen("screen-account");
+  showCreateAccount("");
 });
 $("btn-account-login").addEventListener("click",showLogin);
+document.querySelectorAll(".pass-toggle").forEach(function(b){
+  b.addEventListener("click",function(){
+    var inp=$(b.getAttribute("data-target"));
+    if(!inp)return;
+    var show=inp.type==="password";
+    inp.type=show?"text":"password";
+    b.classList.toggle("on",show);
+    b.setAttribute("aria-label",show?"Sembunyikan kata sandi":"Tampilkan kata sandi");
+    inp.focus();
+  });
+});
+$("acc-name").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("acc-pass").focus();});
+$("acc-pass").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("acc-pass2").focus();});
+$("acc-pass2").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("btn-create-account").click();});
 
 /* ================= MULTIPLAYER (PeerJS, host-authoritative) =================
    Tanpa server sendiri: dua browser terhubung peer-to-peer lewat PeerJS.
