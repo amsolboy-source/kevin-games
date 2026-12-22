@@ -329,11 +329,43 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
     </div>
       <p id="login-error" role="alert"></p>
       <button class="btn-gold" id="btn-login">Log In</button>
+      <p class="server-note" id="login-server-note" hidden></p>
       <div class="auth-switch" id="login-switch">
         <span>Belum punya akun?</span>
         <button class="login-alt" id="btn-login-create">Buat Akun</button>
       </div>
       <p class="acc-note">Sesi login tersimpan di browser ini. Logout ada di Profil &amp; Pengaturan.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUAT KATA SANDI ADMIN BARU (v25) ============ -->
+<section class="screen" id="screen-admin-pass">
+  <div class="arena-bg"></div>
+  <a class="kg-btn kg-link" href="https://kevingames.sinteniki.com/"><span class="inline-ic" data-icon="gamepad"></span> Kembali ke Menu Kevin Games</a>
+  <div class="auth-wrap">
+    <div class="game-logo">
+      <div class="crest"><span class="inline-ic" data-icon="lock"></span></div>
+      <h1>ARENA LEGENDA 3D</h1>
+      <p>Taklukkan Kristal Musuh</p>
+    </div>
+    <div class="account-card">
+      <h2>Buat kata sandi admin baru</h2>
+      <p class="sub">Kata sandi admin lama sudah tidak berlaku. Buat kata sandi baru minimal 8 karakter untuk akun admin di browser ini. Akun admin dan progresmu tetap sama.</p>
+    <div class="pass-wrap">
+      <input class="login-input" id="admin-new-pass" type="password" maxlength="64" placeholder="Kata sandi admin baru" autocomplete="new-password">
+      <button type="button" class="pass-toggle" data-target="admin-new-pass" aria-label="Tampilkan kata sandi"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.9 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button>
+    </div>
+    <div class="pass-wrap">
+      <input class="login-input" id="admin-new-pass2" type="password" maxlength="64" placeholder="Ulangi kata sandi admin baru" autocomplete="new-password">
+      <button type="button" class="pass-toggle" data-target="admin-new-pass2" aria-label="Tampilkan kata sandi"><svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.9 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg></button>
+    </div>
+      <p class="auth-error" id="admin-pass-error" role="alert"></p>
+      <button class="btn-gold" id="btn-admin-create">Simpan Kata Sandi &amp; Masuk</button>
+      <p class="server-note" id="admin-server-note"></p>
+      <div class="auth-switch">
+        <button class="login-alt" id="btn-admin-back">Kembali ke Log In</button>
+      </div>
     </div>
   </div>
 </section>
@@ -421,7 +453,7 @@ h1,h2,h3{font-family:"Chakra Petch","Rajdhani",sans-serif;margin:0}
         </button>
         <button class="play-btn" id="btn-play"><span class="inline-ic" data-icon="play"></span> PLAY</button>
       </div>
-      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · login baru: kolom kosong, akun baru wajib kata sandi · HP otomatis mode ringan lancar · PC: klik kanan jalan, klik kiri serang, Q/E/R skill · AI bot taktis: mundur saat HP di bawah 25%, tidak tower-dive tanpa minion, incar hero HP terendah, hero jarak jauh jaga jarak, skill besar disimpan untuk musuh sekarat · visual low-poly baru: jubah &amp; siluet tim biru/merah jelas, senjata bercahaya, mage melayang, cannon beroda bergetar saat menembak, kristal utama berputar melayang, dekor kristal &amp; pilar kuno di tepi lane · <b>v24</b></div>
+      <div class="play-flow-hint">PLAY → <b>cari pemain online</b> → kalau nggak ada yang online, <b>digantikan bot</b> → <b>ban hero</b> → pilih hero → bertarung · lane atas, tengah &amp; bawah menyusuri pinggir map · pemain yang benar-benar keluar ditunggu 20 detik sebelum bot mengambil alih dengan nama akunnya · lag tidak lagi dianggap keluar · gambar tajam lagi · login baru: kolom kosong, akun baru wajib kata sandi · HP otomatis mode ringan lancar · PC: klik kanan jalan, klik kiri serang, Q/E/R skill · AI bot taktis: mundur saat HP di bawah 25%, tidak tower-dive tanpa minion, incar hero HP terendah, hero jarak jauh jaga jarak, skill besar disimpan untuk musuh sekarat · visual low-poly: jubah &amp; siluet tim biru/merah jelas, senjata bercahaya, mage melayang, cannon beroda bergetar saat menembak, kristal utama berputar melayang · tekstur cobblestone abu-biru garis tepi bercahaya, rumput berpola, metal tergores halus, retakan bercahaya di kristal · HUD MOBA: skill bingkai fantasi cooldown berputar Q/E/R, minimap titik tim/musuh + ikon kristal, top bar skor &amp; timer + tombol suara/kualitas Low-High, angka damage melayang, banner Musuh Dikalahkan &amp; peringatan kristal diserang · kata sandi admin diganti: buat baru minimal 8 karakter di browser ini, jalur cek server disiapkan · <b>v25</b></div>
       <div id="mp-resume-banner" role="alert">
         <div id="mp-resume-text">Pertandingan multiplayer-mu masih berjalan.</div>
         <small id="mp-resume-sub">Sambung lagi sebelum bot mengambil alih hero-mu.</small>
@@ -1842,6 +1874,96 @@ html,body{height:100dvh}
   .mp-lobby-btn span{font-size:11.5px}
   .mp-pick-grid{max-height:132px}
 }
+
+/* ---------- v25: kata sandi admin + HUD MOBA profesional ---------- */
+#screen-admin-pass{align-items:center;justify-content:center;padding:64px 16px calc(18px + var(--bottom-pad))}
+.server-note{text-align:center;color:#fde68a;font-weight:700;font-size:13px;line-height:1.45;margin:12px 0 0;
+  background:rgba(245,197,66,.10);border:1px solid rgba(245,197,66,.38);border-radius:10px;padding:8px 10px}
+.admin-pass-box{margin-top:18px;text-align:left;background:rgba(255,255,255,.045);
+  border:1px solid var(--line);border-radius:16px;padding:4px 16px 14px}
+.admin-pass-box .field-label{margin-top:13px}
+.admin-pass-desc{color:var(--muted);font-weight:600;font-size:13.5px;line-height:1.45;margin:0}
+.admin-pass-box .login-input{font-size:16px;padding:11px 54px 11px 13px}
+.admin-pass-box .auth-error{min-height:20px}
+.admin-pass-box .pause-btn{margin:10px 0 0}
+/* top bar: skor biru vs merah + timer + tombol cepat suara/kualitas */
+.hud-top{background:linear-gradient(90deg,rgba(8,32,72,.88),rgba(7,13,31,.88) 42%,rgba(7,13,31,.88) 58%,rgba(72,10,26,.88));
+  border:1.5px solid rgba(148,184,255,.55);box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.16)}
+.hud-top .score-b,.hud-top .score-r{min-width:26px;text-align:center;border-radius:8px;padding:1px 4px}
+.hud-top .score-b{background:rgba(37,99,235,.32);box-shadow:inset 0 0 0 1px rgba(125,184,255,.5)}
+.hud-top .score-r{background:rgba(220,38,69,.32);box-shadow:inset 0 0 0 1px rgba(253,164,175,.5)}
+.hud-quick{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;
+  border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(148,184,255,.5);color:#fff;
+  font-family:"Chakra Petch",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.4px}
+.hud-quick:active{transform:scale(.94)}
+.hud-quick .inline-ic svg{width:18px;height:18px}
+.hud-quick.quality{color:#fde68a;border-color:rgba(245,197,66,.6)}
+.hud-top .hud-div{width:1px;height:24px;background:rgba(148,184,255,.45);flex:none}
+/* minimap berbingkai fantasi-modern */
+#minimap{border-color:rgba(245,197,66,.72);box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 0 3px rgba(7,13,31,.75),0 0 18px rgba(56,189,248,.28)}
+/* tombol skill: bingkai cincin ganda + permata di atas, label tombol PC */
+.skill-btn{border:3px solid rgba(255,233,168,.85);
+  box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 -12px 20px rgba(0,0,0,.45),inset 0 3px 8px rgba(255,255,255,.35)}
+.skill-btn::before{content:"";position:absolute;inset:4px;border-radius:50%;pointer-events:none;
+  border:1.5px solid rgba(255,255,255,.42);box-shadow:inset 0 0 0 2px rgba(3,6,16,.28)}
+.skill-btn::after{content:"";position:absolute;top:2px;left:50%;width:9px;height:9px;pointer-events:none;
+  transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#fff6d8,#f5c542 60%,#b97e10);
+  box-shadow:0 1px 5px rgba(0,0,0,.6);border:1px solid rgba(58,38,2,.65)}
+.skill-btn svg,.skill-btn .sk-name{position:relative;z-index:1}
+.skill-btn .sk-key{z-index:2;background:rgba(3,6,16,.72);border:1px solid rgba(255,233,168,.75);
+  border-radius:6px;padding:0 5px;line-height:1.35}
+#btn-ult{border-color:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.55),0 0 22px rgba(245,197,66,.5),inset 0 -12px 20px rgba(0,0,0,.45)}
+/* cooldown: sapuan gelap berputar (conic) + angka besar di tengah */
+.skill-btn .cd-veil,.active-item-btn .cd-veil{z-index:3;color:#fff;text-shadow:0 2px 8px #000,0 0 14px rgba(0,0,0,.8);
+  background:conic-gradient(from -90deg,rgba(2,6,18,.82) calc(var(--cd,0)*1turn),rgba(2,6,18,.28) 0)}
+.skill-btn.on-cd{border-color:rgba(148,184,255,.55)}
+.skill-btn:not(.on-cd):not(.no-mana):not(.locked-ult){box-shadow:0 10px 24px rgba(0,0,0,.55),0 0 16px rgba(125,184,255,.4),inset 0 -12px 20px rgba(0,0,0,.45),inset 0 3px 8px rgba(255,255,255,.35)}
+/* angka damage melayang lebih terbaca */
+.floater{font-size:18px;letter-spacing:.3px;animation:floaterPop .95s ease-out both;
+  text-shadow:0 2px 0 rgba(3,6,16,.85),0 3px 9px #000,0 0 14px rgba(0,0,0,.55)}
+.floater.crit{font-size:23px}
+@keyframes floaterPop{0%{transform:translate(-50%,-50%) scale(.6)}22%{transform:translate(-50%,-58%) scale(1.18)}
+  45%{transform:translate(-50%,-66%) scale(1)}100%{transform:translate(-50%,-110%) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.floater{animation:none}}
+/* peringatan kristal sendiri diserang */
+#crystal-warning{position:absolute;top:calc(118px + env(safe-area-inset-top,0px));left:50%;z-index:17;
+  transform:translate(-50%,-16px) scale(.95);opacity:0;visibility:hidden;pointer-events:none;text-align:center;
+  transition:opacity .2s,transform .2s,visibility .2s;max-width:94vw;
+  background:linear-gradient(90deg,rgba(72,10,26,.94),rgba(120,18,36,.94),rgba(72,10,26,.94));
+  border:2px solid #fb4d6d;border-radius:999px;padding:9px 22px;
+  box-shadow:0 0 34px rgba(251,77,109,.65),0 14px 38px rgba(0,0,0,.55)}
+#crystal-warning.show{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1);animation:crystalWarnPulse .55s ease-in-out infinite alternate}
+#crystal-warning b{font-family:"Chakra Petch",sans-serif;font-size:20px;letter-spacing:1px;color:#fff;
+  text-shadow:0 2px 10px rgba(251,77,109,.9)}
+#crystal-warning small{display:block;font-weight:800;font-size:12.5px;color:#fecdd3}
+@keyframes crystalWarnPulse{from{box-shadow:0 0 22px rgba(251,77,109,.5),0 14px 38px rgba(0,0,0,.55)}
+  to{box-shadow:0 0 44px rgba(251,77,109,.9),0 14px 38px rgba(0,0,0,.55)}}
+@media (prefers-reduced-motion:reduce){#crystal-warning.show{animation:none}}
+@media (max-width:640px){
+  #screen-admin-pass{padding:calc(52px + env(safe-area-inset-top,0px)) 12px calc(12px + var(--bottom-pad))}
+  .hud-top{gap:5px;padding:4px 8px;max-width:calc(100vw - 112px);line-height:1}
+  .hud-right{top:calc(60px + env(safe-area-inset-top,0px))}
+  .hud-top .mtime{min-width:38px;font-size:14px}
+  .hud-top .score-b,.hud-top .score-r{min-width:18px;padding:0 2px}
+  .hud-top .hud-div{height:18px}
+  .hud-quick{min-width:27px;height:27px;padding:0 5px;font-size:11px}
+  .hud-quick .inline-ic svg{width:15px;height:15px}
+  #crystal-warning{top:calc(212px + env(safe-area-inset-top,0px));padding:7px 16px}
+  #crystal-warning b{font-size:16.5px}
+}
+@media (max-width:380px){
+  #minimap{width:80px;height:80px}
+  .hud-top{gap:4px;padding:4px 7px;max-width:calc(100vw - 96px)}
+  .hud-top .mtime{min-width:34px;font-size:13px}
+  .hud-quick{min-width:25px;height:26px;padding:0 4px;font-size:10.5px}
+}
+@media (orientation:landscape) and (max-height:540px){
+  #screen-admin-pass{padding:calc(40px + env(safe-area-inset-top,0px)) 12px calc(8px + var(--bottom-pad))}
+  .hud-quick{min-width:29px;height:29px;padding:0 6px;font-size:11.5px}
+  #crystal-warning{top:calc(84px + env(safe-area-inset-top,0px));padding:6px 16px}
+  #crystal-warning b{font-size:16px}
+  #crystal-warning small{font-size:11px}
+}
 </style>
 
 
@@ -1928,10 +2050,13 @@ html,body{height:100dvh}
   <div id="floaters"></div>
   <div class="hud">
     <canvas id="minimap" width="236" height="236"></canvas>
-    <div class="hud-top">
-      <span class="score-b" id="score-blue">0</span>
+    <div class="hud-top" aria-label="Skor, waktu, suara, dan kualitas grafik">
+      <span class="score-b" id="score-blue" title="Kill tim biru">0</span>
       <span class="mtime" id="match-time">00:00</span>
-      <span class="score-r" id="score-red">0</span>
+      <span class="score-r" id="score-red" title="Kill tim merah">0</span>
+      <span class="hud-div" aria-hidden="true"></span>
+      <button type="button" class="hud-quick" id="btn-hud-sound" title="Suara nyala/mati" aria-label="Suara nyala atau mati"></button>
+      <button type="button" class="hud-quick quality" id="btn-hud-quality" title="Kualitas grafik Low/High" aria-label="Ganti kualitas grafik Low atau High">Low</button>
     </div>
     <div class="hud-right">
       <span class="hud-chip" id="hud-ping" style="display:none" title="Koneksi multiplayer"></span>
@@ -1951,6 +2076,7 @@ html,body{height:100dvh}
     </div>
     <div id="kill-feed"></div>
     <div id="kill-banner" aria-live="polite"></div>
+    <div id="crystal-warning" role="alert" aria-live="assertive"></div>
     <div id="ult-banner" aria-live="polite"></div>
     <div id="objective"></div>
     <div id="disconnect-banner" role="alert" aria-live="polite"></div>
@@ -3656,10 +3782,12 @@ function profileHTML(){
       avatarHTML(a,52)+"<span>"+esc(a.name.replace("Avatar ",""))+(owned?"":" · "+a.price+"G")+"</span></button>";
   });
   h+="</div>";
+  if(account.name.toLowerCase()==="admin")h+=adminPassFormHTML("profile");
   h+='<button class="pause-btn danger" id="btn-logout" style="margin-top:16px">'+ic("exit")+' Logout (Keluar Akun)</button>';
   return h;
 }
 function bindProfile(body){
+  bindAdminPassForm(body,"profile");
   var lo=body.querySelector("#btn-logout");
   if(lo)lo.addEventListener("click",doLogout);
   var rb=body.querySelector("#profile-ranks");
@@ -3734,6 +3862,7 @@ function settingsHTML(){
     setToggleRow("vibrate","bolt","#f472b6","Getaran HP","Bergetar saat kena serangan & membunuh hero.")+
     '<div class="set-head">'+ic("profile","#fb923c")+' Akun</div>'+
     '<div class="list-row"><div class="grow"><b>Akun: '+esc(account.name)+'</b><p>Tersimpan permanen di browser ini: gold '+account.gold+', diamond '+(account.diamond||0)+', XP, level, rank, hero terakhir, mode, pengaturan, dan riwayat. Buka lagi langsung masuk lobby.</p></div></div>'+
+    (account.name.toLowerCase()==="admin"?adminPassFormHTML("settings"):"")+
     '<button class="pause-btn" id="btn-logout-settings">'+ic("exit")+' Logout (Keluar Akun)</button>'+
     '<button class="pause-btn danger" id="btn-delete-account">'+ic("trash")+' Hapus Akun</button>'+
     '<p style="color:var(--muted);font-weight:600;font-size:13.5px;text-align:center">Semua pengaturan di atas tersimpan otomatis. Menu buat akun hanya muncul lagi setelah akun dihapus.</p>';
@@ -3788,6 +3917,7 @@ function bindSettings(body){
       if(key==="announcerVol"&&settings.sound)playAnnouncer("welcome",{interrupt:true});
     });
   });
+  bindAdminPassForm(body,"settings");
   var loBtn=body.querySelector("#btn-logout-settings");
   if(loBtn)loBtn.addEventListener("click",doLogout);
   body.querySelector("#btn-delete-account").addEventListener("click",function(){
@@ -3854,6 +3984,21 @@ function makeTexture(kind,base,accent,seed,rx,ry){
     x.globalAlpha=1;
   }
   if(kind==="grass"){
+    /* pola belah ketupat + petak tanah di luar lane supaya tidak rata */
+    for(var py2=0;py2<S;py2+=64)for(var px3=0;px3<S;px3+=64){
+      if(((px3+py2)/64)%2===0){x.globalAlpha=.16;x.fillStyle=light;x.fillRect(px3,py2,64,64);}
+    }
+    x.globalAlpha=.34;x.strokeStyle=dark;x.lineWidth=2;
+    for(var dg=-S;dg<S*2;dg+=42){
+      x.beginPath();x.moveTo(dg,0);x.lineTo(dg+S,S);x.stroke();
+      x.beginPath();x.moveTo(dg+S,0);x.lineTo(dg,S);x.stroke();
+    }
+    x.globalAlpha=1;
+    for(var dp=0;dp<16;dp++){
+      x.globalAlpha=.20+rng()*.22;x.fillStyle=rng()<.5?"#5b4a2f":darker;
+      x.beginPath();x.ellipse(rng()*S,rng()*S,14+rng()*30,8+rng()*18,rng()*3.14,0,6.29);x.fill();
+    }
+    x.globalAlpha=1;
     speckle(900,[dark,light,darker],1,3.2,.5);
     x.lineWidth=1.6;
     for(var i=0;i<520;i++){
@@ -3862,8 +4007,44 @@ function makeTexture(kind,base,accent,seed,rx,ry){
       x.quadraticCurveTo(gx+(rng()-.5)*6,gy-6-rng()*7,gx+(rng()-.5)*10,gy-11-rng()*9);x.stroke();
     }
     x.globalAlpha=1;
-  }else if(kind==="paving"||kind==="stone"){
-    var bh=kind==="paving"?42:52,bw=kind==="paving"?64:86,row=0;
+  }else if(kind==="paving"){
+    /* cobblestone / ubin kuno abu-abu kebiruan: batu membulat bervariasi,
+       celah gelap, garis tepi bawah-kanan bercahaya warna aksen */
+    x.fillStyle=darker;x.fillRect(0,0,S,S);
+    var bh2=44,bw2=62,row2=0;
+    function roundStone(sx,sy,sw,sh,r){
+      x.beginPath();
+      x.moveTo(sx+r,sy);x.lineTo(sx+sw-r,sy);x.quadraticCurveTo(sx+sw,sy,sx+sw,sy+r);
+      x.lineTo(sx+sw,sy+sh-r);x.quadraticCurveTo(sx+sw,sy+sh,sx+sw-r,sy+sh);
+      x.lineTo(sx+r,sy+sh);x.quadraticCurveTo(sx,sy+sh,sx,sy+sh-r);
+      x.lineTo(sx,sy+r);x.quadraticCurveTo(sx,sy,sx+r,sy);x.closePath();
+    }
+    for(var yy2=0;yy2<S+bh2;yy2+=bh2,row2++){
+      for(var xx2=-bw2;xx2<S+bw2;xx2+=bw2){
+        var ox3=xx2+(row2%2?bw2/2:0)+(rng()-.5)*5,oy3=yy2+(rng()-.5)*4;
+        var tone2=[base,light,dark,shadeHex(base,20),shadeHex(base,-24),shadeHex(base,8)][Math.floor(rng()*6)];
+        roundStone(ox3+3,oy3+3,bw2-6,bh2-6,11);
+        x.fillStyle=tone2;x.fill();
+        x.save();x.clip();
+        var sg=x.createLinearGradient(ox3,oy3,ox3,oy3+bh2);
+        sg.addColorStop(0,"rgba(255,255,255,.30)");sg.addColorStop(.45,"rgba(255,255,255,0)");
+        sg.addColorStop(1,"rgba(0,0,0,.34)");
+        x.fillStyle=sg;x.fillRect(ox3,oy3,bw2,bh2);
+        x.restore();
+        /* garis tepi bercahaya di sisi bawah + kanan tiap batu */
+        x.strokeStyle=accent||"#7dd3fc";x.globalAlpha=.55+rng()*.4;x.lineWidth=2.2;
+        x.shadowColor=accent||"#7dd3fc";x.shadowBlur=6;
+        x.beginPath();
+        x.moveTo(ox3+10,oy3+bh2-4);x.lineTo(ox3+bw2-12,oy3+bh2-4);
+        x.moveTo(ox3+bw2-4,oy3+10);x.lineTo(ox3+bw2-4,oy3+bh2-12);
+        x.stroke();x.shadowBlur=0;x.globalAlpha=1;
+        x.strokeStyle="rgba(255,255,255,.35)";x.lineWidth=1.6;
+        x.beginPath();x.moveTo(ox3+10,oy3+5);x.lineTo(ox3+bw2-14,oy3+5);x.stroke();
+      }
+    }
+    speckle(460,[dark,light,"#ffffff"],.7,2,.26);crack(6,darker);
+  }else if(kind==="stone"){
+    var bh=52,bw=86,row=0;
     for(var yy=0;yy<S;yy+=bh,row++){
       for(var xx=-bw;xx<S+bw;xx+=bw){
         var ox=xx+(row%2?bw/2:0),tone=[base,light,dark,shadeHex(base,18),shadeHex(base,-22)][Math.floor(rng()*5)];
@@ -3929,9 +4110,21 @@ function makeTexture(kind,base,accent,seed,rx,ry){
       x.fillStyle=lighter;x.beginPath();x.arc(pt[0],pt[1],5,0,6.29);x.fill();
       x.fillStyle=darker;x.beginPath();x.arc(pt[0]+1.4,pt[1]+1.4,2.2,0,6.29);x.fill();
     });
-    x.strokeStyle="rgba(255,255,255,.55)";x.lineWidth=1.3;
-    for(var si=0;si<16;si++){var sx2=rng()*S,sy2=rng()*S;x.globalAlpha=.25+rng()*.4;
-      x.beginPath();x.moveTo(sx2,sy2);x.lineTo(sx2+18+rng()*44,sy2+(rng()-.5)*12);x.stroke();}
+    /* brushed metal: garis serat sangat halus searah */
+    x.lineWidth=1;
+    for(var bi=0;bi<130;bi++){
+      x.strokeStyle=rng()<.5?"rgba(255,255,255,.16)":"rgba(0,0,0,.16)";
+      x.globalAlpha=.35+rng()*.5;
+      var by=rng()*S;x.beginPath();x.moveTo(0,by);x.lineTo(S,by+(rng()-.5)*7);x.stroke();
+    }
+    /* goresan halus armor/cannon: terang + bayangan tipis di bawahnya */
+    for(var si=0;si<42;si++){
+      var sx2=rng()*S,sy2=rng()*S,sl=14+rng()*58,sa=(rng()-.5)*.55;
+      x.strokeStyle="rgba(0,0,0,.34)";x.lineWidth=1.5;x.globalAlpha=.3+rng()*.4;
+      x.beginPath();x.moveTo(sx2,sy2+1.4);x.lineTo(sx2+Math.cos(sa)*sl,sy2+1.4+Math.sin(sa)*sl);x.stroke();
+      x.strokeStyle="rgba(255,255,255,.72)";x.lineWidth=1.15;x.globalAlpha=.3+rng()*.5;
+      x.beginPath();x.moveTo(sx2,sy2);x.lineTo(sx2+Math.cos(sa)*sl,sy2+Math.sin(sa)*sl);x.stroke();
+    }
     x.globalAlpha=1;
   }else if(kind==="crystal"){
     for(var ci=0;ci<46;ci++){
@@ -3941,7 +4134,27 @@ function makeTexture(kind,base,accent,seed,rx,ry){
       x.beginPath();x.moveTo(cx2,cy2-r2);x.lineTo(cx2+r2*.72,cy2+r2*.6);x.lineTo(cx2-r2*.72,cy2+r2*.6);x.closePath();x.fill();
       x.strokeStyle="rgba(255,255,255,.65)";x.lineWidth=1.4;x.stroke();
     }
-    x.globalAlpha=1;speckle(70,["#ffffff"],.8,2.2,.9);
+    x.globalAlpha=1;
+    /* glowing veins: retakan bercabang bercahaya menembus kristal */
+    x.lineCap="round";x.lineJoin="round";
+    for(var vn=0;vn<11;vn++){
+      var vx2=rng()*S,vy2=rng()*S,va2=rng()*6.29;
+      x.strokeStyle=accent||"#ffffff";x.shadowColor=accent||"#ffffff";x.shadowBlur=9;
+      for(var vs=0;vs<6;vs++){
+        var vl=16+rng()*30,nx2=vx2+Math.cos(va2)*vl,ny2=vy2+Math.sin(va2)*vl;
+        x.globalAlpha=.85-vs*.1;x.lineWidth=3.4-vs*.42;
+        x.beginPath();x.moveTo(vx2,vy2);x.lineTo(nx2,ny2);x.stroke();
+        if(rng()<.75){ /* cabang vein */
+          var ba=va2+(rng()<.5?-.85:.85),bl=10+rng()*20;
+          x.globalAlpha=.55;x.lineWidth=1.5;
+          x.beginPath();x.moveTo(nx2,ny2);
+          x.lineTo(nx2+Math.cos(ba)*bl,ny2+Math.sin(ba)*bl);x.stroke();
+        }
+        vx2=nx2;vy2=ny2;va2+=(rng()-.5)*1.15;
+      }
+    }
+    x.shadowBlur=0;x.globalAlpha=1;
+    speckle(90,["#ffffff"],.8,2.2,.9);
   }else if(kind==="rock"){
     for(var ri=0;ri<38;ri++){
       var rx2=rng()*S,ry2=rng()*S,rr=18+rng()*46;
@@ -6322,9 +6535,9 @@ function buildMap(scene){
   riverBank.rotation.x=-Math.PI/2;riverBank.rotation.z=-Math.PI/4;
   floorLayer(riverBank,.04,2);
   /* jalan lane lebar 18 unit */
-  var roadMat=mat("#857a69",{tex:"paving",accent:"#e8e0c8",seed:"jalan",rx:3,ry:8,rough:.95,poly:-2});
-  function roadMatFor(len){return mat("#857a69",{tex:"paving",accent:"#e8e0c8",seed:"jalan",rx:3,ry:Math.max(4,Math.round(len/6)),rough:.95,poly:-3});}
-  function roadEdgeFor(len){return mat("#6a6257",{tex:"stone",accent:"#a89a80",seed:"tepi-jalan",rx:3,ry:Math.max(4,Math.round(len/7)),rough:.95,poly:-1});}
+  var roadMat=mat("#5b6f86",{tex:"paving",accent:"#7dd3fc",seed:"jalan",rx:3,ry:8,rough:.95,poly:-2});
+  function roadMatFor(len){return mat("#5b6f86",{tex:"paving",accent:"#7dd3fc",seed:"jalan",rx:3,ry:Math.max(4,Math.round(len/6)),rough:.95,poly:-3});}
+  function roadEdgeFor(len){return mat("#4c5d72",{tex:"stone",accent:"#93c5fd",seed:"tepi-jalan",rx:3,ry:Math.max(4,Math.round(len/7)),rough:.95,poly:-1});}
   var dashPts=[];
   LANES.forEach(function(lane){
     for(var i=1;i<lane.pts.length;i++){
@@ -6356,7 +6569,7 @@ function buildMap(scene){
     });
   });
   var dashes=new THREE.InstancedMesh(new THREE.PlaneGeometry(.55,3.4),
-    mat("#e8e0c8",{tex:"stone",seed:"garis-jalan",rough:.9,poly:-5}),dashPts.length);
+    mat("#bae6fd",{tex:"crystal",accent:"#ffffff",seed:"garis-jalan",rough:.5,emissive:"#0284c7",ei:.55,poly:-5}),dashPts.length);
   dashes.renderOrder=8;
   var dashDummy=new THREE.Object3D();
   dashPts.forEach(function(pt,i){
@@ -6380,7 +6593,7 @@ function buildMap(scene){
     }
   });
   var cobbles=new THREE.InstancedMesh(new THREE.BoxGeometry(2.8,.07,2.62),
-    mat("#8a8174",{tex:"stone",accent:"#d8cfba",seed:"batu-jalan",rough:1,poly:-4}),cobblePts.length);
+    mat("#647991",{tex:"paving",accent:"#7dd3fc",seed:"batu-jalan",rough:1,poly:-4}),cobblePts.length);
   cobbles.renderOrder=7;
   var cobbleDummy=new THREE.Object3D();
   cobblePts.forEach(function(pt,i){
@@ -6405,7 +6618,7 @@ function buildMap(scene){
     }
   });
   var curbs=new THREE.InstancedMesh(new THREE.BoxGeometry(1.05,.34,3.7),
-    mat("#6a6257",{tex:"stone",accent:"#d8cfba",seed:"trotoar-lane",rough:.95}),
+    mat("#54687f",{tex:"stone",accent:"#93c5fd",seed:"trotoar-lane",rough:.95}),
     curbPts.length);
   curbPts.forEach(function(pt,i){
     cobbleDummy.position.set(pt.x,.17,pt.z);
@@ -7058,11 +7271,11 @@ function distToLanes(x,z){
 }
 function makeHpBar(width,y){
   var group=new THREE.Group();group.position.y=y;
-  var border=new THREE.Mesh(new THREE.PlaneGeometry(width+.1,.44),
-    new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthTest:false,side:THREE.DoubleSide}));
+  var border=new THREE.Mesh(new THREE.PlaneGeometry(width+.12,.46),
+    new THREE.MeshBasicMaterial({color:0x050b18,transparent:true,opacity:.96,depthTest:false,side:THREE.DoubleSide}));
   border.position.z=-.012;
   var bg=new THREE.Mesh(new THREE.PlaneGeometry(width,.34),
-    new THREE.MeshBasicMaterial({color:0x0b1220,transparent:true,opacity:.85,depthTest:false,side:THREE.DoubleSide}));
+    new THREE.MeshBasicMaterial({color:0x1e293b,transparent:true,opacity:.92,depthTest:false,side:THREE.DoubleSide}));
   /* bar hantu putih: menunjukkan damage yang baru diterima, menyusul pelan */
   var ghost=new THREE.Mesh(new THREE.PlaneGeometry(width-.08,.24),
     new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.75,depthTest:false,side:THREE.DoubleSide}));
@@ -7073,7 +7286,7 @@ function makeHpBar(width,y){
   group.add(border,bg,ghost,fg);
   group.renderOrder=20;
   border.renderOrder=19;bg.renderOrder=20;ghost.renderOrder=21;fg.renderOrder=22;
-  return{group:group,fg:fg,ghost:ghost,width:width-.08,ghostFrac:1};
+  return{group:group,fg:fg,ghost:ghost,width:width-.08,ghostFrac:1,dispFrac:1,lastFrac:1,flash:0};
 }
 /* papan nama di atas kepala: digambar sendiri di canvas, selalu menghadap kamera */
 function makeNamePlate(mainText,subText,color,scale){
@@ -8034,7 +8247,7 @@ function showUltBanner(hero){
   var el=$("ult-banner");
   el.innerHTML='<div class="ult-card">'+portraitImg(hero)+
     '<div class="ult-text"><div class="ult-title">ULTIMATE TERBUKA!</div>'+
-    '<div class="ult-sub"><b>'+esc(hero.skills[2][0])+"</b> siap dipakai — tekan tombol emas / U</div></div></div>";
+    '<div class="ult-sub"><b>'+esc(hero.skills[2][0])+"</b> siap dipakai — tekan tombol emas / R</div></div></div>";
   el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
   clearTimeout(ultBannerTimer);
   ultBannerTimer=setTimeout(function(){el.classList.remove("show");},3000);
@@ -8117,6 +8330,7 @@ function dealDamage(source,target,amount,opts){
     spawnBurst(tp.x,3.8,tp.z,[opts.color||"#fda4af","#ffffff","#f5c542"],14,6,.6,.2);
     spawnRing(tp.x,tp.z,opts.color||"#fb4d6d",5.2,.45);
     match.objectiveDirty=true;
+    if(match.player&&target.team===match.player.team)showCrystalWarning();
   }else if(source&&source.isPlayer)
     spawnFloater(tp.x+(Math.random()-.5),2.6,tp.z,"-"+dmg,opts.crit?"crit":"");
   else if(target.isPlayer)
@@ -8284,8 +8498,8 @@ function killUnit(source,target){
       showKillBanner(source,target,streakLabel,
         source.hero.name+" ("+source.name+") mengamuk — "+target.hero.name+" tumbang!");
     }else if(source&&source.isPlayer){
-      showKillBanner(source,target,"KAMU MENGALAHKAN "+target.hero.name.toUpperCase()+"!",
-        "+"+target.goldValue+" gold · Kill "+match.kills);
+      showKillBanner(source,target,"Musuh Dikalahkan!",
+        target.hero.name+" tumbang · +"+target.goldValue+" gold · Kill "+match.kills);
     }else if(target.isPlayer){
       showKillBanner(source,target,"KAMU TUMBANG!",
         "Dikalahkan "+(source&&source.hero?source.hero.name:source?source.name:"musuh")+" — hidup lagi sebentar lagi");
@@ -9905,8 +10119,14 @@ function updateHpBar(u){
   u.hpBar.group.visible=!u.dead&&settings.showHp;
   if(u.dead)return;
   var frac=Math.max(0,Math.min(1,finiteNum(u.hp,0)/Math.max(1,finiteNum(u.maxHp,1))));
-  u.hpBar.fg.scale.x=Math.max(.001,frac);
-  u.hpBar.fg.position.x=-(u.hpBar.width*(1-frac))/2;
+  /* kena serangan: bar berkedip terang sebentar, lebar & warna berubah halus */
+  if(u.hpBar.lastFrac!==undefined&&frac<u.hpBar.lastFrac-.001)u.hpBar.flash=1;
+  u.hpBar.lastFrac=frac;
+  if(u.hpBar.dispFrac===undefined||frac>u.hpBar.dispFrac)u.hpBar.dispFrac=frac;
+  else u.hpBar.dispFrac+=(frac-u.hpBar.dispFrac)*.32;
+  var dfrac=u.hpBar.dispFrac;
+  u.hpBar.fg.scale.x=Math.max(.001,dfrac);
+  u.hpBar.fg.position.x=-(u.hpBar.width*(1-dfrac))/2;
   /* bar hantu menyusul turun pelan-pelan setelah kena damage */
   if(u.hpBar.ghost){
     if(u.hpBar.ghostFrac===undefined||frac>u.hpBar.ghostFrac)u.hpBar.ghostFrac=frac;
@@ -9916,8 +10136,19 @@ function updateHpBar(u){
     u.hpBar.ghost.position.x=-(u.hpBar.width*(1-gf))/2;
     u.hpBar.ghost.visible=u.hpBar.ghostFrac>frac+.005;
   }
-  u.hpBar.fg.material.color.set(
-    u.team===2?"#facc15":u.isPlayer?"#4ade80":u.team===0?"#38bdf8":"#fb4d6d");
+  if(!u.hpBar._cBase){
+    u.hpBar._cBase=new THREE.Color();u.hpBar._cLow=new THREE.Color("#ef4444");
+    u.hpBar._cMid=new THREE.Color("#facc15");u.hpBar._cWhite=new THREE.Color("#ffffff");
+  }
+  u.hpBar._cBase.set(u.team===2?"#facc15":u.isPlayer?"#4ade80":u.team===0?"#38bdf8":"#fb4d6d");
+  /* makin sekarat makin bergeser halus ke kuning lalu merah */
+  if(frac<.55)u.hpBar._cBase.lerp(u.hpBar._cMid,(.55-frac)/.55*.75);
+  if(frac<.28)u.hpBar._cBase.lerp(u.hpBar._cLow,(.28-frac)/.28*.85);
+  if(u.hpBar.flash>0){
+    u.hpBar._cBase.lerp(u.hpBar._cWhite,u.hpBar.flash*.75);
+    u.hpBar.flash=Math.max(0,u.hpBar.flash-.09);
+  }
+  u.hpBar.fg.material.color.copy(u.hpBar._cBase);
   /* bar tidak ikut berputar bersama grup unit */
   u.group.getWorldQuaternion(_tmpQuat);
   u.hpBar.group.quaternion.copy(_tmpQuat.invert().multiply(match.camera.quaternion));
@@ -10538,7 +10769,7 @@ function setupSkillButtons(){
   var hero=match.player.hero;
   var atk=$("btn-attack");
   atk.innerHTML=icon("swords","#fff")+'<span class="sk-name">SERANG</span><span class="sk-key">J</span>';
-  [["btn-skill1",0,"K"],["btn-skill2",1,"L"],["btn-ult",2,"U"]].forEach(function(cfg){
+  [["btn-skill1",0,"Q"],["btn-skill2",1,"E"],["btn-ult",2,"R"]].forEach(function(cfg){
     var btn=$(cfg[0]),skill=hero.skills[cfg[1]];
     btn.style.background="radial-gradient(circle at 35% 28%,"+hero.accent+","+hero.main+" 68%)";
     btn.innerHTML=icon(skill[2],"#fff")+'<span class="sk-name">'+esc(skill[0].split(" ")[0].toUpperCase())+
@@ -10580,16 +10811,76 @@ function updateHud(dt){
     var veil=cfg.veil;
     if(u.skillCd[i]>0){
       btn.classList.add("on-cd");
+      var cdTotal=Math.max(.1,u.hero.skills[i][3]*(match.mode?match.mode.cooldownMult:1));
+      btn.style.setProperty("--cd",Math.max(0,Math.min(1,u.skillCd[i]/cdTotal)).toFixed(3));
       if(veil)setTextIfChanged(veil,String(Math.ceil(u.skillCd[i])));
-    }else btn.classList.remove("on-cd");
+    }else{btn.classList.remove("on-cd");btn.style.setProperty("--cd","0");}
     btn.classList.toggle("no-mana",u.mana<u.hero.skills[i][5]);
     if(i===2)btn.classList.toggle("locked-ult",u.level<4);
   });
   updateActiveButtons();
+  refreshHudQuick();
+  checkCrystalWarning();
   /* announcer ultimate siap saat cooldown selesai */
   var ultReady=u.level>=4&&u.skillCd[2]<=0&&!u.dead;
   if(ultReady&&!match.ultWasReady&&match.time>3)announceUltReady();
   match.ultWasReady=ultReady;
+}
+
+/* tombol cepat top bar: suara + kualitas Low/High (v25) */
+function refreshHudQuick(){
+  var sb=$("btn-hud-sound"),qb=$("btn-hud-quality");
+  if(sb){
+    var want=settings.sound?"sound":"mute";
+    if(sb._icon!==want){sb._icon=want;sb.innerHTML=ic(want);}
+    sb.setAttribute("aria-label",settings.sound?"Suara nyala — ketuk untuk mematikan":"Suara mati — ketuk untuk menyalakan");
+  }
+  if(qb){
+    var q=effectiveQuality()==="low"?"Low":"High";
+    if(qb._q!==q){qb._q=q;qb.textContent=q;}
+  }
+}
+function toggleHudSound(){
+  settings.sound=!settings.sound;saveSettings();
+  applySoundSetting();refreshHudQuick();
+  if(typeof refreshPauseSound==="function")refreshPauseSound();
+  if(settings.sound)sfx(880,.1,"sine",.06);
+  toast(settings.sound?"Suara: Nyala":"Suara: Mati");
+}
+function toggleHudQuality(){
+  var toHigh=effectiveQuality()==="low";
+  settings.quality=toHigh?"high":"low";
+  settings.qualityUserSet=true; /* pilihan manual selalu dihormati, termasuk Tinggi di HP */
+  saveSettings();applySettings();refreshHudQuick();
+  toast(toHigh?"Kualitas grafik: High (tajam)":"Kualitas grafik: Low (ringan, tetap tajam)");
+  sfx(toHigh?880:660,.09,"sine",.05);
+}
+/* peringatan kristal sendiri diserang (host & tamu multiplayer) */
+var crystalWarnTimer=null;
+function showCrystalWarning(){
+  if(!match||match.over||currentScreen!=="screen-game")return;
+  var now=match.time||0;
+  if(match._crystalWarnAt!==undefined&&now-match._crystalWarnAt<4.5)return;
+  match._crystalWarnAt=now;
+  match._crystalWarnUntil=now+3;
+  var myTeam=match.player?match.player.team:0;
+  var cry=match.crystals?match.crystals[myTeam]:null;
+  var el=$("crystal-warning");
+  if(!el)return;
+  el.innerHTML="<b>KRISTALMU DISERANG!</b><small>HP kristal "+
+    (cry?Math.max(0,Math.ceil(cry.hp))+" / "+cry.maxHp:"")+" — pulang dan bertahan!</small>";
+  el.classList.remove("show");void el.offsetWidth;el.classList.add("show");
+  sfx(196,.32,"sawtooth",.07,147);
+  buzz(60);
+  clearTimeout(crystalWarnTimer);
+  crystalWarnTimer=setTimeout(function(){el.classList.remove("show");},2800);
+}
+function checkCrystalWarning(){
+  if(!match||match.over||!match.crystals||!match.player)return;
+  var cry=match.crystals[match.player.team];
+  if(!cry||cry.dead)return;
+  if(match._ownCrystalHp!==undefined&&cry.hp<match._ownCrystalHp-.5)showCrystalWarning();
+  match._ownCrystalHp=cry.hp;
 }
 function minimapBackground(W){
   if(match.minimapBg)return match.minimapBg;
@@ -10782,6 +11073,11 @@ function drawMinimap(){
       ctx.closePath();ctx.fill();ctx.stroke();
       ctx.fillStyle="rgba(255,255,255,.9)";
       ctx.beginPath();ctx.arc(mx(p.x),mz(p.z),2.4,0,6.29);ctx.fill();
+      if(match.player&&u.team===match.player.team&&
+         match._crystalWarnUntil&&match.time<match._crystalWarnUntil){
+        ctx.strokeStyle="#fb4d6d";ctx.lineWidth=3.4;
+        ctx.beginPath();ctx.arc(mx(p.x),mz(p.z),15+Math.sin(match.time*10)*2.4,0,6.29);ctx.stroke();
+      }
     }else if(u.kind==="monster"){
       drawMonsterIcon(ctx,u.monsterType||"wolf",mx(p.x),mz(p.z),u.isBoss?15:11.5,u.dead);
     }else if(u.dead){
@@ -11176,6 +11472,9 @@ function returnToKevinGames(){
   window.location.assign(kevinGamesUrl());
 }
 $("btn-pause").addEventListener("click",openPause);
+$("btn-hud-sound").addEventListener("click",toggleHudSound);
+$("btn-hud-quality").addEventListener("click",toggleHudQuality);
+refreshHudQuick();
 $("btn-resume").addEventListener("click",closePause);
 $("btn-pause-sound").addEventListener("click",function(){
   settings.sound=!settings.sound;saveSettings();
@@ -11390,6 +11689,7 @@ function updateActiveButtons(){
     var cd=match.player.activeCd[item.id]||0;
     btn.classList.toggle("on-cd",cd>0);
     btn.classList.toggle("ready",cd<=0&&!match.player.dead);
+    btn.style.setProperty("--cd",cd>0?Math.max(0,Math.min(1,cd/Math.max(.1,item.active.cd))).toFixed(3):"0");
     var veil=btn.querySelector(".cd-veil");
     if(veil)veil.textContent=cd>0?Math.ceil(cd):"";
   });
@@ -11957,26 +12257,35 @@ $("btn-result-lobby").addEventListener("click",function(){
   if(claimable.length)toast("Ada misi selesai! Klaim hadiahnya di menu Misi.");
 });
 /* ================= LOGIN AKUN =================
-   Akun admin dilindungi kata sandi. Kata sandinya sendiri tidak ada di
-   kode — yang disimpan hanya hasil hash SHA-256 bersalt yang diperkuat
-   (PBKDF2-HMAC-SHA256 210 ribu putaran; cadangan hash SHA-256 berulang
-   bila WebCrypto tidak tersedia), supaya tidak mudah ditebak offline.
-   Ini gerbang login lokal di browser, bukan autentikasi server.
+   v25 — kata sandi admin DIGANTI dan pemeriksaannya disiapkan ke server:
+   - Verifier/hash kata sandi admin lama yang dulu tertanam di kode sudah
+     DIHAPUS TOTAL (tidak ada hash, salt, atau fallback lama). Kata sandi
+     lama tidak berlaku lagi di mana pun.
+   - Jalur server: login admin pertama-tama POST /api/admin-login di
+     origin yang sama (HTTPS) dengan {name, password}; server menjawab
+     {ok:true} atau {ok:false}. Kalau endpoint menjawab, keputusannya
+     yang berlaku — cek lokal tidak bisa melewatinya.
+   - Kalau endpoint belum ada / gagal jaringan, jatuh ke cek lokal dan
+     layar login menampilkan catatan jujur "cek server belum aktif".
+     Cek lokal: pertama kali login admin di browser ini (belum ada kata
+     sandi admin tersimpan) tampil layar "Buat kata sandi admin baru"
+     (minimal 8 karakter + ulangi). Yang disimpan HANYA hash bersalt
+     PBKDF2-HMAC-SHA256 (salt acak per browser) di localStorage browser
+     itu — kata sandi polos tidak pernah ditulis/dikirim ke mana pun
+     selain POST login ke server di atas. Login berikutnya diverifikasi
+     terhadap hash lokal itu; ganti kata sandi ada di Profil &
+     Pengaturan (meminta kata sandi lama).
+   - Akun admin tunggal (avatar es, rank Silver) dan progres lokal yang
+     sudah ada tetap dipertahankan; duplikat admin tetap dibersihkan.
    Sesi login tersimpan di browser supaya tidak login ulang tiap dibuka;
-   logout ada di Profil & Pengaturan. Pemain baru tetap bisa membuat
-   akun sendiri dari layar login.
-   v21: kolom nama tidak pernah terisi otomatis (kosong + placeholder,
-   termasuk nama admin). Semua akun BARU wajib kata sandi (minimal 4
-   karakter + konfirmasi), disimpan hanya sebagai hash bersalt
-   (PBKDF2-HMAC-SHA256; cadangan hash SHA-256 berulang) di akun
-   localStorage yang sama — kata sandi aslinya tidak pernah disimpan.
-   Akun lama yang sudah terlanjur ada tanpa kata sandi tetap bisa masuk
-   seperti biasa dan progresnya tidak hilang; akun admin yang sudah ada
-   tetap satu, avatar es, rank Silver, login seperti sekarang. */
+   logout ada di Profil & Pengaturan. Kolom nama login selalu mulai
+   kosong. Semua akun pemain BARU wajib kata sandi (minimal 4 karakter
+   + konfirmasi), disimpan hanya sebagai hash bersalt di akun
+   localStorage yang sama. Akun pemain lama tanpa kata sandi tetap bisa
+   masuk seperti biasa dan progresnya tidak hilang. */
 var SESSION_KEY="arenaLegenda3D.session.v1";
-var ADMIN_PASS_SALT="arena-legenda-admin-v1";
-var ADMIN_PASS_PBKDF2="2503eac9a92fb95a278246e09f38f65d152814e8d71a355a924592f11a9a6686";
-var ADMIN_PASS_HASH="121a05e64d482bacbe99ebc8cc396ef204c491b45c1ff5f9f3b32aca3dff6209";
+var ADMIN_AUTH_KEY="arenaLegenda3D.adminAuth.v1";
+var ADMIN_PBKDF2_ITERATIONS=210000;
 function sha256Hex(ascii){
   function rr(v,a){return (v>>>a)|(v<<(32-a));}
   var maxWord=Math.pow(2,32),result="";
@@ -11994,7 +12303,7 @@ function sha256Hex(ascii){
   while(ascii.length%64-56)ascii+="\x00";
   for(var i=0;i<ascii.length;i++){
     var j=ascii.charCodeAt(i);
-    if(j>>8)return ""; /* hanya ASCII (kata sandi angka) */
+    if(j>>8)return ""; /* hanya ASCII; pemanggil meng-encode UTF-8 dulu */
     words[i>>2]|=j<<((3-i)%4)*8;
   }
   words[words.length]=(bitLen/maxWord)|0;
@@ -12028,30 +12337,112 @@ function sha256Hex(ascii){
   }
   return result;
 }
-function adminPassHashFallback(pass){
-  var h=sha256Hex(ADMIN_PASS_SALT+":"+pass);
-  for(var i=1;i<20000;i++)h=sha256Hex(h+":"+ADMIN_PASS_SALT);
-  return h;
+/* ---- kata sandi admin v25: server dulu, lokal sebagai cadangan ---- */
+var adminServerState="unknown"; /* unknown | active | inactive */
+function loadAdminCredential(){
+  var c=loadJSON(ADMIN_AUTH_KEY);
+  if(!c||c.algo!=="pbkdf2-sha256")return null;
+  if(!/^[0-9a-f]{32}$/.test(c.salt||"")||!/^[0-9a-f]{64}$/.test(c.hash||""))return null;
+  if(!(c.iterations>=50000&&c.iterations<=2000000))return null;
+  return c;
 }
-function adminPassOk(pass,cb){
-  if(window.crypto&&crypto.subtle&&crypto.subtle.importKey&&window.TextEncoder){
-    var enc=new TextEncoder();
-    crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"])
-      .then(function(key){
-        return crypto.subtle.deriveBits(
-          {name:"PBKDF2",salt:enc.encode(ADMIN_PASS_SALT),iterations:210000,hash:"SHA-256"},
-          key,256);
-      })
-      .then(function(bits){
-        var hex=Array.prototype.map.call(new Uint8Array(bits),function(b){
-          return (b<16?"0":"")+b.toString(16);
-        }).join("");
-        cb(hex===ADMIN_PASS_PBKDF2);
-      })
-      .catch(function(){cb(adminPassHashFallback(pass)===ADMIN_PASS_HASH);});
-  }else{
-    setTimeout(function(){cb(adminPassHashFallback(pass)===ADMIN_PASS_HASH);},30);
+function hexToBytes(hex){
+  var b=new Uint8Array(hex.length/2);
+  for(var i=0;i<b.length;i++)b[i]=parseInt(hex.substr(i*2,2),16);
+  return b;
+}
+function bytesToHex(bytes){
+  return Array.prototype.map.call(bytes,function(b){
+    return (b<16?"0":"")+b.toString(16);}).join("");
+}
+function adminDerive(pass,saltHex,iterations,cb){
+  if(!(window.crypto&&crypto.subtle&&crypto.subtle.importKey&&window.TextEncoder)){
+    cb(null);return;
   }
+  var enc=new TextEncoder();
+  crypto.subtle.importKey("raw",enc.encode(pass),"PBKDF2",false,["deriveBits"])
+    .then(function(key){
+      return crypto.subtle.deriveBits(
+        {name:"PBKDF2",salt:hexToBytes(saltHex),iterations:iterations,hash:"SHA-256"},
+        key,256);
+    })
+    .then(function(bits){cb(bytesToHex(new Uint8Array(bits)));})
+    .catch(function(){cb(null);});
+}
+function timingSafeEqualHex(a,b){
+  if(!a||!b||a.length!==b.length)return false;
+  var diff=0;
+  for(var i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);
+  return diff===0;
+}
+/* simpan HANYA hash bersalt PBKDF2; kata sandi polos tidak ditulis ke mana pun */
+function saveAdminLocalPassword(pass,cb){
+  var salt=randomSaltHex();
+  adminDerive(pass,salt,ADMIN_PBKDF2_ITERATIONS,function(hex){
+    if(!hex){cb(false);return;}
+    var now=Date.now(),old=loadAdminCredential();
+    saveJSON(ADMIN_AUTH_KEY,{v:1,algo:"pbkdf2-sha256",
+      iterations:ADMIN_PBKDF2_ITERATIONS,salt:salt,hash:hex,
+      createdAt:old&&old.createdAt?old.createdAt:now,updatedAt:now});
+    cb(!!loadAdminCredential());
+  });
+}
+/* cb(true) cocok, cb(false) salah, cb(null) tidak bisa memeriksa */
+function adminLocalPassOk(pass,cb){
+  var cred=loadAdminCredential();
+  if(!cred){cb(null);return;}
+  adminDerive(pass,cred.salt,cred.iterations,function(hex){
+    if(!hex){cb(null);return;}
+    cb(timingSafeEqualHex(hex,cred.hash));
+  });
+}
+/* Cek ke server: POST /api/admin-login (origin sama, HTTPS; localhost
+   untuk pengembangan). cb("ok") server menerima, cb("reject") server
+   menjawab menolak, cb("unavailable") endpoint tidak ada/gagal jaringan
+   sehingga cek lokal yang dipakai. Tidak ada endpoint lain yang dicoba. */
+function adminServerCheck(pass,cb){
+  var host=window.location.hostname||"";
+  var secure=window.location.protocol==="https:"||
+    host==="localhost"||host==="127.0.0.1"||host==="[::1]";
+  if(!secure||typeof fetch!=="function"){cb("unavailable");return;}
+  var done=false;
+  function finish(state){if(!done){done=true;cb(state);}}
+  var ctrl=null,timer=null;
+  try{
+    if(typeof AbortController!=="undefined"){
+      ctrl=new AbortController();
+      timer=setTimeout(function(){try{ctrl.abort();}catch(e){}},4500);
+    }
+  }catch(e){ctrl=null;}
+  var opts={method:"POST",credentials:"same-origin",cache:"no-store",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name:"admin",password:pass})};
+  if(ctrl)opts.signal=ctrl.signal;
+  fetch("/api/admin-login",opts).then(function(res){
+    if(timer)clearTimeout(timer);
+    if(res.status===401||res.status===403){finish("reject");return null;}
+    if(!res.ok){finish("unavailable");return null;}
+    return res.json().then(function(data){
+      if(data&&data.ok===true)finish("ok");
+      else if(data&&data.ok===false)finish("reject");
+      else finish("unavailable");
+    }).catch(function(){finish("unavailable");});
+  }).catch(function(){
+    if(timer)clearTimeout(timer);
+    finish("unavailable");
+  });
+}
+function setAdminServerNote(state){
+  adminServerState=state;
+  var note=$("login-server-note");
+  if(!note)return;
+  if(state==="inactive"){
+    note.textContent="Cek server belum aktif — kata sandi admin dicek di browser ini saja.";
+    note.hidden=false;
+  }else if(state==="active"){
+    note.textContent="Cek server aktif — kata sandi admin diverifikasi ke server.";
+    note.hidden=false;
+  }else note.hidden=true;
 }
 /* ---- kata sandi akun pemain (v21) ---- */
 function utf8Str(s){try{return unescape(encodeURIComponent(s));}catch(e){return String(s);}}
@@ -12118,7 +12509,7 @@ function cleanupAdminDuplicates(){
     var keys=[];
     for(var i=0;i<localStorage.length;i++)keys.push(localStorage.key(i));
     keys.forEach(function(key){
-      if(!key||key===ACC_KEY||key===SET_KEY||key===RESUME_KEY||key===SESSION_KEY)return;
+      if(!key||key===ACC_KEY||key===SET_KEY||key===RESUME_KEY||key===SESSION_KEY||key===ADMIN_AUTH_KEY)return;
       try{
         var v=JSON.parse(localStorage.getItem(key)||"null");
         if(v&&typeof v==="object"&&typeof v.name==="string"&&
@@ -12169,7 +12560,9 @@ function renderLogin(){
   $("login-pass").value="";
   resetPassToggles();
   if(account&&String(account.name).toLowerCase()==="admin"){
-    sub.textContent="Masukkan nama pengguna dan kata sandimu untuk masuk.";
+    sub.textContent=loadAdminCredential()
+      ?"Masukkan nama pengguna dan kata sandimu untuk masuk."
+      :"Kata sandi admin lama sudah tidak berlaku. Masuk sebagai admin untuk membuat kata sandi admin baru di browser ini.";
     $("login-switch").style.display="none";
   }else if(account&&accountHasPassword(account)){
     sub.textContent="Akun "+account.name+" tersimpan di browser ini. Masukkan nama pengguna dan kata sandimu.";
@@ -12214,7 +12607,7 @@ function loginError(msg,keepPass){
   sfx(220,.18,"sawtooth",.06,147);
   toast(msg);
 }
-function ensureAdminThenEnter(){
+function ensureAdminThenEnter(onCancel){
   var finish=function(){
     normalizeAdminAccount();
     setSession("admin");
@@ -12229,7 +12622,7 @@ function ensureAdminThenEnter(){
         account=newAccount("admin","es");
         account.rankPoints=100;account.adminSilverV1=true;
         saveAccount();clearPlayResume();finish();
-      });
+      },onCancel);
     return;
   }
   account=newAccount("admin","es");
@@ -12242,13 +12635,42 @@ function doLogin(){
   $("login-error").textContent="";
   if(!name){loginError("Isi nama pengguna dulu ya.",true);$("login-name").focus();return;}
   if(name.toLowerCase()==="admin"){
-    if(!pass){loginError("Masukkan kata sandimu dulu ya.",true);$("login-pass").focus();return;}
+    var cred=loadAdminCredential();
+    if(!pass&&cred){loginError("Masukkan kata sandimu dulu ya.",true);$("login-pass").focus();return;}
+    if(!pass&&!cred){showAdminCreate(false);return;}
     var btn=$("btn-login");
     btn.disabled=true;btn.textContent="Memeriksa…";
-    adminPassOk(pass,function(ok){
-      btn.disabled=false;btn.textContent="Log In";
-      if(!ok){loginError("Nama pengguna atau kata sandi salah. Coba lagi ya.");return;}
-      ensureAdminThenEnter();
+    var doneBtn=function(){btn.disabled=false;btn.textContent="Log In";};
+    /* 1) cek ke server dulu bila endpointnya menjawab */
+    adminServerCheck(pass,function(state){
+      if(state==="ok"){
+        doneBtn();setAdminServerNote("active");
+        $("login-pass").value="";
+        ensureAdminThenEnter();
+        return;
+      }
+      if(state==="reject"){
+        doneBtn();setAdminServerNote("active");
+        loginError("Nama pengguna atau kata sandi salah. Coba lagi ya.");
+        return;
+      }
+      /* 2) endpoint belum ada/gagal jaringan: cek lokal di browser ini */
+      setAdminServerNote("inactive");
+      if(!cred){
+        doneBtn();
+        showAdminCreate(true);
+        return;
+      }
+      adminLocalPassOk(pass,function(ok){
+        doneBtn();
+        if(ok===null){
+          loginError("Browser ini tidak bisa memeriksa kata sandi (WebCrypto tidak tersedia). Buka lewat HTTPS di browser modern ya.",true);
+          return;
+        }
+        if(!ok){loginError("Kata sandi admin salah. Coba lagi ya.");return;}
+        $("login-pass").value="";
+        ensureAdminThenEnter();
+      });
     });
     return;
   }
@@ -12287,6 +12709,162 @@ function doLogout(){
   showLogin();
   toast("Sudah logout. Sampai jumpa lagi!");
 }
+
+/* ---- layar "Buat kata sandi admin baru" (login admin pertama kali) ---- */
+var adminCreateServerKnownInactive=false;
+function showAdminCreate(serverKnownInactive){
+  adminCreateServerKnownInactive=!!serverKnownInactive;
+  closeAllOverlays();dismissConfirm();
+  $("admin-new-pass").value="";$("admin-new-pass2").value="";
+  $("admin-pass-error").textContent="";
+  resetPassToggles();
+  $("admin-server-note").textContent=adminCreateServerKnownInactive
+    ?"Cek server belum aktif — kata sandi baru ini dicek di browser ini saja. Yang tersimpan hanya hash-nya, bukan kata sandinya."
+    :"Yang tersimpan hanya hash kata sandi di browser ini, bukan kata sandinya. Bila cek server aktif, login berikutnya memakai kata sandi dari server.";
+  showScreen("screen-admin-pass");
+  setMusicMode("lobby");
+  setTimeout(function(){$("admin-new-pass").focus();},60);
+}
+function adminCreateError(msg){
+  $("admin-pass-error").textContent=msg;
+  sfx(220,.18,"sawtooth",.06,147);
+  toast(msg);
+}
+function doAdminCreate(){
+  var pass=$("admin-new-pass").value||"";
+  var pass2=$("admin-new-pass2").value||"";
+  $("admin-pass-error").textContent="";
+  if(pass.length<8){
+    adminCreateError("Kata sandi admin baru minimal 8 karakter.");
+    $("admin-new-pass").focus();return;
+  }
+  if(pass!==pass2){
+    adminCreateError("Ulangi kata sandi tidak sama. Coba lagi ya.");
+    $("admin-new-pass2").value="";$("admin-new-pass2").focus();return;
+  }
+  var btn=$("btn-admin-create");
+  btn.disabled=true;btn.textContent="Menyimpan…";
+  var restore=function(){btn.disabled=false;btn.textContent="Simpan Kata Sandi & Masuk";};
+  var save=function(){
+    saveAdminLocalPassword(pass,function(ok){
+      restore();
+      if(!ok){
+        adminCreateError("Browser ini tidak bisa menyimpan kata sandi (WebCrypto tidak tersedia). Buka lewat HTTPS di browser modern ya.");
+        return;
+      }
+      $("admin-new-pass").value="";$("admin-new-pass2").value="";
+      setAdminServerNote("inactive");
+      toast("Kata sandi admin baru tersimpan di browser ini.");
+      ensureAdminThenEnter(showLogin);
+    });
+  };
+  if(adminCreateServerKnownInactive){save();return;}
+  /* Belum tahu server aktif atau tidak (kolom kata sandi tadi kosong):
+     tanya endpointnya dulu. Kalau server menjawab, kata sandi server
+     yang berlaku dan layar buat-baru ini tidak memberi jalan masuk. */
+  adminServerCheck("",function(state){
+    if(state==="unavailable"){save();return;}
+    restore();
+    setAdminServerNote("active");
+    showLogin();
+    loginError("Cek server aktif — masuk dengan kata sandi admin dari server ya.",true);
+  });
+}
+/* ---- ganti kata sandi admin di Profil & Pengaturan ---- */
+var ADMIN_EYE_SVG='<svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A9.8 9.8 0 0 1 12 4c6.5 0 10 8 10 8a17.6 17.6 0 0 1-2.9 3.7M6.6 6.9A16.9 16.9 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="M3 3l18 18"/></svg>';
+function adminPassField(id,placeholder,autocomplete){
+  return '<div class="pass-wrap"><input class="login-input" id="'+id+'" type="password" maxlength="64" placeholder="'+
+    placeholder+'" autocomplete="'+autocomplete+'">'+
+    '<button type="button" class="pass-toggle" data-target="'+id+'" aria-label="Tampilkan kata sandi">'+
+    ADMIN_EYE_SVG+'</button></div>';
+}
+function adminPassFormHTML(prefix){
+  var hasLocal=!!loadAdminCredential();
+  var h='<div class="admin-pass-box" data-admin-pass-box="'+prefix+'">'+
+    '<div class="field-label">'+ic("lock","#f5c542")+' Kata Sandi Admin</div>';
+  if(hasLocal){
+    h+='<p class="admin-pass-desc">Ganti kata sandi admin untuk cek lokal di browser ini: masukkan kata sandi lama, lalu kata sandi baru minimal 8 karakter. Bila cek server aktif, kata sandi dari server yang berlaku saat login.</p>'+
+      adminPassField(prefix+"-admin-old","Kata sandi lama","current-password");
+  }else{
+    h+='<p class="admin-pass-desc">Belum ada kata sandi admin di browser ini (kata sandi lama sudah tidak berlaku). Buat sekarang, minimal 8 karakter — yang tersimpan hanya hash-nya di browser ini.</p>';
+  }
+  h+=adminPassField(prefix+"-admin-new","Kata sandi baru (minimal 8 karakter)","new-password")+
+    adminPassField(prefix+"-admin-new2","Ulangi kata sandi baru","new-password")+
+    '<p class="auth-error" id="'+prefix+'-admin-error" role="alert"></p>'+
+    '<button class="pause-btn" id="'+prefix+'-admin-save">'+
+    (hasLocal?"Ganti Kata Sandi Admin":"Buat Kata Sandi Admin")+'</button></div>';
+  return h;
+}
+function bindAdminPassForm(body,prefix){
+  var box=body.querySelector('[data-admin-pass-box="'+prefix+'"]');
+  if(!box)return;
+  box.querySelectorAll(".pass-toggle").forEach(function(b){
+    b.addEventListener("click",function(){
+      var inp=box.querySelector("#"+b.getAttribute("data-target"));
+      if(!inp)return;
+      var show=inp.type==="password";
+      inp.type=show?"text":"password";
+      b.classList.toggle("on",show);
+      b.setAttribute("aria-label",show?"Sembunyikan kata sandi":"Tampilkan kata sandi");
+      inp.focus();
+    });
+  });
+  var saveBtn=box.querySelector("#"+prefix+"-admin-save");
+  if(!saveBtn)return;
+  saveBtn.addEventListener("click",function(){
+    var err=box.querySelector("#"+prefix+"-admin-error");
+    var oldInp=box.querySelector("#"+prefix+"-admin-old");
+    var newInp=box.querySelector("#"+prefix+"-admin-new");
+    var new2Inp=box.querySelector("#"+prefix+"-admin-new2");
+    var oldPass=oldInp?oldInp.value||"":"";
+    var newPass=newInp.value||"",newPass2=new2Inp.value||"";
+    function fail(msg,inp){
+      err.textContent=msg;sfx(220,.18,"sawtooth",.06,147);toast(msg);
+      if(inp)inp.focus();
+    }
+    err.textContent="";
+    if(oldInp&&!oldPass){fail("Masukkan kata sandi lama dulu ya.",oldInp);return;}
+    if(newPass.length<8){fail("Kata sandi baru minimal 8 karakter.",newInp);return;}
+    if(newPass!==newPass2){
+      new2Inp.value="";fail("Ulangi kata sandi baru tidak sama. Coba lagi ya.",new2Inp);return;
+    }
+    if(oldInp&&newPass===oldPass){fail("Kata sandi baru harus beda dari kata sandi lama.",newInp);return;}
+    saveBtn.disabled=true;saveBtn.textContent="Menyimpan…";
+    var restore=function(){
+      saveBtn.disabled=false;
+      saveBtn.textContent=loadAdminCredential()?"Ganti Kata Sandi Admin":"Buat Kata Sandi Admin";
+    };
+    var doSave=function(){
+      saveAdminLocalPassword(newPass,function(ok){
+        if(!ok){
+          restore();
+          fail("Browser ini tidak bisa menyimpan kata sandi (WebCrypto tidak tersedia). Buka lewat HTTPS di browser modern ya.",null);
+          return;
+        }
+        toast(oldInp?"Kata sandi admin berhasil diganti.":"Kata sandi admin baru tersimpan di browser ini.");
+        sfx(880,.14,"triangle",.06,1318);
+        /* gambar ulang panel supaya form kembali kosong & statusnya segar */
+        if(prefix==="profile"){body.innerHTML=profileHTML();bindProfile(body);}
+        else{body.innerHTML=settingsHTML();bindSettings(body);}
+      });
+    };
+    if(!oldInp){doSave();return;}
+    adminLocalPassOk(oldPass,function(ok){
+      if(ok===null){
+        restore();
+        fail("Browser ini tidak bisa memeriksa kata sandi lama (WebCrypto tidak tersedia).",null);
+        return;
+      }
+      if(!ok){
+        restore();
+        if(oldInp)oldInp.value="";
+        fail("Kata sandi lama salah. Coba lagi ya.",oldInp);
+        return;
+      }
+      doSave();
+    });
+  });
+}
 $("btn-login").addEventListener("click",doLogin);
 $("login-pass").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
 $("login-name").addEventListener("keydown",function(e){if(e.key==="Enter")$("login-pass").focus();});
@@ -12295,6 +12873,12 @@ $("btn-login-create").addEventListener("click",function(){
   showCreateAccount("");
 });
 $("btn-account-login").addEventListener("click",showLogin);
+$("btn-admin-create").addEventListener("click",doAdminCreate);
+$("btn-admin-back").addEventListener("click",showLogin);
+$("admin-new-pass").addEventListener("keydown",function(e){
+  if(e.key==="Enter")$("admin-new-pass2").focus();});
+$("admin-new-pass2").addEventListener("keydown",function(e){
+  if(e.key==="Enter")doAdminCreate();});
 document.querySelectorAll(".pass-toggle").forEach(function(b){
   b.addEventListener("click",function(){
     var inp=$(b.getAttribute("data-target"));
@@ -14987,8 +15571,8 @@ if(account&&sessionValid()){
      bila ada; kalau tidak ada, langsung lobby tanpa login ulang */
   enterAfterLogin();
 }else{
-  /* belum login / belum ada akun: layar login (admin pakai kata sandi,
-     pemain baru bisa buat akun sendiri dari sana) */
+  /* belum login / belum ada akun: layar login (admin: cek server dulu,
+     cadangan lokal / buat kata sandi baru; pemain baru bisa buat akun) */
   if(!account)clearPlayResume();
   showLogin();
 }
